@@ -9,5 +9,19 @@ package models;
  * @author ander
  */
 public class Usuario {
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
         
 }

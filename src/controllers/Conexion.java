@@ -30,7 +30,7 @@ public class Conexion {
     // Prueba de conexion
     public static void main(String[] args) {
 
-        String sql = "SELECT * FROM PruebaConexion";
+        String sql = "SELECT * FROM Departamento";
 
         try (
             Connection cn = conectar();
@@ -43,11 +43,15 @@ public class Conexion {
 
             while (rs.next()) {
                 System.out.println(
-                    "ID: " + rs.getInt("id")
+                    "ID: " + rs.getString("id_departamento")
                 );
 
                 System.out.println(
-                    "Mensaje: " + rs.getString("mensaje")
+                    "Nombre: " + rs.getString("nombre_departamento")
+                );
+                
+                System.out.println(
+                    "Descripcion" + rs.getString("descripcion")
                 );
             }
 
@@ -58,3 +62,4 @@ public class Conexion {
         }
     }
 }
+

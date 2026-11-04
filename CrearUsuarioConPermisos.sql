@@ -26,3 +26,13 @@ GO
 --Tercera Ejecucion
 GRANT EXECUTE TO planilla_app;
 GO
+
+-- Verificar que el usuario exista
+USE master;
+GO
+
+SELECT
+    name,
+    is_disabled
+FROM sys.sql_logins
+WHERE name = 'planilla_app';

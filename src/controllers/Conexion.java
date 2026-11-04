@@ -15,19 +15,16 @@ import java.sql.SQLException;
 public class Conexion {
     
     // Datos de conexion a SQL Server
-    private static final String URL =
-            "jdbc:sqlserver://localhost:1433;" +
-            "databaseName=SistemaPlanilla;" +
-            "integratedSecurity=true;" +
-            "encrypt=true;" +
-            "trustServerCertificate=true;";
+    private static final String URL = "jdbc:sqlserver://localhost:1433;databaseName=SistemaPlanilla;encrypt=true;trustServerCertificate=true";
+    private static final String user = "planilla_app";
+    private static final String password = "andersito07!";
 
 
     // Metodo para establecer la conexion
     public static Connection conectar()
             throws SQLException {
 
-        return DriverManager.getConnection(URL);
+        return DriverManager.getConnection(URL,user,password);
     }
 
     // Prueba de conexion

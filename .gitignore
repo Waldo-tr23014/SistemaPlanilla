@@ -16,3 +16,7 @@
 # Archivos del sistema operativo
 Thumbs.db
 .DS_Store
+
+
+#ignorar configuracion local SQL Server
+/config/db.properties

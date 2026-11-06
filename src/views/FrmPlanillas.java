@@ -34,14 +34,37 @@ public class FrmPlanillas extends javax.swing.JFrame {
         encabezadopnl = new javax.swing.JPanel();
         titulolbl = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
+        formulariopnl = new javax.swing.JPanel();
         desdelbl = new javax.swing.JLabel();
         desdejdc = new com.toedter.calendar.JDateChooser();
-        pruebalbl = new javax.swing.JLabel();
-        pruebabtn = new javax.swing.JButton();
+        hastalbl = new javax.swing.JLabel();
+        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        estadolbl = new javax.swing.JLabel();
+        estadocmb = new javax.swing.JComboBox<>();
+        buscarbtn = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaplanilla = new javax.swing.JTable();
+        jPanel2 = new javax.swing.JPanel();
+        detallebtn = new javax.swing.JButton();
+        anularbtn = new javax.swing.JButton();
+        pagarbtn = new javax.swing.JButton();
+        refreshbtn = new javax.swing.JButton();
+        cerrarsesionbtn = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
+        formnuevopnl = new javax.swing.JPanel();
+        idlbl = new javax.swing.JLabel();
+        idtxt = new javax.swing.JTextField();
+        fechalbl = new javax.swing.JLabel();
+        fechafinlbl = new javax.swing.JLabel();
+        fechainiciojdc = new com.toedter.calendar.JDateChooser();
+        fechafinjdc = new com.toedter.calendar.JDateChooser();
+        periodolbl = new javax.swing.JLabel();
+        periodotxt = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        nuevabtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1000, 500));
 
         encabezadopnl.setBackground(new java.awt.Color(23, 43, 69));
 
@@ -62,7 +85,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
                 .addGroup(encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(titulolbl)
                     .addComponent(jLabel1))
-                .addContainerGap(560, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         encabezadopnlLayout.setVerticalGroup(
             encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -74,37 +97,254 @@ public class FrmPlanillas extends javax.swing.JFrame {
                 .addContainerGap(56, Short.MAX_VALUE))
         );
 
-        desdelbl.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        desdelbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         desdelbl.setForeground(new java.awt.Color(51, 51, 255));
         desdelbl.setText("Desde:");
 
-        pruebalbl.setText("jLabel2");
+        hastalbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        hastalbl.setForeground(new java.awt.Color(51, 51, 255));
+        hastalbl.setText("Hasta:");
+
+        estadolbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        estadolbl.setForeground(new java.awt.Color(51, 51, 255));
+        estadolbl.setText("Estado:");
+
+        estadocmb.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        estadocmb.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        buscarbtn.setBackground(new java.awt.Color(36, 77, 112));
+        buscarbtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        buscarbtn.setForeground(new java.awt.Color(255, 255, 255));
+        buscarbtn.setText("BUSCAR");
+        buscarbtn.setBorderPainted(false);
+
+        javax.swing.GroupLayout formulariopnlLayout = new javax.swing.GroupLayout(formulariopnl);
+        formulariopnl.setLayout(formulariopnlLayout);
+        formulariopnlLayout.setHorizontalGroup(
+            formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(formulariopnlLayout.createSequentialGroup()
+                .addGap(84, 84, 84)
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(desdelbl))
+                .addGap(57, 57, 57)
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(hastalbl))
+                .addGap(46, 46, 46)
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(formulariopnlLayout.createSequentialGroup()
+                        .addComponent(estadocmb, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(83, 83, 83)
+                        .addComponent(buscarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(estadolbl))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        formulariopnlLayout.setVerticalGroup(
+            formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(formulariopnlLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(desdelbl)
+                    .addComponent(hastalbl)
+                    .addComponent(estadolbl))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(buscarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(estadocmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(44, Short.MAX_VALUE))
+        );
+
+        tablaplanilla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID PLANILLA", "FECHA INICIO", "FECHA FIN", "PERIODO", "FECHA GENERACION", "FECHA PAGO", "ESTADO", "TOTAL EMPLEADOS", "TOTAL PLANILLA"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Double.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tablaplanilla);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 990, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 338, Short.MAX_VALUE)
+        );
+
+        detallebtn.setBackground(new java.awt.Color(36, 77, 112));
+        detallebtn.setForeground(new java.awt.Color(255, 255, 255));
+        detallebtn.setText("VER DETALLE");
+        detallebtn.setBorderPainted(false);
+
+        anularbtn.setBackground(new java.awt.Color(36, 77, 112));
+        anularbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        anularbtn.setForeground(new java.awt.Color(255, 255, 255));
+        anularbtn.setText("ANULAR");
+        anularbtn.setBorderPainted(false);
+
+        pagarbtn.setBackground(new java.awt.Color(36, 77, 112));
+        pagarbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        pagarbtn.setForeground(new java.awt.Color(255, 255, 255));
+        pagarbtn.setText("PAGAR");
+        pagarbtn.setBorderPainted(false);
+
+        refreshbtn.setBackground(new java.awt.Color(36, 77, 112));
+        refreshbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        refreshbtn.setForeground(new java.awt.Color(255, 255, 255));
+        refreshbtn.setText("ACTUALIZAR TABLA");
+
+        cerrarsesionbtn.setBackground(new java.awt.Color(255, 0, 51));
+        cerrarsesionbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cerrarsesionbtn.setForeground(new java.awt.Color(255, 255, 255));
+        cerrarsesionbtn.setText("CERRAR SESION");
+        cerrarsesionbtn.setBorderPainted(false);
+
+        jButton1.setBackground(new java.awt.Color(36, 77, 112));
+        jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("VOLVER A MENU");
+        jButton1.setBorderPainted(false);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pruebalbl)
-                    .addComponent(desdelbl)
-                    .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(26, 26, 26)
+                .addComponent(detallebtn, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addComponent(anularbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28)
+                .addComponent(pagarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(refreshbtn)
+                .addGap(84, 84, 84)
+                .addComponent(jButton1)
+                .addGap(33, 33, 33)
+                .addComponent(cerrarsesionbtn)
+                .addGap(28, 28, 28))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(desdelbl)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
-                .addComponent(pruebalbl))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(refreshbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cerrarsesionbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(detallebtn, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
+                            .addComponent(anularbtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(pagarbtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
-        pruebabtn.setText("jButton1");
-        pruebabtn.addActionListener(this::pruebabtnActionPerformed);
+        formnuevopnl.setBackground(new java.awt.Color(204, 204, 204));
+
+        idlbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        idlbl.setForeground(new java.awt.Color(51, 65, 85));
+        idlbl.setText("ID PLANILLA:");
+
+        fechalbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        fechalbl.setForeground(new java.awt.Color(51, 65, 85));
+        fechalbl.setText("FECHA INICIO:");
+
+        fechafinlbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        fechafinlbl.setForeground(new java.awt.Color(51, 65, 85));
+        fechafinlbl.setText("FECHA FIN:");
+
+        periodolbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        periodolbl.setForeground(new java.awt.Color(51, 65, 85));
+        periodolbl.setText("PERIODO:");
+
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(51, 65, 85));
+        jLabel2.setText("CREAR NUEVA PLANILLA");
+
+        nuevabtn.setBackground(new java.awt.Color(36, 77, 112));
+        nuevabtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        nuevabtn.setForeground(new java.awt.Color(255, 255, 255));
+        nuevabtn.setText("GENERAR NUEVA PLANILLA");
+        nuevabtn.setBorderPainted(false);
+
+        javax.swing.GroupLayout formnuevopnlLayout = new javax.swing.GroupLayout(formnuevopnl);
+        formnuevopnl.setLayout(formnuevopnlLayout);
+        formnuevopnlLayout.setHorizontalGroup(
+            formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(formnuevopnlLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(nuevabtn, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, formnuevopnlLayout.createSequentialGroup()
+                .addContainerGap(41, Short.MAX_VALUE)
+                .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(formnuevopnlLayout.createSequentialGroup()
+                        .addComponent(idlbl)
+                        .addGap(29, 29, 29)
+                        .addComponent(idtxt, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(formnuevopnlLayout.createSequentialGroup()
+                        .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(fechalbl)
+                            .addComponent(fechafinlbl)
+                            .addComponent(periodolbl))
+                        .addGap(18, 18, 18)
+                        .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(fechainiciojdc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(fechafinjdc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(periodotxt, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel2))
+                .addGap(35, 35, 35))
+        );
+        formnuevopnlLayout.setVerticalGroup(
+            formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(formnuevopnlLayout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addComponent(jLabel2)
+                .addGap(33, 33, 33)
+                .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(idlbl)
+                    .addComponent(idtxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
+                .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(fechalbl)
+                    .addComponent(fechainiciojdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
+                .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(fechafinlbl)
+                    .addComponent(fechafinjdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
+                .addGroup(formnuevopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(periodolbl)
+                    .addComponent(periodotxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(nuevabtn, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(25, 25, 25))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -112,38 +352,36 @@ public class FrmPlanillas extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(encabezadopnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(formulariopnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(formnuevopnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(pruebabtn)
-                .addGap(29, 29, 29))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(encabezadopnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(formulariopnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(formnuevopnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 240, Short.MAX_VALUE)
-                .addComponent(pruebabtn)
-                .addGap(19, 19, 19))
+                .addGap(36, 36, 36))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void pruebabtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pruebabtnActionPerformed
-        // TODO add your handling code here:
-        Date fecha = desdejdc.getDate();
-        if (fecha != null) {
-            SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-
-            String fechalbl = formato.format(fecha);
-
-            pruebalbl.setText(fechalbl);
-        }
-    }//GEN-LAST:event_pruebabtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -171,13 +409,37 @@ public class FrmPlanillas extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton anularbtn;
+    private javax.swing.JButton buscarbtn;
+    private javax.swing.JButton cerrarsesionbtn;
     private com.toedter.calendar.JDateChooser desdejdc;
     private javax.swing.JLabel desdelbl;
+    private javax.swing.JButton detallebtn;
     private javax.swing.JPanel encabezadopnl;
+    private javax.swing.JComboBox<String> estadocmb;
+    private javax.swing.JLabel estadolbl;
+    private com.toedter.calendar.JDateChooser fechafinjdc;
+    private javax.swing.JLabel fechafinlbl;
+    private com.toedter.calendar.JDateChooser fechainiciojdc;
+    private javax.swing.JLabel fechalbl;
+    private javax.swing.JPanel formnuevopnl;
+    private javax.swing.JPanel formulariopnl;
+    private javax.swing.JLabel hastalbl;
+    private javax.swing.JLabel idlbl;
+    private javax.swing.JTextField idtxt;
+    private javax.swing.JButton jButton1;
+    private com.toedter.calendar.JDateChooser jDateChooser1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JButton pruebabtn;
-    private javax.swing.JLabel pruebalbl;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton nuevabtn;
+    private javax.swing.JButton pagarbtn;
+    private javax.swing.JLabel periodolbl;
+    private javax.swing.JTextField periodotxt;
+    private javax.swing.JButton refreshbtn;
+    private javax.swing.JTable tablaplanilla;
     private javax.swing.JLabel titulolbl;
     // End of variables declaration//GEN-END:variables
 }

@@ -37,7 +37,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         lblEstado = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaEmpleados = new javax.swing.JTable();
-        btnLimpiar = new javax.swing.JButton();
         btnRegresar = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         lblContrato = new javax.swing.JLabel();
@@ -101,11 +100,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tablaEmpleados);
 
-        btnLimpiar.setBackground(new java.awt.Color(36, 77, 112));
-        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setText("Limpiar");
-
         btnRegresar.setBackground(new java.awt.Color(36, 77, 112));
         btnRegresar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRegresar.setForeground(new java.awt.Color(255, 255, 255));
@@ -154,8 +148,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(btnModificar)
                                 .addGap(18, 18, 18)
-                                .addComponent(btnLimpiar)
-                                .addGap(18, 18, 18)
                                 .addComponent(btnRegresar)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1139, Short.MAX_VALUE))
@@ -174,7 +166,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                     .addComponent(cbbDept, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cbbContrato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnModificar)
-                    .addComponent(btnLimpiar)
                     .addComponent(btnRegresar)
                     .addComponent(btnBuscar)
                     .addComponent(cbbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -229,7 +220,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
-    private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnRegresar;
     private javax.swing.JComboBox<String> cbbContrato;

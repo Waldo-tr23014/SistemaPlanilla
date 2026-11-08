@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -25,6 +25,11 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Component id="PanelConsultoríaAnticipo" alignment="0" max="32767" attributes="0"/>
           <Component id="panelDatosAnticipos" alignment="0" max="32767" attributes="0"/>
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
+          </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
@@ -33,6 +38,9 @@
               <Component id="PanelConsultoríaAnticipo" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Component id="panelDatosAnticipos" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
+              <EmptySpace pref="35" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -105,10 +113,10 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lblEmpleadoAnticipo" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtNombreEmpleado" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
+                              <Component id="lblEmpleadoAnticipo" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtNombreEmpleado" min="-2" pref="250" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="lblDui" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Component id="txtDuiEmpleado" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
@@ -277,5 +285,10 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JLabel" name="jLabel1">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Al guardar los cambios, es decir, aprobar el anticipo se ejecuta el sp"/>
+      </Properties>
+    </Component>
   </SubComponents>
 </Form>

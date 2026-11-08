@@ -122,8 +122,8 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
                     .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
                         .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblNombreEmpleado)
-                            .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                            .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(40, 40, 40)
                         .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
                                 .addComponent(CbbPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -132,7 +132,7 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
                                 .addGap(26, 26, 26)
                                 .addComponent(btnRegresarMenu))
                             .addComponent(lblPrestamosEmpleados))
-                        .addGap(199, 199, Short.MAX_VALUE))))
+                        .addGap(234, 234, Short.MAX_VALUE))))
         );
         PanelDatosCuotasLayout.setVerticalGroup(
             PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

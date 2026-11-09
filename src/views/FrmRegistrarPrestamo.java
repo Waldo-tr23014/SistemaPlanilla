@@ -44,8 +44,8 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         txtMonto = new javax.swing.JTextField();
         btnAprobar = new javax.swing.JButton();
         btnRegresaramenu = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnConsultarCuotas = new javax.swing.JButton();
+        btnConsultarPrestamos = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -104,6 +104,12 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         lblTasaInteres.setForeground(new java.awt.Color(51, 65, 85));
         lblTasaInteres.setText("Tasa de interés:");
 
+        txtNombreEmpleado.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtNombreEmpleadoKeyTyped(evt);
+            }
+        });
+
         btnAprobar.setBackground(new java.awt.Color(36, 77, 112));
         btnAprobar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAprobar.setForeground(new java.awt.Color(255, 255, 255));
@@ -114,15 +120,17 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         btnRegresaramenu.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresaramenu.setText("Regresar a menu");
 
-        jButton1.setBackground(new java.awt.Color(36, 77, 112));
-        jButton1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Consultar cuotas");
+        btnConsultarCuotas.setBackground(new java.awt.Color(36, 77, 112));
+        btnConsultarCuotas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultarCuotas.setForeground(new java.awt.Color(255, 255, 255));
+        btnConsultarCuotas.setText("Consultar cuotas");
+        btnConsultarCuotas.addActionListener(this::btnConsultarCuotasActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(36, 77, 112));
-        jButton2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Consultar prestamos");
+        btnConsultarPrestamos.setBackground(new java.awt.Color(36, 77, 112));
+        btnConsultarPrestamos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultarPrestamos.setForeground(new java.awt.Color(255, 255, 255));
+        btnConsultarPrestamos.setText("Consultar prestamos");
+        btnConsultarPrestamos.addActionListener(this::btnConsultarPrestamosActionPerformed);
 
         javax.swing.GroupLayout panelDatosLayout = new javax.swing.GroupLayout(panelDatos);
         panelDatos.setLayout(panelDatosLayout);
@@ -135,7 +143,7 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                         .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(panelDatosLayout.createSequentialGroup()
                                 .addComponent(txtMonto)
-                                .addGap(172, 172, 172))
+                                .addGap(162, 162, 162))
                             .addGroup(panelDatosLayout.createSequentialGroup()
                                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblMontoPrestamo)
@@ -151,10 +159,10 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                     .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(36, 36, 36)
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton2)
+                    .addComponent(btnConsultarPrestamos)
                     .addComponent(btnRegresaramenu)
                     .addComponent(btnAprobar)
-                    .addComponent(jButton1))
+                    .addComponent(btnConsultarCuotas))
                 .addContainerGap(49, Short.MAX_VALUE))
         );
         panelDatosLayout.setVerticalGroup(
@@ -185,9 +193,9 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRegresaramenu)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton1)
+                        .addComponent(btnConsultarCuotas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2)))
+                        .addComponent(btnConsultarPrestamos)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(61, Short.MAX_VALUE))
@@ -250,6 +258,25 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnConsultarCuotasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarCuotasActionPerformed
+        FrmConsultarCuota consultarCuotas = new FrmConsultarCuota();
+        consultarCuotas.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnConsultarCuotasActionPerformed
+
+    private void btnConsultarPrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarPrestamosActionPerformed
+        FrmConsultarprestamo consultarPrestamo = new FrmConsultarprestamo();
+        consultarPrestamo.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnConsultarPrestamosActionPerformed
+
+    private void txtNombreEmpleadoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreEmpleadoKeyTyped
+        char c = evt.getKeyChar();
+        if(!Character.isLetter(c) && !Character.isWhitespace(c)){
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtNombreEmpleadoKeyTyped
+
     /**
      * @param args the command line arguments
      */
@@ -277,9 +304,9 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAprobar;
+    private javax.swing.JButton btnConsultarCuotas;
+    private javax.swing.JButton btnConsultarPrestamos;
     private javax.swing.JButton btnRegresaramenu;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;

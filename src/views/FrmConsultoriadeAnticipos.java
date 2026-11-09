@@ -112,6 +112,7 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         btnRegresarMenuAnticipo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRegresarMenuAnticipo.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresarMenuAnticipo.setText("Regresar al menu");
+        btnRegresarMenuAnticipo.addActionListener(this::btnRegresarMenuAnticipoActionPerformed);
 
         javax.swing.GroupLayout panelDatosAnticiposLayout = new javax.swing.GroupLayout(panelDatosAnticipos);
         panelDatosAnticipos.setLayout(panelDatosAnticiposLayout);
@@ -186,6 +187,12 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegresarMenuAnticipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarMenuAnticipoActionPerformed
+        FrmRegistrarAnticipo regresar = new FrmRegistrarAnticipo();
+        regresar.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnRegresarMenuAnticipoActionPerformed
 
     /**
      * @param args the command line arguments

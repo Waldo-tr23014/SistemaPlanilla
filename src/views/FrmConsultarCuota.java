@@ -41,6 +41,7 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
         TableCuotas = new javax.swing.JTable();
         btnMostrarCuotas = new javax.swing.JButton();
         btnRegresarMenu = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -108,6 +109,9 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
         btnRegresarMenu.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRegresarMenu.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresarMenu.setText("Regresar a menu");
+        btnRegresarMenu.addActionListener(this::btnRegresarMenuActionPerformed);
+
+        jLabel1.setText("Replantear forma de busqueda");
 
         javax.swing.GroupLayout PanelDatosCuotasLayout = new javax.swing.GroupLayout(PanelDatosCuotas);
         PanelDatosCuotas.setLayout(PanelDatosCuotasLayout);
@@ -130,17 +134,23 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
                                 .addGap(38, 38, 38)
                                 .addComponent(btnMostrarCuotas)
                                 .addGap(26, 26, 26)
-                                .addComponent(btnRegresarMenu))
-                            .addComponent(lblPrestamosEmpleados))
-                        .addGap(234, 234, Short.MAX_VALUE))))
+                                .addComponent(btnRegresarMenu)
+                                .addGap(234, 234, Short.MAX_VALUE))
+                            .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
+                                .addComponent(lblPrestamosEmpleados)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel1)
+                                .addGap(145, 145, 145))))))
         );
         PanelDatosCuotasLayout.setVerticalGroup(
             PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNombreEmpleado)
-                    .addComponent(lblPrestamosEmpleados))
+                .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblNombreEmpleado)
+                        .addComponent(lblPrestamosEmpleados))
+                    .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -150,7 +160,7 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
                         .addComponent(btnRegresarMenu)))
                 .addGap(25, 25, 25)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -171,6 +181,12 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarMenuActionPerformed
+        FrmRegistrarPrestamo regresar = new FrmRegistrarPrestamo();
+        regresar.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnRegresarMenuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -205,6 +221,7 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
     private javax.swing.JButton btnMostrarCuotas;
     private javax.swing.JButton btnRegresarMenu;
     private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDescripción;
     private javax.swing.JLabel lblNombreEmpleado;

@@ -104,6 +104,7 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         btnRegresar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRegresar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresar.setText("Regresar a menu");
+        btnRegresar.addActionListener(this::btnRegresarActionPerformed);
 
         btnModificar.setBackground(new java.awt.Color(36, 77, 112));
         btnModificar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -169,7 +170,7 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                     .addComponent(btnRegresar)
                     .addComponent(btnBuscar)
                     .addComponent(cbbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 20, Short.MAX_VALUE)
+                .addGap(18, 95, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(21, 21, 21))
         );
@@ -192,6 +193,13 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
+        FrmAgregarEmpleado regresar = new FrmAgregarEmpleado();
+        regresar.setVisible(true);
+        this.dispose();
+
+    }//GEN-LAST:event_btnRegresarActionPerformed
 
     /**
      * @param args the command line arguments

@@ -43,6 +43,7 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
         btnSolicitud = new javax.swing.JButton();
         btnRegresarAmenu = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
+        btnConsultarAnticipo = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -108,6 +109,12 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
 
         jLabel1.setText("La fecha de la solicitud es automatica");
 
+        btnConsultarAnticipo.setBackground(new java.awt.Color(36, 77, 112));
+        btnConsultarAnticipo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultarAnticipo.setForeground(new java.awt.Color(255, 255, 255));
+        btnConsultarAnticipo.setText("Consultar anticipos");
+        btnConsultarAnticipo.addActionListener(this::btnConsultarAnticipoActionPerformed);
+
         javax.swing.GroupLayout PanelDatosRegistroAnticipoLayout = new javax.swing.GroupLayout(PanelDatosRegistroAnticipo);
         PanelDatosRegistroAnticipo.setLayout(PanelDatosRegistroAnticipoLayout);
         PanelDatosRegistroAnticipoLayout.setHorizontalGroup(
@@ -125,23 +132,24 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
                     .addGroup(PanelDatosRegistroAnticipoLayout.createSequentialGroup()
                         .addGroup(PanelDatosRegistroAnticipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(PanelDatosRegistroAnticipoLayout.createSequentialGroup()
-                                .addComponent(lblEmpleadoNombre)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 207, Short.MAX_VALUE))
+                                .addComponent(btnSolicitud)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnConsultarAnticipo)
+                                .addGap(18, 18, Short.MAX_VALUE)
+                                .addComponent(btnRegresarAmenu))
                             .addGroup(PanelDatosRegistroAnticipoLayout.createSequentialGroup()
-                                .addComponent(txtNombreEmpleado)
-                                .addGap(55, 55, 55)))
-                        .addGroup(PanelDatosRegistroAnticipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(CmbPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblPrestamosactivos))
-                        .addGap(14, 14, 14))
+                                .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(42, 42, 42)
+                                .addComponent(CmbPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(92, 92, 92))
                     .addGroup(PanelDatosRegistroAnticipoLayout.createSequentialGroup()
                         .addGroup(PanelDatosRegistroAnticipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelDatosRegistroAnticipoLayout.createSequentialGroup()
-                                .addComponent(btnSolicitud)
-                                .addGap(35, 35, 35)
-                                .addComponent(btnRegresarAmenu))
+                            .addComponent(lblEmpleadoNombre)
                             .addComponent(jLabel1))
-                        .addContainerGap(141, Short.MAX_VALUE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblPrestamosactivos)
+                        .addGap(157, 157, 157))))
         );
         PanelDatosRegistroAnticipoLayout.setVerticalGroup(
             PanelDatosRegistroAnticipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -164,6 +172,7 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
                 .addGroup(PanelDatosRegistroAnticipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtlDUi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSolicitud)
+                    .addComponent(btnConsultarAnticipo)
                     .addComponent(btnRegresarAmenu))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
@@ -180,11 +189,18 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(panelRegistroAnticipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(PanelDatosRegistroAnticipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(PanelDatosRegistroAnticipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(99, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnConsultarAnticipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarAnticipoActionPerformed
+        FrmConsultoriadeAnticipos consultarAnticipos = new FrmConsultoriadeAnticipos();
+        consultarAnticipos.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnConsultarAnticipoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -214,6 +230,7 @@ public class FrmRegistrarAnticipo extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> CmbPrestamos;
     private javax.swing.JPanel PanelDatosRegistroAnticipo;
+    private javax.swing.JButton btnConsultarAnticipo;
     private javax.swing.JButton btnRegresarAmenu;
     private javax.swing.JButton btnSolicitud;
     private javax.swing.JLabel jLabel1;

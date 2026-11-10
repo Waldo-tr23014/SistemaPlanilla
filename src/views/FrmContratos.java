@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.SesionUsuario;
 
 /**
  *
@@ -17,7 +18,23 @@ public class FrmContratos extends javax.swing.JFrame {
      */
     public FrmContratos() {
         initComponents();
+        aplicarPermisos();
     }
+    private void aplicarPermisos() {
+
+    // Mostrar Nuevo contrato únicamente si tiene permiso
+    btnNuevo.setVisible(
+        SesionUsuario.tienePermiso("REGISTRAR_CONTRATO")
+    );
+
+    // Mostrar Modificar únicamente si tiene permiso
+    btnModificar.setVisible(
+        SesionUsuario.tienePermiso("MODIFICAR_CONTRATO")
+    );
+
+    pnlAcciones.revalidate();
+    pnlAcciones.repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -41,7 +58,6 @@ public class FrmContratos extends javax.swing.JFrame {
         pnlAcciones = new javax.swing.JPanel();
         btnNuevo = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
-        btnVerDetalle = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Administración de contratos");
@@ -181,6 +197,7 @@ public class FrmContratos extends javax.swing.JFrame {
         btnNuevo.setBorderPainted(false);
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setFocusable(false);
+        btnNuevo.addActionListener(this::btnNuevoActionPerformed);
 
         btnModificar.setBackground(new java.awt.Color(36, 77, 112));
         btnModificar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -189,14 +206,7 @@ public class FrmContratos extends javax.swing.JFrame {
         btnModificar.setBorderPainted(false);
         btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnModificar.setFocusPainted(false);
-
-        btnVerDetalle.setBackground(new java.awt.Color(36, 77, 112));
-        btnVerDetalle.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnVerDetalle.setForeground(new java.awt.Color(255, 255, 255));
-        btnVerDetalle.setText("VER DETALLE");
-        btnVerDetalle.setBorderPainted(false);
-        btnVerDetalle.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnVerDetalle.setFocusable(false);
+        btnModificar.addActionListener(this::btnModificarActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -207,9 +217,7 @@ public class FrmContratos extends javax.swing.JFrame {
                 .addComponent(btnNuevo)
                 .addGap(53, 53, 53)
                 .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50)
-                .addComponent(btnVerDetalle, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(481, Short.MAX_VALUE))
+                .addContainerGap(653, Short.MAX_VALUE))
         );
         pnlAccionesLayout.setVerticalGroup(
             pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -217,9 +225,7 @@ public class FrmContratos extends javax.swing.JFrame {
                 .addGap(16, 16, 16)
                 .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnNuevo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnVerDetalle, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(45, Short.MAX_VALUE))
         );
 
@@ -227,6 +233,57 @@ public class FrmContratos extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("REGISTRAR_CONTRATO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para registrar contratos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+FrmRegistrarContrato ventana = new FrmRegistrarContrato();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
+    }//GEN-LAST:event_btnNuevoActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("MODIFICAR_CONTRATO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para modificar contratos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario para modificar contratos
+FrmModificarContrato ventana = new FrmModificarContrato();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
+    }//GEN-LAST:event_btnModificarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -257,7 +314,6 @@ public class FrmContratos extends javax.swing.JFrame {
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnNuevo;
-    private javax.swing.JButton btnVerDetalle;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBuscar;
     private javax.swing.JLabel lblDescripcion;

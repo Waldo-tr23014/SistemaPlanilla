@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.LoginController;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import models.Usuario;
 
 /**
  *
@@ -144,7 +148,6 @@ public class FrmLogin extends javax.swing.JFrame {
 
         txtContrasena.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtContrasena.setForeground(new java.awt.Color(23, 43, 69));
-        txtContrasena.setText("jPasswordField1");
 
         btnIngresar.setBackground(new java.awt.Color(36, 77, 112));
         btnIngresar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -153,6 +156,7 @@ public class FrmLogin extends javax.swing.JFrame {
         btnIngresar.setBorderPainted(false);
         btnIngresar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnIngresar.setFocusable(false);
+        btnIngresar.addActionListener(this::btnIngresarActionPerformed);
 
         lblMensajeSeguridad.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lblMensajeSeguridad.setForeground(new java.awt.Color(100, 116, 139));
@@ -217,6 +221,72 @@ public class FrmLogin extends javax.swing.JFrame {
     private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtUsuarioActionPerformed
+
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        // TODO add your handling code here:
+        String nombreUsuario = txtUsuario.getText().trim();
+
+    char[] caracteres = txtContrasena.getPassword();
+    String contrasena = new String(caracteres);
+
+    java.util.Arrays.fill(caracteres, '\0');
+
+    try {
+        LoginController controller = new LoginController();
+
+        Usuario usuario = controller.iniciarSesion(
+                nombreUsuario,
+                contrasena
+        );
+
+        if (usuario != null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Bienvenido, " + usuario.getNombreUsuario()
+                    + "\nRol: " + usuario.getNombreRol(),
+                    "Acceso autorizado",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            //Apertura del FrmPrincipal.
+            FrmPrincipal principal = new FrmPrincipal();
+       principal.setLocationRelativeTo(null);
+              principal.setVisible(true);
+
+// Cerrar la ventana del Login
+this.dispose();
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Usuario o contraseña incorrectos, o cuenta inactiva.",
+                    "Acceso denegado",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            txtContrasena.setText("");
+            txtContrasena.requestFocusInWindow();
+        }
+
+    } catch (SQLException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No se pudo comprobar el inicio de sesión."
+                + "\nVerifica la conexión con SQL Server.",
+                "Error de conexión",
+                JOptionPane.ERROR_MESSAGE
+        );
+
+        java.util.logging.Logger.getLogger(
+                FrmLogin.class.getName()
+        ).log(java.util.logging.Level.SEVERE,
+                "Error de autenticación", e);
+
+    }
+    }//GEN-LAST:event_btnIngresarActionPerformed
 
     /**
      * @param args the command line arguments

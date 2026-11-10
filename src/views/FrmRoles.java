@@ -3,6 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.RolController;
+import controllers.SesionUsuario;
+import dao.RolDAO;
+import models.Rol;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -17,7 +25,91 @@ public class FrmRoles extends javax.swing.JFrame {
      */
     public FrmRoles() {
         initComponents();
+        // Permitir que las columnas conserven su ancho
+    jTable1.setAutoResizeMode(
+        javax.swing.JTable.AUTO_RESIZE_OFF
+    );
+
+    // Establecer el ancho de cada columna
+    jTable1.getColumnModel().getColumn(0).setPreferredWidth(120);
+    jTable1.getColumnModel().getColumn(1).setPreferredWidth(230);
+    jTable1.getColumnModel().getColumn(2).setPreferredWidth(600);
+
+        aplicarPermisos();
+        cargarRoles();
+       
+    
     }
+    
+private void cargarRoles() {
+
+    DefaultTableModel modelo =
+            (DefaultTableModel) jTable1.getModel();
+
+    modelo.setRowCount(0);
+
+    RolController rolController = new RolController();
+
+    try {
+
+        List<Rol> roles = rolController.listarRoles();
+
+        for (Rol rol : roles) {
+
+            modelo.addRow(new Object[]{
+                rol.getIdRol(),
+                rol.getNombreRol(),
+                rol.getDescripcion()
+            });
+        }
+
+    } catch (SQLException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar los roles: " + e.getMessage(),
+                "Error de base de datos",
+                JOptionPane.ERROR_MESSAGE
+        );
+
+    } catch (SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+}
+
+    
+    private void aplicarPermisos() {
+
+    // Registrar nuevos roles
+    btnNuevo.setVisible(
+            SesionUsuario.tienePermiso("REGISTRAR_ROL")
+    );
+
+    // Modificar roles existentes
+    btnModificar.setVisible(
+            SesionUsuario.tienePermiso("MODIFICAR_ROL")
+    );
+
+    // Asignar o retirar permisos de los roles
+    btnAsignarPermisos.setVisible(
+            SesionUsuario.tienePermiso("ASIGNAR_PERMISOS")
+    );
+
+    // Consultar el catálogo de permisos
+    btnConsultarPermisos.setVisible(
+            SesionUsuario.tienePermiso("CONSULTAR_PERMISOS")
+    );
+
+    // Actualizar la distribución del panel
+    pnlAcciones.revalidate();
+    pnlAcciones.repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -42,7 +134,7 @@ public class FrmRoles extends javax.swing.JFrame {
         btnNuevo = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         btnAsignarPermisos = new javax.swing.JButton();
-        btnContrasena = new javax.swing.JButton();
+        btnConsultarPermisos = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(900, 620));
@@ -100,6 +192,7 @@ public class FrmRoles extends javax.swing.JFrame {
         btnBuscar.setBorderPainted(false);
         btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscar.setFocusable(false);
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         javax.swing.GroupLayout pnlBusquedaLayout = new javax.swing.GroupLayout(pnlBusqueda);
         pnlBusqueda.setLayout(pnlBusquedaLayout);
@@ -183,6 +276,7 @@ public class FrmRoles extends javax.swing.JFrame {
         btnNuevo.setText("NUEVO");
         btnNuevo.setBorderPainted(false);
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnNuevo.addActionListener(this::btnNuevoActionPerformed);
 
         btnModificar.setBackground(new java.awt.Color(36, 77, 112));
         btnModificar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -198,10 +292,11 @@ public class FrmRoles extends javax.swing.JFrame {
         btnAsignarPermisos.setText("ASIGNAR PERMISOS");
         btnAsignarPermisos.addActionListener(this::btnAsignarPermisosActionPerformed);
 
-        btnContrasena.setBackground(new java.awt.Color(36, 77, 112));
-        btnContrasena.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnContrasena.setForeground(new java.awt.Color(255, 255, 255));
-        btnContrasena.setText("REESTABLECER CONTRASEÑA");
+        btnConsultarPermisos.setBackground(new java.awt.Color(36, 77, 112));
+        btnConsultarPermisos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultarPermisos.setForeground(new java.awt.Color(255, 255, 255));
+        btnConsultarPermisos.setText("CONSULTAR PERMISOS");
+        btnConsultarPermisos.addActionListener(this::btnConsultarPermisosActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -215,7 +310,7 @@ public class FrmRoles extends javax.swing.JFrame {
                 .addGap(41, 41, 41)
                 .addComponent(btnAsignarPermisos)
                 .addGap(36, 36, 36)
-                .addComponent(btnContrasena)
+                .addComponent(btnConsultarPermisos)
                 .addContainerGap(247, Short.MAX_VALUE))
         );
         pnlAccionesLayout.setVerticalGroup(
@@ -229,7 +324,7 @@ public class FrmRoles extends javax.swing.JFrame {
                             .addComponent(btnAsignarPermisos, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(btnContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnConsultarPermisos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -244,11 +339,202 @@ public class FrmRoles extends javax.swing.JFrame {
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
+        
+        
+        
+if (!SesionUsuario.tienePermiso("MODIFICAR_ROL")) {
+    JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para modificar roles.",
+            "Acceso denegado",
+            JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener la fila seleccionada
+int filaSeleccionada = jTable1.getSelectedRow();
+
+if (filaSeleccionada == -1) {
+    JOptionPane.showMessageDialog(
+            this,
+            "Selecciona un rol de la tabla para modificarlo.",
+            "Rol no seleccionado",
+            JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Convertir el índice visual al índice del modelo
+int filaModelo = jTable1.convertRowIndexToModel(filaSeleccionada);
+
+// Obtener los datos del rol seleccionado
+String idRol = jTable1.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+String nombreRol = jTable1.getModel()
+        .getValueAt(filaModelo, 1).toString();
+
+Object valorDescripcion = jTable1.getModel()
+        .getValueAt(filaModelo, 2);
+
+String descripcion = valorDescripcion == null
+        ? ""
+        : valorDescripcion.toString();
+
+// Crear el objeto del modelo
+Rol rol = new Rol();
+rol.setIdRol(idRol);
+rol.setNombreRol(nombreRol);
+rol.setDescripcion(descripcion);
+
+// Abrir el formulario con los datos seleccionados
+FrmModificarRol ventana = new FrmModificarRol(rol);
+
+ventana.setLocationRelativeTo(this);
+
+// Actualizar la tabla cuando se cierre el formulario
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarRoles();
+    }
+});
+
+ventana.setVisible(true);
+
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnAsignarPermisosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsignarPermisosActionPerformed
         // TODO add your handling code here:
+       
+        if (!SesionUsuario.tienePermiso("ASIGNAR_PERMISOS")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para asignar permisos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el diálogo para asignar permisos
+DlgAsignarPermisos ventana =
+        new DlgAsignarPermisos(this, true);
+
+ventana.setLocationRelativeTo(this);
+ventana.setVisible(true);
     }//GEN-LAST:event_btnAsignarPermisosActionPerformed
+
+    private void btnConsultarPermisosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarPermisosActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_PERMISOS")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar los permisos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario de consulta de permisos
+FrmPermisos ventana = new FrmPermisos();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
+    }//GEN-LAST:event_btnConsultarPermisosActionPerformed
+
+    private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
+        
+if (!SesionUsuario.tienePermiso("REGISTRAR_ROL")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para registrar roles.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario para registrar un rol
+FrmRegistrarRol ventana = new FrmRegistrarRol();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+// Actualizar la tabla cuando se cierre el formulario
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarRoles();
+    }
+
+});
+
+ventana.setVisible(true);
+
+    }//GEN-LAST:event_btnNuevoActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        
+String textoBusqueda = txtBuscar.getText().trim();
+
+RolController rolController = new RolController();
+
+try {
+
+    List<Rol> roles = rolController.buscarRoles(textoBusqueda);
+
+    DefaultTableModel modelo =
+            (DefaultTableModel) jTable1.getModel();
+
+    modelo.setRowCount(0);
+
+    for (Rol rol : roles) {
+
+        modelo.addRow(new Object[]{
+            rol.getIdRol(),
+            rol.getNombreRol(),
+            rol.getDescripcion()
+        });
+    }
+
+} catch (SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Acceso denegado",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Error al buscar roles: " + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -278,7 +564,7 @@ public class FrmRoles extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAsignarPermisos;
     private javax.swing.JButton btnBuscar;
-    private javax.swing.JButton btnContrasena;
+    private javax.swing.JButton btnConsultarPermisos;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnNuevo;
     private javax.swing.JTable jTable1;

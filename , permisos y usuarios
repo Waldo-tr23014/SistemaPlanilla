@@ -1,0 +1,84 @@
+ src/controllers/BitacoraController.java   |   13 [32m+[m
+ src/controllers/ContratoController.java   |   13 [32m+[m
+ src/controllers/LoginController.java      |   73 [32m++[m
+ src/controllers/RolController.java        |  273 [32m++++++[m
+ src/controllers/SesionUsuario.java        |   61 [32m++[m
+ src/controllers/SuspensionController.java |   13 [32m+[m
+ src/controllers/UsuarioController.java    |  157 [32m+++[m
+ src/dao/BitacoraDAO.java                  |   13 [32m+[m
+ src/dao/ContratoDAO.java                  |   13 [32m+[m
+ src/dao/PermisoDAO.java                   |   13 [32m+[m
+ src/dao/RolDAO.java                       |  271 [32m++++++[m
+ src/dao/RolPermisoDao.java                |   13 [32m+[m
+ src/dao/SuspensionDAO.java                |   13 [32m+[m
+ src/dao/UsuarioDAO.java                   |  210 [32m++++[m
+ src/models/Bitacora.java                  |   13 [32m+[m
+ src/models/Contrato.java                  |   13 [32m+[m
+ src/models/Permiso.java                   |   57 [32m++[m
+ src/models/Rol.java                       |   48 [32m+[m
+ src/models/RolPermiso.java                |   39 [32m+[m
+ src/models/Sesion.java                    |   26 [32m+[m
+ src/models/Suspension.java                |   13 [32m+[m
+ src/models/Usuario.java                   |   74 [32m+[m[31m-[m
+ src/recursos/ico_anticipos.png            |  Bin [31m0[m -> [32m447[m bytes
+ src/recursos/ico_asistencia.png           |  Bin [31m0[m -> [32m639[m bytes
+ src/recursos/ico_asistencia_40.png        |  Bin [31m0[m -> [32m1036[m bytes
+ src/recursos/ico_bitacora.png             |  Bin [31m0[m -> [32m486[m bytes
+ src/recursos/ico_capacitaciones.png       |  Bin [31m0[m -> [32m581[m bytes
+ src/recursos/ico_cerrar_sesion.png        |  Bin [31m0[m -> [32m417[m bytes
+ src/recursos/ico_configuracion.png        |  Bin [31m0[m -> [32m713[m bytes
+ src/recursos/ico_contratos.png            |  Bin [31m0[m -> [32m475[m bytes
+ src/recursos/ico_contratos_40.png         |  Bin [31m0[m -> [32m689[m bytes
+ src/recursos/ico_departamentos.png        |  Bin [31m0[m -> [32m565[m bytes
+ src/recursos/ico_empleados.png            |  Bin [31m0[m -> [32m665[m bytes
+ src/recursos/ico_empleados_40.png         |  Bin [31m0[m -> [32m1451[m bytes
+ src/recursos/ico_inicio.png               |  Bin [31m0[m -> [32m576[m bytes
+ src/recursos/ico_planillas.png            |  Bin [31m0[m -> [32m445[m bytes
+ src/recursos/ico_planillas_40.png         |  Bin [31m0[m -> [32m977[m bytes
+ src/recursos/ico_prestamos.png            |  Bin [31m0[m -> [32m568[m bytes
+ src/recursos/ico_reportes.png             |  Bin [31m0[m -> [32m337[m bytes
+ src/recursos/ico_roles_permisos.png       |  Bin [31m0[m -> [32m633[m bytes
+ src/recursos/ico_suspensiones.png         |  Bin [31m0[m -> [32m639[m bytes
+ src/recursos/ico_usuarios.png             |  Bin [31m0[m -> [32m553[m bytes
+ src/recursos/logo_cts_100.png             |  Bin [31m0[m -> [32m8182[m bytes
+ src/recursos/logo_cts_50.png              |  Bin [31m0[m -> [32m3696[m bytes
+ src/recursos/logo_cts_80.png              |  Bin [31m0[m -> [32m6934[m bytes
+ src/recursos/panel_buenas_practicas.png   |  Bin [31m0[m -> [32m12010[m bytes
+ src/utils/GenerarHashInicial.java         |   55 [32m++[m
+ src/utils/PruebaLogin.java                |  103 [32m++[m
+ src/utils/SeguridadContrasena.java        |   42 [32m+[m
+ src/views/DlgAsignarPermisos.form         |  406 [32m++++++++[m
+ src/views/DlgAsignarPermisos.java         |  588 [32m+++++++++++[m
+ src/views/DlgRestablecerContrasena.form   |  281 [32m++++++[m
+ src/views/DlgRestablecerContrasena.java   |  237 [32m+++++[m
+ src/views/FrmBitacora.form                |    8 [32m+[m[31m-[m
+ src/views/FrmBitacora.java                |   44 [32m+[m[31m-[m
+ src/views/FrmContratos.form               |   36 [32m+[m[31m-[m
+ src/views/FrmContratos.java               |   88 [32m+[m[31m-[m
+ src/views/FrmLogin.form                   |    4 [32m+[m[31m-[m
+ src/views/FrmLogin.java                   |   72 [32m+[m[31m-[m
+ src/views/FrmModificarRol.form            |  316 [32m++++++[m
+ src/views/FrmModificarRol.java            |  314 [32m++++++[m
+ src/views/FrmModificarUsuario.form        |  272 [32m++++++[m
+ src/views/FrmModificarUsuario.java        |  216 [32m+++++[m
+ src/views/FrmPermisos.form                |  240 [32m+++++[m
+ src/views/FrmPermisos.java                |  274 [32m++++++[m
+ src/views/FrmPrincipal.form               | 1497 [32m+++++++++++++++++++++++++++++[m
+ src/views/FrmPrincipal.java               | 1147 [32m++++++++++++++++++++++[m
+ src/views/FrmRegistrarContrato.form       |    2 [32m+[m[31m-[m
+ src/views/FrmRegistrarContrato.java       |    2 [32m+[m[31m-[m
+ src/views/FrmRegistrarRol.form            |  277 [32m++++++[m
+ src/views/FrmRegistrarRol.java            |  281 [32m++++++[m
+ src/views/FrmRegistrarSuspension.form     |  131 [32m++[m[31m-[m
+ src/views/FrmRegistrarSuspension.java     |   86 [32m+[m[31m-[m
+ src/views/FrmRegistrarUsuario.form        |  325 [32m+++++++[m
+ src/views/FrmRegistrarUsuario.java        |  291 [32m++++++[m
+ src/views/FrmRoles.form                   |   19 [32m+[m[31m-[m
+ src/views/FrmRoles.java                   |  302 [32m+++++[m[31m-[m
+ src/views/FrmSuspensiones.form            |    5 [32m+[m[31m-[m
+ src/views/FrmSuspensiones.java            |   41 [32m+[m[31m-[m
+ src/views/FrmUsuarios.form                |    7 [32m+[m[31m-[m
+ src/views/FrmUsuarios.java                |  240 [32m++++[m[31m-[m
+ src/views/lgAsignarRol.form               |  298 [32m++++++[m
+ src/views/lgAsignarRol.java               |  244 [32m+++++[m
+ 83 files changed, 10115 insertions(+), 108 deletions(-)

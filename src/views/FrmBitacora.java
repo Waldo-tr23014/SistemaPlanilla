@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
-
+import controllers.SesionUsuario;
 /**
  *
  * @author ander
@@ -17,6 +17,12 @@ public class FrmBitacora extends javax.swing.JFrame {
      */
     public FrmBitacora() {
         initComponents();
+        // Opciones iniciales de los filtros
+    cmbUsuario.removeAllItems();
+    cmbUsuario.addItem("Todos");
+
+    cmbAccion.removeAllItems();
+    cmbAccion.addItem("Todas");
     }
 
     /**
@@ -126,6 +132,7 @@ public class FrmBitacora extends javax.swing.JFrame {
         btnLimpiar.setBorderPainted(false);
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setFocusable(false);
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
         javax.swing.GroupLayout pnlFiltrosLayout = new javax.swing.GroupLayout(pnlFiltros);
         pnlFiltros.setLayout(pnlFiltrosLayout);
@@ -246,6 +253,7 @@ public class FrmBitacora extends javax.swing.JFrame {
         btnVerDetalle.setBorderPainted(false);
         btnVerDetalle.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnVerDetalle.setFocusable(false);
+        btnVerDetalle.addActionListener(this::btnVerDetalleActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -267,6 +275,40 @@ public class FrmBitacora extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVerDetalleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerDetalleActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_BITACORA")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar la bitácora.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el diálogo de detalle
+DlgDetalleBitacora ventana =
+        new DlgDetalleBitacora(this, true);
+
+ventana.setLocationRelativeTo(this);
+ventana.setVisible(true);
+        
+    }//GEN-LAST:event_btnVerDetalleActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+        // Limpiar los campos de fechas
+txtFechaInicio.setText("");
+txtFechaFinal.setText("");
+
+// Restablecer los filtros
+cmbUsuario.setSelectedIndex(0);
+cmbAccion.setSelectedIndex(0);
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
     /**
      * @param args the command line arguments

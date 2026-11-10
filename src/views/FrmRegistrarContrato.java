@@ -48,7 +48,7 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Registrar Contrato");
-        setPreferredSize(new java.awt.Dimension(750, 620));
+        setPreferredSize(new java.awt.Dimension(770, 620));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 

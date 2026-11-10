@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
-
+import controllers.SesionUsuario;
 /**
  *
  * @author ander
@@ -17,7 +17,19 @@ public class FrmSuspensiones extends javax.swing.JFrame {
      */
     public FrmSuspensiones() {
         initComponents();
+        aplicarPermisos();
     }
+    private void aplicarPermisos() {
+
+    // Mostrar Nueva suspensión únicamente si tiene permiso
+    btnNuevaSuspensión.setVisible(
+        SesionUsuario.tienePermiso("REGISTRAR_SUSPENSION")
+    );
+
+    // Actualizar el panel de acciones
+    pnlAcciones.revalidate();
+    pnlAcciones.repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -181,6 +193,7 @@ public class FrmSuspensiones extends javax.swing.JFrame {
         btnNuevaSuspensión.setBorderPainted(false);
         btnNuevaSuspensión.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevaSuspensión.setFocusable(false);
+        btnNuevaSuspensión.addActionListener(this::btnNuevaSuspensiónActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -203,6 +216,32 @@ public class FrmSuspensiones extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnNuevaSuspensiónActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaSuspensiónActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("REGISTRAR_SUSPENSION")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para registrar suspensiones.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario para registrar una suspensión
+FrmRegistrarSuspension ventana = new FrmRegistrarSuspension();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
+    }//GEN-LAST:event_btnNuevaSuspensiónActionPerformed
 
     /**
      * @param args the command line arguments

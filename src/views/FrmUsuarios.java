@@ -3,6 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.UsuarioController;
+import models.Usuario;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import controllers.SesionUsuario;
 
 /**
  *
@@ -17,7 +24,91 @@ public class FrmUsuarios extends javax.swing.JFrame {
      */
     public FrmUsuarios() {
         initComponents();
+         aplicarPermisos();
+         cargarUsuarios();
+        
+        
     }
+    
+private void cargarUsuarios() {
+
+    UsuarioController usuarioController = new UsuarioController();
+
+    try {
+
+        List<Usuario> usuarios = usuarioController.listarUsuarios();
+
+        DefaultTableModel modelo =
+                (DefaultTableModel) tblUsuarios.getModel();
+
+        modelo.setRowCount(0);
+
+        for (Usuario usuario : usuarios) {
+
+            modelo.addRow(new Object[]{
+                usuario.getIdUsuario(),
+                usuario.getNombreUsuario(),
+                usuario.getNombreRol(),
+                usuario.isEstado() ? "Activo" : "Inactivo"
+            });
+        }
+
+    } catch (SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+        );
+
+    } catch (SQLException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar los usuarios: " + e.getMessage(),
+                "Error de base de datos",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+    
+private void aplicarPermisos() {
+
+    // Registrar usuarios
+    jButton1.setVisible(
+            SesionUsuario.tienePermiso("REGISTRAR_USUARIO")
+    );
+
+    // Modificar usuarios
+    btnModificar.setVisible(
+            SesionUsuario.tienePermiso("MODIFICAR_USUARIO")
+    );
+
+    // Asignar rol a un usuario
+    btnAsignarRol.setVisible(
+            SesionUsuario.tienePermiso("MODIFICAR_USUARIO")
+    );
+
+    // Bloquear o desbloquear usuarios
+    btnCambiarEstado.setVisible(
+            SesionUsuario.tienePermiso("CAMBIAR_ESTADO_USUARIO")
+    );
+
+    // Restablecer contraseñas
+    btnReestablecer.setVisible(
+            SesionUsuario.tienePermiso("RESTABLECER_CONTRASENA")
+    );
+
+    // Actualizar los paneles
+    pnlBusqueda.revalidate();
+    pnlBusqueda.repaint();
+
+    pnlAcciones.revalidate();
+    pnlAcciones.repaint();
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,7 +139,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Administración de usuarios");
-        setPreferredSize(new java.awt.Dimension(1000, 700));
+        setPreferredSize(new java.awt.Dimension(1000, 690));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -103,6 +194,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
         btnBuscar.setText("BUSCAR");
         btnBuscar.setBorderPainted(false);
         btnBuscar.setFocusable(false);
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         jButton1.setBackground(new java.awt.Color(36, 77, 112));
         jButton1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -276,23 +368,169 @@ public class FrmUsuarios extends javax.swing.JFrame {
 
     private void btnAsignarRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsignarRolActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para asignar roles a usuarios.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el diálogo para asignar un rol
+lgAsignarRol ventana = new lgAsignarRol(this, true);
+
+ventana.setLocationRelativeTo(this);
+ventana.setVisible(true);
     }//GEN-LAST:event_btnAsignarRolActionPerformed
 
     private void btnReestablecerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReestablecerActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("RESTABLECER_CONTRASENA")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para restablecer contraseñas.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el diálogo para restablecer la contraseña
+DlgRestablecerContrasena ventana =
+        new DlgRestablecerContrasena(this, true);
+
+ventana.setLocationRelativeTo(this);
+ventana.setVisible(true);
     }//GEN-LAST:event_btnReestablecerActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para modificar usuarios.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario de modificación de usuarios
+FrmModificarUsuario ventana = new FrmModificarUsuario();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnCambiarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEstadoActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CAMBIAR_ESTADO_USUARIO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para bloquear o desbloquear usuarios.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Permiso verificado correctamente.\n"
+        + "El cambio de estado se implementará al conectar SQL Server.",
+        "Bloquear/desbloquear usuario",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE
+);
     }//GEN-LAST:event_btnCambiarEstadoActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("REGISTRAR_USUARIO")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para registrar usuarios.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+    return;
+}
+
+// Abrir el formulario de registro de usuarios
+FrmRegistrarUsuario ventana = new FrmRegistrarUsuario();
+
+ventana.setLocationRelativeTo(this);
+
+ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+);
+
+ventana.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        
+String textoBusqueda = txtBuscar.getText();
+
+UsuarioController usuarioController = new UsuarioController();
+
+try {
+
+    List<Usuario> usuarios =
+            usuarioController.buscarUsuarios(textoBusqueda);
+
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblUsuarios.getModel();
+
+    modelo.setRowCount(0);
+
+    for (Usuario usuario : usuarios) {
+
+        modelo.addRow(new Object[]{
+            usuario.getIdUsuario(),
+            usuario.getNombreUsuario(),
+            usuario.getNombreRol(),
+            usuario.isEstado() ? "Activo" : "Inactivo"
+        });
+    }
+
+} catch (SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Acceso denegado",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Error al buscar usuarios: " + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments

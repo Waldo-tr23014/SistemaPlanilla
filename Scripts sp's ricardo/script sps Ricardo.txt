@@ -1,0 +1,37 @@
+script sps Ricardo
+1. agregar Departamento
+create or alter procedure agregarDepartamento 
+@p_nombre varchar(100), @p_descripcion varchar(100),
+@p_id_user varchar(10), @p_id_rol varchar(10)
+as
+begin 
+	if not exists(SELECT 1 
+        FROM Usuarios u JOIN roles r ON r.id_rol = u.id_rol JOIN rolpermiso rp ON r.id_rol = rp.id_rol 
+        JOIN Permisos p ON p.id_permiso = rp.id_permiso WHERE u.id_usuario = @p_id_user AND r.id_rol = @p_id_rol AND p.id_permiso = 'ID000001')
+		begin
+			raiserror('El usuario no tiene permisos para agregar empleados', 16,1);
+			return;
+		end;
+		if exists (select 1 from Departamento where @p_nombre = nombre_departamento)
+			begin
+			raiserror('El departamento ya existe',16,2);
+			return;
+		end;
+	begin try
+		begin transaction
+			declare @v_nuevo_id varchar(10);
+			declare @v_siguiente_num int;
+			select @v_siguiente_num = ISNULL(MAX(cast(SUBSTRING(id_departamento,4,10) as int)),0) + 1 from departamento with (updlock, holdlock);
+			set @v_nuevo_id = 'DEP' + RIGHT('00000' + cast(@v_siguiente_num as varchar(10)),5);
+ 			insert into Departamento (id_departamento, nombre_departamento, descripcion) values (@v_nuevo_id,@p_nombre,@p_descripcion);
+		commit transaction;
+	end try
+	begin catch
+		if @@TRANCOUNT > 0
+			rollback transaction;
+		throw;
+	end catch;
+end;
+go
+
+2. agregar cargo

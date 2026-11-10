@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package views;
-
+import models.Usuario;
+import controllers.UsuarioController;
 /**
  *
  * @author ander
@@ -12,6 +13,7 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DlgRestablecerContrasena.class.getName());
 
+    private String idUsuarioSeleccionado;
     /**
      * Creates new form DlgRestablecerContrasena
      */
@@ -19,6 +21,30 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+    
+    public DlgRestablecerContrasena(
+        java.awt.Frame parent,
+        boolean modal,
+        Usuario usuario) {
+
+    this(parent, modal);
+
+    if (usuario == null || usuario.getIdUsuario() == null) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un usuario válido."
+        );
+    }
+
+    this.idUsuarioSeleccionado = usuario.getIdUsuario();
+
+    txtUsuario.setText(usuario.getNombreUsuario());
+    txtUsuario.setEditable(false);
+
+    txtNuevaContrasena.setText("");
+    jPasswordField1.setText("");
+
+    setLocationRelativeTo(parent);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -90,19 +116,17 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
         lblUsuario.setForeground(new java.awt.Color(51, 65, 85));
         lblUsuario.setText("Usuario seleccionado:");
 
+        txtUsuario.setEditable(false);
         txtUsuario.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
 
         lblNuevaContrasena.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblNuevaContrasena.setForeground(new java.awt.Color(51, 65, 85));
         lblNuevaContrasena.setText("Nueva contraseña:");
 
-        txtNuevaContrasena.setText("jPasswordField1");
-
         lblConfirmarContrasena.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblConfirmarContrasena.setForeground(new java.awt.Color(51, 65, 85));
         lblConfirmarContrasena.setText("Confirmar contraseña:");
-
-        jPasswordField1.setText("jPasswordField1");
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
         pnlFormulario.setLayout(pnlFormularioLayout);
@@ -149,12 +173,14 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
         btnReestablecer.setBorderPainted(false);
         btnReestablecer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnReestablecer.setFocusable(false);
+        btnReestablecer.addActionListener(this::btnReestablecerActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setFocusable(false);
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -181,6 +207,85 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsuarioActionPerformed
+
+    private void btnReestablecerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReestablecerActionPerformed
+        // TODO add your handling code here:
+        
+char[] nueva = txtNuevaContrasena.getPassword();
+char[] confirmar = jPasswordField1.getPassword();
+
+try {
+    // Validar que exista un usuario seleccionado
+    if (idUsuarioSeleccionado == null
+            || idUsuarioSeleccionado.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+                "No se ha seleccionado un usuario válido."
+        );
+    }
+
+    // Obtener las contraseñas
+    String nuevaContrasena = new String(nueva);
+    String confirmarContrasena = new String(confirmar);
+
+    // Ejecutar el restablecimiento mediante el controlador
+    UsuarioController controller = new UsuarioController();
+
+    controller.restablecerContrasena(
+            idUsuarioSeleccionado,
+            nuevaContrasena,
+            confirmarContrasena
+    );
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "La contraseña del usuario '"
+            + txtUsuario.getText()
+            + "' se restableció correctamente.",
+            "Operación exitosa",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // Cerrar el diálogo
+    dispose();
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (java.sql.SQLException e) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No fue posible restablecer la contraseña:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            javax.swing.JOptionPane.ERROR_MESSAGE
+    );
+
+} finally {
+    // Limpiar los arreglos que contienen las contraseñas
+    java.util.Arrays.fill(nueva, '\0');
+    java.util.Arrays.fill(confirmar, '\0');
+
+    // Limpiar los campos del formulario
+    txtNuevaContrasena.setText("");
+    jPasswordField1.setText("");
+}
+
+    }//GEN-LAST:event_btnReestablecerActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments

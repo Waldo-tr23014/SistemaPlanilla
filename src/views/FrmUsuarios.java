@@ -368,99 +368,264 @@ private void aplicarPermisos() {
 
     private void btnAsignarRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsignarRolActionPerformed
         // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
-
+       
+if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
     javax.swing.JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para asignar roles a usuarios.",
+            "No tiene permiso para asignar roles a usuarios.",
             "Acceso denegado",
             javax.swing.JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-// Abrir el diálogo para asignar un rol
-lgAsignarRol ventana = new lgAsignarRol(this, true);
+int filaSeleccionada = tblUsuarios.getSelectedRow();
 
-ventana.setLocationRelativeTo(this);
-ventana.setVisible(true);
+if (filaSeleccionada == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Seleccione un usuario de la tabla.",
+            "Selección requerida",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener la fila del modelo
+int filaModelo = tblUsuarios.convertRowIndexToModel(filaSeleccionada);
+
+// Obtener los datos del usuario
+String idUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+String nombreUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 1).toString();
+
+String nombreRol = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 2).toString();
+
+// Crear el objeto Usuario
+Usuario usuario = new Usuario();
+
+usuario.setIdUsuario(idUsuario);
+usuario.setNombreUsuario(nombreUsuario);
+usuario.setNombreRol(nombreRol);
+
+// Abrir el diálogo modal
+lgAsignarRol dialogo = new lgAsignarRol(
+        this,
+        true,
+        usuario
+);
+
+dialogo.setLocationRelativeTo(this);
+dialogo.setVisible(true);
+
+// Recargar la tabla cuando se cierre el diálogo
+cargarUsuarios();
+
     }//GEN-LAST:event_btnAsignarRolActionPerformed
 
     private void btnReestablecerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReestablecerActionPerformed
-        // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("RESTABLECER_CONTRASENA")) {
-
+        
+if (!SesionUsuario.tienePermiso("RESTABLECER_CONTRASENA")) {
     javax.swing.JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para restablecer contraseñas.",
+            "No tiene permiso para restablecer contraseñas.",
             "Acceso denegado",
             javax.swing.JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-// Abrir el diálogo para restablecer la contraseña
-DlgRestablecerContrasena ventana =
-        new DlgRestablecerContrasena(this, true);
+// Verificar que se haya seleccionado un usuario
+int filaSeleccionada = tblUsuarios.getSelectedRow();
 
-ventana.setLocationRelativeTo(this);
-ventana.setVisible(true);
+if (filaSeleccionada == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Seleccione un usuario de la tabla.",
+            "Selección requerida",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener los datos de la fila seleccionada
+int filaModelo = tblUsuarios.convertRowIndexToModel(filaSeleccionada);
+
+String idUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+String nombreUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 1).toString();
+
+// Preparar el usuario seleccionado
+Usuario usuario = new Usuario();
+usuario.setIdUsuario(idUsuario);
+usuario.setNombreUsuario(nombreUsuario);
+
+// Abrir el diálogo de restablecimiento
+DlgRestablecerContrasena dialogo =
+        new DlgRestablecerContrasena(this, true, usuario);
+
+dialogo.setVisible(true);
+
     }//GEN-LAST:event_btnReestablecerActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
-
+     
+if (!SesionUsuario.tienePermiso("MODIFICAR_USUARIO")) {
     javax.swing.JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para modificar usuarios.",
+            "No tiene permiso para modificar usuarios.",
             "Acceso denegado",
             javax.swing.JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-// Abrir el formulario de modificación de usuarios
-FrmModificarUsuario ventana = new FrmModificarUsuario();
+int filaSeleccionada = tblUsuarios.getSelectedRow();
+
+if (filaSeleccionada == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Seleccione un usuario de la tabla.",
+            "Selección requerida",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener la fila real, aunque la tabla esté ordenada
+int filaModelo = tblUsuarios.convertRowIndexToModel(filaSeleccionada);
+
+// Obtener los datos del usuario seleccionado
+String idUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+String nombreUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 1).toString();
+
+// Crear el objeto Usuario
+Usuario usuario = new Usuario();
+usuario.setIdUsuario(idUsuario);
+usuario.setNombreUsuario(nombreUsuario);
+
+// Abrir el formulario de modificación
+FrmModificarUsuario ventana = new FrmModificarUsuario(usuario);
 
 ventana.setLocationRelativeTo(this);
 
-ventana.setDefaultCloseOperation(
-        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-);
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarUsuarios();
+    }
+});
 
 ventana.setVisible(true);
+
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnCambiarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEstadoActionPerformed
         // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("CAMBIAR_ESTADO_USUARIO")) {
-
+        
+if (!SesionUsuario.tienePermiso("CAMBIAR_ESTADO_USUARIO")) {
     javax.swing.JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para bloquear o desbloquear usuarios.",
+            "No tiene permiso para cambiar el estado de usuarios.",
             "Acceso denegado",
             javax.swing.JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-javax.swing.JOptionPane.showMessageDialog(
+// Verificar que se haya seleccionado un usuario
+int filaSeleccionada = tblUsuarios.getSelectedRow();
+
+if (filaSeleccionada == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Seleccione un usuario de la tabla.",
+            "Selección requerida",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener los datos de la fila seleccionada
+int filaModelo = tblUsuarios.convertRowIndexToModel(filaSeleccionada);
+
+String idUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+String nombreUsuario = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 1).toString();
+
+String estadoActual = tblUsuarios.getModel()
+        .getValueAt(filaModelo, 3).toString();
+
+// Determinar la acción
+String accion = estadoActual.equalsIgnoreCase("Activo")
+        ? "desactivar" : "activar";
+
+// Pedir confirmación
+int confirmacion = javax.swing.JOptionPane.showConfirmDialog(
         this,
-        "Permiso verificado correctamente.\n"
-        + "El cambio de estado se implementará al conectar SQL Server.",
-        "Bloquear/desbloquear usuario",
-        javax.swing.JOptionPane.INFORMATION_MESSAGE
+        "¿Está seguro de que desea " + accion
+        + " al usuario '" + nombreUsuario + "'?",
+        "Confirmar cambio de estado",
+        javax.swing.JOptionPane.YES_NO_OPTION,
+        javax.swing.JOptionPane.QUESTION_MESSAGE
 );
+
+if (confirmacion != javax.swing.JOptionPane.YES_OPTION) {
+    return;
+}
+
+try {
+    UsuarioController controller = new UsuarioController();
+
+    boolean nuevoEstado = controller.cambiarEstadoUsuario(idUsuario);
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "El usuario '" + nombreUsuario + "' ahora está "
+            + (nuevoEstado ? "Activo." : "Inactivo."),
+            "Estado actualizado",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // Actualizar la tabla
+    cargarUsuarios();
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (java.sql.SQLException e) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No fue posible cambiar el estado del usuario:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            javax.swing.JOptionPane.ERROR_MESSAGE
+    );
+}
+
     }//GEN-LAST:event_btnCambiarEstadoActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("REGISTRAR_USUARIO")) {
+        
+if (!SesionUsuario.tienePermiso("REGISTRAR_USUARIO")) {
 
     javax.swing.JOptionPane.showMessageDialog(
             this,
@@ -481,7 +646,18 @@ ventana.setDefaultCloseOperation(
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
 );
 
+// Actualizar la tabla cuando se cierre el formulario
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarUsuarios();
+    }
+
+});
+
 ventana.setVisible(true);
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed

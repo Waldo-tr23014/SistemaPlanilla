@@ -9,12 +9,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
-
+import controllers.UsuarioController;
+import java.util.Arrays;
 /**
  *
  * @author ander
  */
 public class FrmRegistrarUsuario extends javax.swing.JFrame {
+    private final UsuarioController usuarioController = new UsuarioController();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRegistrarUsuario.class.getName());
     private final RolController rolController = new RolController();
@@ -214,12 +216,14 @@ private void cargarRolesCombo() {
         btnRegistrar.setBorderPainted(false);
         btnRegistrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRegistrar.setFocusable(false);
+        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setFocusable(false);
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -245,6 +249,73 @@ private void cargarRolesCombo() {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        // TODO add your handling code here:
+        
+char[] contrasenaChars = txtContrasena.getPassword();
+char[] confirmarChars = txtCinfirmarContrasena.getPassword();
+
+try {
+    String nombreUsuario = txtUsuario.getText().trim();
+
+    int indiceRol = cmbRol.getSelectedIndex();
+
+    if (indiceRol < 0 || indiceRol >= rolesCombo.size()) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un rol para el usuario."
+        );
+    }
+
+    Rol rolSeleccionado = rolesCombo.get(indiceRol);
+
+    String idUsuario = usuarioController.registrarUsuario(
+            nombreUsuario,
+            new String(contrasenaChars),
+            new String(confirmarChars),
+            rolSeleccionado.getIdRol()
+    );
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Usuario registrado correctamente.\n"
+            + "Identificador: " + idUsuario,
+            "Registro exitoso",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    dispose();
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible registrar el usuario:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+
+} finally {
+    Arrays.fill(contrasenaChars, '\0');
+    Arrays.fill(confirmarChars, '\0');
+}
+
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments

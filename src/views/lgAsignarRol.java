@@ -3,12 +3,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package views;
+import models.Usuario;
+import controllers.RolController;
+import models.Rol;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import controllers.UsuarioController;
 
 /**
  *
  * @author ander
  */
 public class lgAsignarRol extends javax.swing.JDialog {
+    private String idUsuarioSeleccionado;
+    private final RolController rolController = new RolController();
+private final List<Rol> rolesCombo = new ArrayList<>();
+private final UsuarioController usuarioController = new UsuarioController();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(lgAsignarRol.class.getName());
 
@@ -19,6 +31,66 @@ public class lgAsignarRol extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+    
+private void cargarRolesCombo() {
+
+    jComboBox1.removeAllItems();
+    rolesCombo.clear();
+
+    try {
+        List<Rol> roles = rolController.listarRoles();
+
+        for (Rol rol : roles) {
+            rolesCombo.add(rol);
+            jComboBox1.addItem(rol.getNombreRol());
+        }
+
+        // Obligar a seleccionar un nuevo rol
+        jComboBox1.setSelectedIndex(-1);
+
+    } catch (SecurityException e) {
+        JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+        );
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar los roles:\n" + e.getMessage(),
+                "Error de base de datos",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+    
+public lgAsignarRol(
+        java.awt.Frame parent,
+        boolean modal,
+        Usuario usuario) {
+
+    super(parent, modal);
+    initComponents();
+
+    if (usuario == null) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un usuario."
+        );
+    }
+
+    idUsuarioSeleccionado = usuario.getIdUsuario();
+
+    txtUsuario.setText(usuario.getNombreUsuario());
+    txtRolActual.setText(usuario.getNombreRol());
+
+    txtUsuario.setEditable(false);
+    txtRolActual.setEditable(false);
+    cargarRolesCombo();
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -151,6 +223,7 @@ public class lgAsignarRol extends javax.swing.JDialog {
         bntGuardarCambios.setBorderPainted(false);
         bntGuardarCambios.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         bntGuardarCambios.setFocusable(false);
+        bntGuardarCambios.addActionListener(this::bntGuardarCambiosActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
@@ -188,6 +261,68 @@ public class lgAsignarRol extends javax.swing.JDialog {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void bntGuardarCambiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntGuardarCambiosActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    int indiceRol = jComboBox1.getSelectedIndex();
+
+    // Comprobar que se seleccionó un rol
+    if (indiceRol < 0 || indiceRol >= rolesCombo.size()) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un nuevo rol."
+        );
+    }
+
+    // Obtener el rol seleccionado
+    Rol rolSeleccionado = rolesCombo.get(indiceRol);
+
+    // Evitar asignar el mismo rol
+    if (rolSeleccionado.getNombreRol().equals(
+            txtRolActual.getText())) {
+
+        throw new IllegalArgumentException(
+                "El usuario ya tiene asignado ese rol."
+        );
+    }
+
+    // Actualizar mediante el controlador
+    usuarioController.asignarRolUsuario(
+            idUsuarioSeleccionado,
+            rolSeleccionado.getIdRol()
+    );
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Rol asignado correctamente.",
+            "Operación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    dispose();
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible asignar el rol:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_bntGuardarCambiosActionPerformed
 
     /**
      * @param args the command line arguments

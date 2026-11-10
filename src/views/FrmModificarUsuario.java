@@ -3,12 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import models.Usuario;
+import controllers.UsuarioController;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+
 
 /**
  *
  * @author ander
  */
 public class FrmModificarUsuario extends javax.swing.JFrame {
+    private final UsuarioController usuarioController = new UsuarioController();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmModificarUsuario.class.getName());
 
@@ -18,6 +24,22 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
     public FrmModificarUsuario() {
         initComponents();
     }
+    
+public FrmModificarUsuario(Usuario usuario) {
+    initComponents();
+
+    if (usuario == null) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un usuario para modificar."
+        );
+    }
+
+    txtIdUsuario.setText(usuario.getIdUsuario());
+    txtUsuario.setText(usuario.getNombreUsuario());
+
+    txtIdUsuario.setEditable(false);
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,7 +57,7 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
         lblIdUsuario = new javax.swing.JLabel();
         txtIdUsuario = new javax.swing.JTextField();
         lblUsuario = new javax.swing.JLabel();
-        txtUsuaio = new javax.swing.JTextField();
+        txtUsuario = new javax.swing.JTextField();
         pnlAcciones = new javax.swing.JPanel();
         btnGuardarCambios = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -95,7 +117,7 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
         lblUsuario.setForeground(new java.awt.Color(51, 65, 85));
         lblUsuario.setText("Nombre del usuario:");
 
-        txtUsuaio.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
         pnlFormulario.setLayout(pnlFormularioLayout);
@@ -109,7 +131,7 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
                 .addGap(102, 102, 102)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblUsuario)
-                    .addComponent(txtUsuaio, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(123, Short.MAX_VALUE))
         );
         pnlFormularioLayout.setVerticalGroup(
@@ -122,7 +144,7 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtIdUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtUsuaio, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(158, Short.MAX_VALUE))
         );
 
@@ -138,6 +160,7 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
         btnGuardarCambios.setBorderPainted(false);
         btnGuardarCambios.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardarCambios.setFocusable(false);
+        btnGuardarCambios.addActionListener(this::btnGuardarCambiosActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
@@ -175,6 +198,53 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelarActionPerformed
 
+    private void btnGuardarCambiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarCambiosActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    String idUsuario = txtIdUsuario.getText();
+    String nombreUsuario = txtUsuario.getText();
+
+    // Validar y actualizar mediante el controlador
+    usuarioController.modificarUsuario(
+            idUsuario,
+            nombreUsuario
+    );
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Usuario modificado correctamente.",
+            "Modificación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // Cerrar el formulario
+    dispose();
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible modificar el usuario:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+        
+        
+    }//GEN-LAST:event_btnGuardarCambiosActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -211,6 +281,6 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
     private javax.swing.JPanel pnlEncabezado;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JTextField txtIdUsuario;
-    private javax.swing.JTextField txtUsuaio;
+    private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }

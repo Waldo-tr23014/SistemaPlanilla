@@ -204,6 +204,101 @@ public List<Usuario> buscarUsuarios(String textoBusqueda)
                 "No se obtuvo el identificador del usuario registrado."
         );
     }
+    
+    
+// Asignar un nuevo rol a un usuario
+public void asignarRolUsuario(
+        String idUsuarioActual,
+        String idUsuario,
+        String idRol) throws SQLException {
+
+    String sql = "{CALL sp_AsignarRolUsuario(?, ?, ?)}";
+
+    try (Connection conexion = Conexion.conectar();
+         CallableStatement sentencia = conexion.prepareCall(sql)) {
+
+        sentencia.setString(1, idUsuarioActual);
+        sentencia.setString(2, idUsuario);
+        sentencia.setString(3, idRol);
+
+        sentencia.execute();
+    }
+}
+
+    // Modificar el nombre de un usuario
+    public void modificarUsuario(
+            String idUsuarioActual,
+            String idUsuario,
+            String nombreUsuario) throws SQLException {
+
+        String sql = "{CALL sp_ModificarUsuario(?, ?, ?)}";
+
+        try (Connection conexion = Conexion.conectar();
+             CallableStatement sentencia =
+                     conexion.prepareCall(sql)) {
+
+            sentencia.setString(1, idUsuarioActual);
+            sentencia.setString(2, idUsuario);
+            sentencia.setString(3, nombreUsuario);
+
+            sentencia.execute();
+        }
+    }
+
+    
+    // Activar o desactivar un usuario
+    public boolean cambiarEstadoUsuario(
+            String idUsuarioActual,
+            String idUsuario) throws SQLException {
+
+        String sql = "{CALL sp_CambiarEstadoUsuario(?, ?)}";
+
+        try (Connection conexion = Conexion.conectar();
+             CallableStatement sentencia =
+                     conexion.prepareCall(sql)) {
+
+            sentencia.setString(1, idUsuarioActual);
+            sentencia.setString(2, idUsuario);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+
+                if (resultado.next()) {
+                    return resultado.getBoolean("estado");
+                }
+            }
+        }
+
+        throw new SQLException(
+                "No se pudo obtener el nuevo estado del usuario."
+        );
+    }
+
+    
+public void restablecerContrasena(
+        String idUsuarioActual,
+        String idUsuario,
+        String contrasenaHash) throws SQLException {
+
+    String sql = "{CALL sp_RestablecerContrasena(?, ?, ?)}";
+
+    try (Connection conexion = Conexion.conectar();
+         CallableStatement sentencia =
+                 conexion.prepareCall(sql)) {
+
+        // Usuario que realiza el restablecimiento
+        sentencia.setString(1, idUsuarioActual);
+
+        // Usuario cuya contraseña se modificará
+        sentencia.setString(2, idUsuario);
+
+        // Hash BCrypt generado por el controlador
+        sentencia.setString(3, contrasenaHash);
+
+        sentencia.execute();
+    }
+}
+
+
 
 
 

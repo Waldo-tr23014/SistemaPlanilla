@@ -10,6 +10,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import controllers.SesionUsuario;
+import controllers.BitacoraController;
 
 /**
  *
@@ -29,6 +30,44 @@ public class FrmUsuarios extends javax.swing.JFrame {
         
         
     }
+    
+private void registrarCambioEstadoEnBitacora(
+        String idUsuario,
+        String estadoAnterior,
+        boolean nuevoEstado) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        String accion = nuevoEstado
+                ? "ACTIVAR"
+                : "DESACTIVAR";
+
+        String estadoNuevo = nuevoEstado
+                ? "Activo"
+                : "Inactivo";
+
+        bitacora.registrarBitacora(
+                accion,
+                "Usuario",
+                idUsuario,
+                "EXITOSO",
+                "Se cambió el estado del usuario " + idUsuario,
+                "Estado anterior: " + estadoAnterior,
+                "Estado nuevo: " + estadoNuevo
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "El estado del usuario cambió, pero no se pudo "
+                        + "registrar la actividad en Bitácora.",
+                e
+        );
+    }
+}
+
     
 private void cargarUsuarios() {
 
@@ -588,6 +627,11 @@ try {
     UsuarioController controller = new UsuarioController();
 
     boolean nuevoEstado = controller.cambiarEstadoUsuario(idUsuario);
+    registrarCambioEstadoEnBitacora(
+        idUsuario,
+        estadoActual,
+        nuevoEstado
+);
 
     javax.swing.JOptionPane.showMessageDialog(
             this,
@@ -624,6 +668,7 @@ try {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        
         
 if (!SesionUsuario.tienePermiso("REGISTRAR_USUARIO")) {
 

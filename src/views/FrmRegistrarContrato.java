@@ -3,6 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.ContratoController;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import controllers.BitacoraController;
+
 
 /**
  *
@@ -12,12 +20,142 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRegistrarContrato.class.getName());
 
+    private final ContratoController contratoController =
+        new ContratoController();
+
+private List<String[]> empleadosCombo;
     /**
      * Creates new form FrmRegistrarContrato
      */
     public FrmRegistrarContrato() {
         initComponents();
+        configurarFormulario(); 
+         cargarEmpleados();
+         actualizarCampoFechaFin();
     }
+    
+private void registrarContratoEnBitacora(String idContrato) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "REGISTRAR",
+                "Contrato",
+                idContrato,
+                "EXITOSO",
+                "Se registró el contrato laboral " + idContrato,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+
+        java.util.logging.Logger.getLogger(
+                FrmRegistrarContrato.class.getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "El contrato se guardó, pero no se pudo "
+                + "registrar la actividad en bitácora.",
+                e
+        );
+    }
+}
+
+    
+private void actualizarCampoFechaFin() {
+
+    String tipoContrato =
+            (String) cmbTipoContrato.getSelectedItem();
+
+    boolean esTemporal = "Temporal".equals(tipoContrato);
+
+    txtFechaFin.setEnabled(esTemporal);
+
+    if (!esTemporal) {
+        txtFechaFin.setText("");
+    }
+}
+
+    
+private void configurarFormulario() {
+
+    // Tipos permitidos por SQL Server
+    cmbTipoContrato.removeAllItems();
+    cmbTipoContrato.addItem("Temporal");
+    cmbTipoContrato.addItem("Permanente");
+    cmbTipoContrato.setSelectedIndex(0);
+
+    // Estado inicial definido por el procedimiento almacenado
+    cmbEstado.removeAllItems();
+    cmbEstado.addItem("Activo");
+    cmbEstado.setSelectedIndex(0);
+    cmbEstado.setEnabled(false);
+
+    // Preparar campos de fechas
+    txtFechaInicio.setText("");
+    txtFechaFin.setText("");
+
+    txtFechaInicio.setToolTipText("Formato: AAAA-MM-DD");
+    txtFechaFin.setToolTipText("Formato: AAAA-MM-DD");
+
+    // Los empleados se cargarán posteriormente desde SQL Server
+    cmbEmpleado.removeAllItems();
+    cmbEmpleado.setEnabled(false);
+}
+
+
+private void cargarEmpleados() {
+
+    cmbEmpleado.removeAllItems();
+    cmbEmpleado.setEnabled(false);
+
+    try {
+        empleadosCombo =
+                contratoController.listarEmpleadosParaContrato();
+
+        for (String[] empleado : empleadosCombo) {
+
+            String idEmpleado = empleado[0];
+            String nombre = empleado[1];
+
+            cmbEmpleado.addItem(
+                    idEmpleado + " - " + nombre
+            );
+        }
+
+        if (empleadosCombo.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No existen empleados registrados.\n"
+                    + "Debe registrar un empleado antes "
+                    + "de crear un contrato.",
+                    "Sin empleados disponibles",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } else {
+            cmbEmpleado.setEnabled(true);
+        }
+
+        // Exigir una selección explícita
+        cmbEmpleado.setSelectedIndex(-1);
+
+    } catch (SQLException | SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar los empleados:\n"
+                + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -104,6 +242,7 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
         cmbTipoContrato.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         cmbTipoContrato.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmbTipoContrato.setPreferredSize(new java.awt.Dimension(300, 35));
+        cmbTipoContrato.addActionListener(this::cmbTipoContratoActionPerformed);
 
         lblFechaInicio.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         lblFechaInicio.setForeground(new java.awt.Color(51, 65, 85));
@@ -187,6 +326,7 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
         btnGuardar.setBorderPainted(false);
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setFocusable(false);
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
         btnCancelar.setBackground(new java.awt.Color(36, 77, 112));
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -195,6 +335,7 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
         btnCancelar.setBorderPainted(false);
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setFocusable(false);
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -221,6 +362,118 @@ public class FrmRegistrarContrato extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbTipoContratoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoContratoActionPerformed
+        // TODO add your handling code here:
+        actualizarCampoFechaFin();
+    }//GEN-LAST:event_cmbTipoContratoActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Verificar que se haya seleccionado un empleado
+    int indiceEmpleado = cmbEmpleado.getSelectedIndex();
+
+    if (empleadosCombo == null
+            || indiceEmpleado < 0
+            || indiceEmpleado >= empleadosCombo.size()) {
+
+        throw new IllegalArgumentException(
+                "Debe seleccionar un empleado."
+        );
+    }
+
+    // Obtener el identificador real del empleado
+    String idEmpleado = empleadosCombo.get(indiceEmpleado)[0];
+
+    // Obtener el tipo de contrato
+    String tipoContrato =
+            (String) cmbTipoContrato.getSelectedItem();
+
+    // Leer las fechas introducidas
+    String textoInicio = txtFechaInicio.getText().trim();
+    String textoFin = txtFechaFin.getText().trim();
+
+    if (textoInicio.isEmpty()) {
+        throw new IllegalArgumentException(
+                "Debe ingresar la fecha de inicio."
+        );
+    }
+
+    // Convertir fecha de inicio
+    LocalDate fechaInicio = LocalDate.parse(textoInicio);
+
+    // Convertir fecha de finalización cuando corresponda
+    LocalDate fechaFin = null;
+
+    if ("Temporal".equals(tipoContrato)) {
+
+        if (textoFin.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar la fecha de finalización."
+            );
+        }
+
+        fechaFin = LocalDate.parse(textoFin);
+    }
+
+    // Registrar contrato mediante el controlador
+    String idContrato = contratoController.registrarContrato(
+            idEmpleado,
+            tipoContrato,
+            fechaInicio,
+            fechaFin
+    );
+    // guardar la actividad en Bitácora
+registrarContratoEnBitacora(idContrato);
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Contrato registrado correctamente.\n"
+            + "Identificador: " + idContrato,
+            "Operación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    dispose();
+
+} catch (DateTimeParseException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "El formato de fecha no es válido.\n"
+            + "Utilice el formato AAAA-MM-DD.\n"
+            + "Ejemplo: 2026-11-10",
+            "Fecha inválida",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible registrar el contrato:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments

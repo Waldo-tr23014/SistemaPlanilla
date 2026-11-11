@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import controllers.UsuarioController;
+import controllers.BitacoraController;
 
 /**
  *
@@ -31,6 +32,36 @@ private final UsuarioController usuarioController = new UsuarioController();
         super(parent, modal);
         initComponents();
     }
+    
+private void registrarAsignacionRolEnBitacora(
+        String idUsuario,
+        String rolAnterior,
+        String rolNuevo) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "ASIGNAR",
+                "Usuario",
+                idUsuario,
+                "EXITOSO",
+                "Se cambió el rol del usuario " + idUsuario,
+                "Rol anterior: " + rolAnterior,
+                "Rol nuevo: " + rolNuevo
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "El rol se asignó correctamente, pero no se "
+                        + "pudo registrar en Bitácora.",
+                e
+        );
+    }
+}
+
     
 private void cargarRolesCombo() {
 
@@ -292,6 +323,11 @@ try {
             idUsuarioSeleccionado,
             rolSeleccionado.getIdRol()
     );
+    registrarAsignacionRolEnBitacora(
+        idUsuarioSeleccionado,
+        txtRolActual.getText(),
+        rolSeleccionado.getNombreRol()
+);
 
     JOptionPane.showMessageDialog(
             this,

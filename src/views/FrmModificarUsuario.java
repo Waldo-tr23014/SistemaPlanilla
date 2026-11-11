@@ -7,7 +7,7 @@ import models.Usuario;
 import controllers.UsuarioController;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-
+import controllers.BitacoraController;
 
 /**
  *
@@ -24,6 +24,37 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
     public FrmModificarUsuario() {
         initComponents();
     }
+    
+private void registrarModificacionUsuarioEnBitacora(
+        String idUsuarioModificado) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "MODIFICAR",
+                "Usuario",
+                idUsuarioModificado,
+                "EXITOSO",
+                "Se modificó el usuario "
+                        + idUsuarioModificado,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        java.util.logging.Logger.getLogger(
+                getClass().getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "El usuario se modificó, pero no se pudo "
+                        + "registrar la actividad en Bitácora.",
+                e
+        );
+    }
+}
+
     
 public FrmModificarUsuario(Usuario usuario) {
     initComponents();
@@ -210,6 +241,7 @@ try {
             idUsuario,
             nombreUsuario
     );
+    registrarModificacionUsuarioEnBitacora(idUsuario);
 
     JOptionPane.showMessageDialog(
             this,

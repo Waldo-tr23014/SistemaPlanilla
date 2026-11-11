@@ -4,6 +4,13 @@
  */
 package views;
 import controllers.SesionUsuario;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import controllers.ContratoController;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -12,14 +19,74 @@ import controllers.SesionUsuario;
 public class FrmContratos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmContratos.class.getName());
-
+private final ContratoController contratoController =
+        new ContratoController();
     /**
      * Creates new form FrmContratos
      */
     public FrmContratos() {
         initComponents();
         aplicarPermisos();
+        if (SesionUsuario.tienePermiso("CONSULTAR_CONTRATOS")) {
+        cargarContratos();
+    } else {
+        JOptionPane.showMessageDialog(
+                this,
+                "No tiene permiso para consultar contratos.",
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+        );
     }
+    }
+    
+private void cargarContratos() {
+
+    DefaultTableModel modelo = new DefaultTableModel(
+        new Object[]{
+            "ID CONTRATO",
+            "EMPLEADO",
+            "TIPO DE CONTRATO",
+            "FECHA INICIO",
+            "FECHA FINALIZACION",
+            "ESTADO"
+        }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int fila, int columna) {
+            return false;
+        }
+    };
+
+    try {
+        List<String[]> contratos =
+                contratoController.listarContratos();
+
+        for (String[] contrato : contratos) {
+
+            modelo.addRow(new Object[]{
+                contrato[0], // ID del contrato
+                contrato[2], // Nombre del empleado
+                contrato[3], // Tipo de contrato
+                contrato[4], // Fecha de inicio
+                contrato[5] == null ? "" : contrato[5],
+                contrato[6]  // Estado
+            });
+        }
+
+    } catch (SQLException | SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar los contratos:\n"
+                + e.getMessage(),
+                "Error al consultar contratos",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    tblContratos.setModel(modelo);
+}
+
     private void aplicarPermisos() {
 
     // Mostrar Nuevo contrato únicamente si tiene permiso
@@ -115,6 +182,7 @@ public class FrmContratos extends javax.swing.JFrame {
         btnBuscar.setBorderPainted(false);
         btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscar.setFocusable(false);
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         javax.swing.GroupLayout pnlBusquedaLayout = new javax.swing.GroupLayout(pnlBusqueda);
         pnlBusqueda.setLayout(pnlBusquedaLayout);
@@ -159,7 +227,7 @@ public class FrmContratos extends javax.swing.JFrame {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -256,34 +324,177 @@ ventana.setDefaultCloseOperation(
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
 );
 
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarContratos();
+    }
+});
+
 ventana.setVisible(true);
     }//GEN-LAST:event_btnNuevoActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("MODIFICAR_CONTRATO")) {
-
-    javax.swing.JOptionPane.showMessageDialog(
+        
+if (!SesionUsuario.tienePermiso("MODIFICAR_CONTRATO")) {
+    JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para modificar contratos.",
+            "No tiene permiso para modificar contratos.",
             "Acceso denegado",
-            javax.swing.JOptionPane.WARNING_MESSAGE
+            JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-// Abrir el formulario para modificar contratos
-FrmModificarContrato ventana = new FrmModificarContrato();
+// Verificar que se haya seleccionado un contrato
+int filaSeleccionada = tblContratos.getSelectedRow();
+
+if (filaSeleccionada == -1) {
+    JOptionPane.showMessageDialog(
+            this,
+            "Debe seleccionar un contrato de la tabla.",
+            "Selección requerida",
+            JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener la fila del modelo
+int filaModelo =
+        tblContratos.convertRowIndexToModel(filaSeleccionada);
+
+// Obtener el identificador del contrato
+String idContrato = tblContratos.getModel()
+        .getValueAt(filaModelo, 0).toString();
+
+try {
+    // Recuperar el contrato completo desde el controlador
+    List<String[]> contratos = contratoController.listarContratos();
+
+    String[] contratoSeleccionado = null;
+
+    for (String[] contrato : contratos) {
+        if (idContrato.equals(contrato[0])) {
+            contratoSeleccionado = contrato;
+            break;
+        }
+    }
+
+    if (contratoSeleccionado == null) {
+        throw new IllegalArgumentException(
+                "No se encontró el contrato seleccionado."
+        );
+    }
+
+    // Abrir el formulario con los datos del contrato
+    
+FrmModificarContrato ventana =
+        new FrmModificarContrato(contratoSeleccionado);
 
 ventana.setLocationRelativeTo(this);
 
-ventana.setDefaultCloseOperation(
-        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-);
+// Actualizar la tabla cuando se cierre el formulario
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+        cargarContratos();
+    }
+});
 
 ventana.setVisible(true);
+
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible cargar el contrato:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
     }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Obtener el texto introducido
+    String textoBusqueda = txtBuscar.getText().trim();
+
+    // Si está vacío, mostrar todos los contratos
+    if (textoBusqueda.isEmpty()) {
+        cargarContratos();
+        return;
+    }
+
+    // Buscar contratos mediante el controlador
+    List<String[]> contratos =
+            contratoController.buscarContratos(textoBusqueda);
+
+    // Obtener el modelo de la tabla
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblContratos.getModel();
+
+    // Limpiar las filas anteriores
+    modelo.setRowCount(0);
+
+    // Mostrar los contratos encontrados
+    for (String[] contrato : contratos) {
+
+        modelo.addRow(new Object[]{
+            contrato[0], // ID del contrato
+            contrato[2], // Nombre del empleado
+            contrato[3], // Tipo de contrato
+            contrato[4], // Fecha de inicio
+            contrato[5] == null ? "" : contrato[5],
+            contrato[6]  // Estado
+        });
+    }
+
+    if (contratos.isEmpty()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "No se encontraron contratos para: "
+                + textoBusqueda,
+                "Sin resultados",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible buscar los contratos:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments

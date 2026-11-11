@@ -13,6 +13,7 @@ import models.Permiso;
 import java.util.HashSet;
 import java.util.Set;
 import javax.swing.DefaultListModel;
+import controllers.BitacoraController;
 
 /**
  *
@@ -41,6 +42,33 @@ private final DefaultListModel<String> modeloAsignados =
 
     cargarRolesCombo();
     }
+    
+private void registrarPermisosEnBitacora(String idRol) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "MODIFICAR",
+                "Rol",
+                idRol,
+                "EXITOSO",
+                "Se actualizaron los permisos del rol " + idRol,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "Los permisos se guardaron, pero falló "
+                        + "el registro en Bitácora.",
+                e
+        );
+    }
+}
+
     
 private void cargarPermisosRol() {
 
@@ -493,6 +521,8 @@ try {
             rolSeleccionado.getIdRol(),
             permisosSeleccionados
     );
+    // Registrar la operación en Bitácora
+registrarPermisosEnBitacora(rolSeleccionado.getIdRol());
 
     JOptionPane.showMessageDialog(
             this,

@@ -3,6 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.ContratoController;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import controllers.BitacoraController;
 
 /**
  *
@@ -15,9 +21,138 @@ public class FrmModificarContrato extends javax.swing.JFrame {
     /**
      * Creates new form FrmModificarContrato
      */
+    private String idContratoSeleccionado;
     public FrmModificarContrato() {
         initComponents();
+        configurarFormulario();
     }
+    
+    
+private void registrarModificacionEnBitacora(String idContrato) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "MODIFICAR",
+                "Contrato",
+                idContrato,
+                "EXITOSO",
+                "Se modificó el contrato laboral " + idContrato,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+
+        java.util.logging.Logger.getLogger(
+                FrmModificarContrato.class.getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "El contrato se modificó, pero no se pudo registrar "
+                        + "la actividad en bitácora.",
+                e
+        );
+    }
+}
+
+    
+private void actualizarCampoFechaFin() {
+
+    String tipoContrato =
+            (String) cmbTipoContrato.getSelectedItem();
+
+    boolean esTemporal = "Temporal".equals(tipoContrato);
+
+    txtFechaFin.setEnabled(esTemporal);
+
+    if (!esTemporal) {
+        txtFechaFin.setText("");
+    }
+}
+
+    
+public FrmModificarContrato(String[] contrato) {
+
+    this();
+
+    if (contrato == null || contrato.length < 8) {
+        throw new IllegalArgumentException(
+                "Los datos del contrato seleccionado no son válidos."
+        );
+    }
+
+    // Guardar el identificador del contrato
+    idContratoSeleccionado = contrato[0];
+
+    // Mostrar identificador
+    txtIdContrato.setText(idContratoSeleccionado);
+
+    // Mostrar empleado
+    cmbEmpleado.addItem(
+            contrato[1] + " - " + contrato[2]
+    );
+    cmbEmpleado.setSelectedIndex(0);
+    cmbEmpleado.setEnabled(false);
+
+    // Seleccionar tipo de contrato
+    cmbTipoContrato.setSelectedItem(contrato[3]);
+
+    // Mostrar fecha de inicio
+    txtFechaInicio.setText(
+            contrato[4].substring(0, 10)
+    );
+
+    // Mostrar fecha de finalización, si existe
+    txtFechaFin.setText(
+            contrato[5] == null
+                    ? ""
+                    : contrato[5].substring(0, 10)
+    );
+
+    // Seleccionar estado actual
+    cmbEstado.setSelectedItem(contrato[6]);
+    cmbEstado.setEnabled(false);
+    
+    actualizarCampoFechaFin();
+
+    // Centrar ventana
+    setLocationRelativeTo(null);
+}
+
+    
+private void configurarFormulario() {
+
+    // El identificador del contrato no se puede modificar
+    txtIdContrato.setEditable(false);
+
+    // Tipos de contrato permitidos
+    cmbTipoContrato.removeAllItems();
+    cmbTipoContrato.addItem("Temporal");
+    cmbTipoContrato.addItem("Permanente");
+    cmbTipoContrato.setSelectedIndex(-1);
+
+    // Estados permitidos por SQL Server
+    cmbEstado.removeAllItems();
+    cmbEstado.addItem("Activo");
+    cmbEstado.addItem("Suspendido");
+    cmbEstado.addItem("Finalizado");
+    cmbEstado.addItem("Despedido");
+    cmbEstado.setSelectedIndex(-1);
+
+    // Preparar los campos de fechas
+    txtFechaInicio.setText("");
+    txtFechaFin.setText("");
+
+    txtFechaInicio.setToolTipText("Formato: AAAA-MM-DD");
+    txtFechaFin.setToolTipText("Formato: AAAA-MM-DD");
+
+    // Los empleados se cargarán posteriormente
+    cmbEmpleado.removeAllItems();
+    cmbEmpleado.setEnabled(false);
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -51,7 +186,6 @@ public class FrmModificarContrato extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Modificar Contrato");
         setAlwaysOnTop(true);
-        setPreferredSize(new java.awt.Dimension(750, 600));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -112,6 +246,7 @@ public class FrmModificarContrato extends javax.swing.JFrame {
 
         cmbTipoContrato.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         cmbTipoContrato.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbTipoContrato.addActionListener(this::cmbTipoContratoActionPerformed);
 
         lblFechaInicio.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         lblFechaInicio.setForeground(new java.awt.Color(51, 65, 85));
@@ -204,10 +339,12 @@ public class FrmModificarContrato extends javax.swing.JFrame {
         btnGuardarCambios.setBorderPainted(false);
         btnGuardarCambios.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardarCambios.setFocusable(false);
+        btnGuardarCambios.addActionListener(this::btnGuardarCambiosActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
         btnCancelar.setText("CANCELAR");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -234,6 +371,127 @@ public class FrmModificarContrato extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbTipoContratoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoContratoActionPerformed
+        // TODO add your handling code here:
+        actualizarCampoFechaFin();
+    }//GEN-LAST:event_cmbTipoContratoActionPerformed
+
+    private void btnGuardarCambiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarCambiosActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Verificar que exista un contrato seleccionado
+    if (idContratoSeleccionado == null
+            || idContratoSeleccionado.trim().isEmpty()) {
+
+        throw new IllegalArgumentException(
+                "No se ha seleccionado un contrato válido."
+        );
+    }
+
+    // Obtener el tipo de contrato
+    String tipoContrato =
+            (String) cmbTipoContrato.getSelectedItem();
+
+    // Obtener las fechas
+    String textoInicio = txtFechaInicio.getText().trim();
+    String textoFin = txtFechaFin.getText().trim();
+
+    if (textoInicio.isEmpty()) {
+        throw new IllegalArgumentException(
+                "Debe ingresar la fecha de inicio."
+        );
+    }
+
+    // Convertir la fecha de inicio
+    LocalDate fechaInicio = LocalDate.parse(textoInicio);
+
+    // Convertir fecha de finalización si es temporal
+    LocalDate fechaFin = null;
+
+    if ("Temporal".equals(tipoContrato)) {
+
+        if (textoFin.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar la fecha de finalización."
+            );
+        }
+
+        fechaFin = LocalDate.parse(textoFin);
+    }
+
+    // Confirmar la modificación
+    int confirmacion = JOptionPane.showConfirmDialog(
+            this,
+            "¿Desea guardar los cambios del contrato "
+            + idContratoSeleccionado + "?",
+            "Confirmar modificación",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (confirmacion != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    // Ejecutar modificación mediante el controlador
+    ContratoController controller = new ContratoController();
+
+    controller.modificarContrato(
+            idContratoSeleccionado,
+            tipoContrato,
+            fechaInicio,
+            fechaFin
+    );
+    registrarModificacionEnBitacora(idContratoSeleccionado);
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Contrato modificado correctamente.",
+            "Operación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // Cerrar el formulario
+    dispose();
+
+} catch (DateTimeParseException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "El formato de fecha no es válido.\n"
+            + "Utilice AAAA-MM-DD.\n"
+            + "Ejemplo: 2026-11-10",
+            "Fecha inválida",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible modificar el contrato:\n"
+            + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnGuardarCambiosActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments

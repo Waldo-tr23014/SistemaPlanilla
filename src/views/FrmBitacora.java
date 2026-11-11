@@ -4,11 +4,21 @@
  */
 package views;
 import controllers.SesionUsuario;
+import controllers.BitacoraController;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author ander
  */
 public class FrmBitacora extends javax.swing.JFrame {
+    private final BitacoraController bitacoraController =
+        new BitacoraController();
+    private List<String[]> registrosTabla = new java.util.ArrayList<>();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmBitacora.class.getName());
 
@@ -17,13 +27,139 @@ public class FrmBitacora extends javax.swing.JFrame {
      */
     public FrmBitacora() {
         initComponents();
+        
+btnVerDetalle.setEnabled(false);
+
+btnVerDetalle.setVisible(
+        SesionUsuario.tienePermiso("CONSULTAR_BITACORA")
+);
+
+jTable1.getSelectionModel().addListSelectionListener(e -> {
+
+    if (!e.getValueIsAdjusting()) {
+
+        boolean haySeleccion =
+                jTable1.getSelectedRow() >= 0;
+
+        boolean tienePermiso =
+                SesionUsuario.tienePermiso("CONSULTAR_BITACORA");
+
+        btnVerDetalle.setEnabled(
+                haySeleccion && tienePermiso
+        );
+    }
+});
+
         // Opciones iniciales de los filtros
     cmbUsuario.removeAllItems();
     cmbUsuario.addItem("Todos");
 
     cmbAccion.removeAllItems();
     cmbAccion.addItem("Todas");
+   cargarFiltrosBitacora();
+    cargarBitacora();
     }
+    
+private void cargarBitacora() {
+
+    DefaultTableModel modelo = new DefaultTableModel(
+            new Object[]{
+                "ID",
+                "Usuario",
+                "Fecha y hora",
+                "Resultado"
+            }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int fila, int columna) {
+            return false;
+        }
+    };
+
+    try {
+        List<String[]> registros =
+                bitacoraController.listarBitacora("");
+        registrosTabla = registros;
+
+        for (String[] registro : registros) {
+
+            modelo.addRow(new Object[]{
+                registro[0], // ID de bitácora
+                registro[1], // Usuario
+                registro[5], // Fecha y hora
+                registro[6]  // Resultado
+            });
+        }
+
+    } catch (SQLException | SecurityException
+             | IllegalArgumentException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar la bitácora:\n"
+                        + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    jTable1.setModel(modelo);
+}
+
+private void cargarFiltrosBitacora() {
+
+    try {
+        List<String[]> registros =
+                bitacoraController.listarBitacora("");
+
+        java.util.Set<String> usuarios =
+                new java.util.TreeSet<>();
+
+        java.util.Set<String> acciones =
+                new java.util.TreeSet<>();
+
+        for (String[] registro : registros) {
+
+            if (registro[1] != null
+                    && !registro[1].isBlank()) {
+                usuarios.add(registro[1]);
+            }
+
+            if (registro[2] != null
+                    && !registro[2].isBlank()) {
+                acciones.add(registro[2]);
+            }
+        }
+
+        // Llenar filtro de usuarios
+        cmbUsuario.removeAllItems();
+        cmbUsuario.addItem("Todos");
+
+        for (String usuario : usuarios) {
+            cmbUsuario.addItem(usuario);
+        }
+
+        // Llenar filtro de acciones
+        cmbAccion.removeAllItems();
+        cmbAccion.addItem("Todas");
+
+        for (String accion : acciones) {
+            cmbAccion.addItem(accion);
+        }
+
+    } catch (SQLException | SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar los filtros:\n"
+                        + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -124,6 +260,7 @@ public class FrmBitacora extends javax.swing.JFrame {
         btnBuscar.setBorderPainted(false);
         btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscar.setFocusable(false);
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         btnLimpiar.setBackground(new java.awt.Color(36, 77, 112));
         btnLimpiar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -278,37 +415,186 @@ public class FrmBitacora extends javax.swing.JFrame {
 
     private void btnVerDetalleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerDetalleActionPerformed
         // TODO add your handling code here:
-        if (!SesionUsuario.tienePermiso("CONSULTAR_BITACORA")) {
-
-    javax.swing.JOptionPane.showMessageDialog(
+       
+if (!SesionUsuario.tienePermiso("CONSULTAR_BITACORA")) {
+    JOptionPane.showMessageDialog(
             this,
-            "No tienes permiso para consultar la bitácora.",
+            "No tiene permiso para consultar la bitácora.",
             "Acceso denegado",
-            javax.swing.JOptionPane.WARNING_MESSAGE
+            JOptionPane.WARNING_MESSAGE
     );
-
     return;
 }
 
-// Abrir el diálogo de detalle
+int filaSeleccionada = jTable1.getSelectedRow();
+
+if (filaSeleccionada < 0) {
+    JOptionPane.showMessageDialog(
+            this,
+            "Seleccione un registro de la bitácora.",
+            "Aviso",
+            JOptionPane.WARNING_MESSAGE
+    );
+    return;
+}
+
+// Obtener la fila real del modelo
+int filaModelo =
+        jTable1.convertRowIndexToModel(filaSeleccionada);
+
+if (filaModelo >= registrosTabla.size()) {
+    JOptionPane.showMessageDialog(
+            this,
+            "No se encontraron los datos del registro seleccionado.",
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+    );
+    return;
+}
+
+// Recuperar los diez campos del registro
+String[] registroSeleccionado =
+        registrosTabla.get(filaModelo);
+
+// Abrir el diálogo con los datos reales
 DlgDetalleBitacora ventana =
-        new DlgDetalleBitacora(this, true);
+        new DlgDetalleBitacora(
+                this,
+                true,
+                registroSeleccionado
+        );
 
 ventana.setLocationRelativeTo(this);
 ventana.setVisible(true);
+
         
     }//GEN-LAST:event_btnVerDetalleActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        // TODO add your handling code here:
-        // Limpiar los campos de fechas
-txtFechaInicio.setText("");
-txtFechaFinal.setText("");
+        
+    // Limpiar las fechas
+    txtFechaInicio.setText("");
+    txtFechaFinal.setText("");
 
-// Restablecer los filtros
-cmbUsuario.setSelectedIndex(0);
-cmbAccion.setSelectedIndex(0);
+    // Restablecer los filtros
+    cmbUsuario.setSelectedIndex(0);
+    cmbAccion.setSelectedIndex(0);
+
+    // Volver a mostrar todos los registros
+    cargarBitacora();
     }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Obtener usuario seleccionado
+    String usuarioFiltro =
+            (String) cmbUsuario.getSelectedItem();
+
+    if (usuarioFiltro == null
+            || usuarioFiltro.equals("Todos")) {
+        usuarioFiltro = null;
+    }
+
+    // Obtener acción seleccionada
+    String accionFiltro =
+            (String) cmbAccion.getSelectedItem();
+
+    if (accionFiltro == null
+            || accionFiltro.equals("Todas")) {
+        accionFiltro = null;
+    }
+
+    // Obtener fechas
+    String textoInicio = txtFechaInicio.getText().trim();
+    String textoFin = txtFechaFinal.getText().trim();
+
+    LocalDate fechaInicio = textoInicio.isEmpty()
+            ? null : LocalDate.parse(textoInicio);
+
+    LocalDate fechaFin = textoFin.isEmpty()
+            ? null : LocalDate.parse(textoFin);
+
+    // Consultar los registros filtrados
+    List<String[]> registros =
+            bitacoraController.listarBitacora(
+                    "",
+                    usuarioFiltro,
+                    accionFiltro,
+                    fechaInicio,
+                    fechaFin
+            );
+    registrosTabla = registros;
+
+    // Preparar la tabla
+    DefaultTableModel modelo = new DefaultTableModel(
+            new Object[]{
+                "ID",
+                "Usuario",
+                "Fecha y hora",
+                "Resultado"
+            }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int fila, int columna) {
+            return false;
+        }
+    };
+
+    // Mostrar los resultados
+    for (String[] registro : registros) {
+        modelo.addRow(new Object[]{
+            registro[0],
+            registro[1],
+            registro[5],
+            registro[6]
+        });
+    }
+
+    jTable1.setModel(modelo);
+
+    if (registros.isEmpty()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "No se encontraron registros con esos filtros.",
+                "Sin resultados",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+} catch (java.time.format.DateTimeParseException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Formato de fecha incorrecto.\n"
+                    + "Utilice AAAA-MM-DD.",
+            "Fecha inválida",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible buscar en la bitácora:\n"
+                    + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+        
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments

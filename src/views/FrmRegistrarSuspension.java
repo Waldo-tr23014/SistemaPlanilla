@@ -3,6 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+import controllers.SuspensionController;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import controllers.BitacoraController;
 
 /**
  *
@@ -15,9 +22,159 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
     /**
      * Creates new form FrmRegistrarSuspension
      */
+    private final SuspensionController suspensionController =
+        new SuspensionController();
+
+private List<String[]> tiposSuspensionCombo;
+private List<String[]> contratosCombo;
     public FrmRegistrarSuspension() {
         initComponents();
+        cargarTiposSuspension();
+        cargarContratosActivos();
+
+    cmbContrato.addActionListener(
+            e -> actualizarEmpleadoSeleccionado()
+    );
     }
+    
+    
+private void registrarSuspensionEnBitacora(String idSuspension) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "REGISTRAR",
+                "SuspensionContrato",
+                idSuspension,
+                "EXITOSO",
+                "Se registró la suspensión " + idSuspension,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+
+        java.util.logging.Logger.getLogger(
+                FrmRegistrarSuspension.class.getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "La suspensión se registró, pero no se pudo "
+                        + "guardar la actividad en Bitácora.",
+                e
+        );
+    }
+}
+
+    
+private void cargarTiposSuspension() {
+
+    cmbTipoSuspension.removeAllItems();
+    cmbTipoSuspension.setEnabled(false);
+
+    try {
+        tiposSuspensionCombo =
+                suspensionController.listarTiposSuspension();
+
+        for (String[] tipo : tiposSuspensionCombo) {
+
+            String nombreTipo = tipo[1];
+
+            cmbTipoSuspension.addItem(nombreTipo);
+            
+        }
+
+        // Obligar a seleccionar un tipo
+        cmbTipoSuspension.setSelectedIndex(-1);
+
+        if (tiposSuspensionCombo.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No existen tipos de suspensión registrados.",
+                    "Sin tipos disponibles",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } else {
+            cmbTipoSuspension.setEnabled(true);
+        }
+
+    } catch (SQLException | SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar los tipos de suspensión:\n"
+                + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+private void cargarContratosActivos() {
+
+    cmbContrato.removeAllItems();
+    cmbContrato.setEnabled(false);
+    txtEmpleado.setText("");
+
+    try {
+        contratosCombo =
+                suspensionController.listarContratosActivosParaSuspension();
+
+        for (String[] contrato : contratosCombo) {
+
+            String idContrato = contrato[0];
+            String nombreEmpleado = contrato[2];
+
+            cmbContrato.addItem(
+                    idContrato + " - " + nombreEmpleado
+            );
+        }
+
+        cmbContrato.setSelectedIndex(-1);
+
+        if (contratosCombo.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No existen contratos activos disponibles.",
+                    "Sin contratos",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            cmbContrato.setEnabled(true);
+        }
+
+    } catch (SQLException | SecurityException e) {
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar los contratos:\n"
+                        + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
+private void actualizarEmpleadoSeleccionado() {
+
+    int indice = cmbContrato.getSelectedIndex();
+
+    if (contratosCombo != null
+            && indice >= 0
+            && indice < contratosCombo.size()) {
+
+        txtEmpleado.setText(
+                contratosCombo.get(indice)[2]
+        );
+
+    } else {
+        txtEmpleado.setText("");
+    }
+}
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -43,6 +200,8 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
         lblMotivo = new javax.swing.JLabel();
         spMotivo = new javax.swing.JScrollPane();
         txtMotivo = new javax.swing.JTextArea();
+        jLabel1 = new javax.swing.JLabel();
+        cmbTipoSuspension = new javax.swing.JComboBox<>();
         pnlAcciones = new javax.swing.JPanel();
         btnGuardar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -115,7 +274,7 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
 
         lblMotivo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblMotivo.setForeground(new java.awt.Color(51, 65, 85));
-        lblMotivo.setText("Motivo de la Suspensión:");
+        lblMotivo.setText("Observaciones");
 
         txtMotivo.setColumns(20);
         txtMotivo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
@@ -124,20 +283,24 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
         txtMotivo.setWrapStyleWord(true);
         spMotivo.setViewportView(txtMotivo);
 
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel1.setText("Tipo de Suspensión:");
+
+        cmbTipoSuspension.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
         pnlFormulario.setLayout(pnlFormularioLayout);
         pnlFormularioLayout.setHorizontalGroup(
             pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(61, 61, 61)
-                .addComponent(spMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 604, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 604, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 85, Short.MAX_VALUE))
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(47, 47, 47)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(lblMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
                         .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblContrato, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -155,7 +318,12 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
                                     .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(lblEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(txtEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGap(73, 73, 73)))))))
+                                    .addGap(73, 73, 73)))))
+                    .addGroup(pnlFormularioLayout.createSequentialGroup()
+                        .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbTipoSuspension, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         pnlFormularioLayout.setVerticalGroup(
             pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -176,10 +344,14 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtFechaFin))
-                .addGap(30, 30, 30)
-                .addComponent(lblMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(spMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmbTipoSuspension, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(spMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
@@ -195,12 +367,14 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
         btnGuardar.setBorderPainted(false);
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setFocusable(false);
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
         btnCancelar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(51, 65, 85));
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setFocusable(false);
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
@@ -227,6 +401,137 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Validar contrato seleccionado
+    int indiceContrato = cmbContrato.getSelectedIndex();
+
+    if (contratosCombo == null
+            || indiceContrato < 0
+            || indiceContrato >= contratosCombo.size()) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un contrato activo."
+        );
+    }
+
+    // Validar tipo de suspensión
+    int indiceTipo = cmbTipoSuspension.getSelectedIndex();
+
+    if (tiposSuspensionCombo == null
+            || indiceTipo < 0
+            || indiceTipo >= tiposSuspensionCombo.size()) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un tipo de suspensión."
+        );
+    }
+
+    // Obtener los identificadores reales
+    String idContrato = contratosCombo.get(indiceContrato)[0];
+    String idTipoSuspension =
+            tiposSuspensionCombo.get(indiceTipo)[0];
+
+    // Obtener las fechas
+    String textoInicio = txtFechaInicio.getText().trim();
+    String textoFin = txtFechaFin.getText().trim();
+
+    if (textoInicio.isEmpty()) {
+        throw new IllegalArgumentException(
+                "Debe indicar la fecha de inicio."
+        );
+    }
+
+    // Convertir fecha de inicio
+    LocalDate fechaInicio = LocalDate.parse(textoInicio);
+
+    // Fecha de finalización opcional
+    LocalDate fechaFin = null;
+
+    if (!textoFin.isEmpty()) {
+        fechaFin = LocalDate.parse(textoFin);
+    }
+
+    // Obtener observaciones
+    String observaciones = txtMotivo.getText().trim();
+
+    if (observaciones.length() > 100) {
+        throw new IllegalArgumentException(
+                "Las observaciones no pueden superar los 100 caracteres."
+        );
+    }
+
+    // Confirmar registro
+    int confirmacion = JOptionPane.showConfirmDialog(
+            this,
+            "¿Desea registrar la suspensión del contrato "
+                    + idContrato + "?",
+            "Confirmar registro",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (confirmacion != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    // Registrar mediante el controlador
+    String idSuspension =
+            suspensionController.registrarSuspension(
+                    idContrato,
+                    idTipoSuspension,
+                    fechaInicio,
+                    fechaFin,
+                    observaciones
+            );
+    registrarSuspensionEnBitacora(idSuspension);
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Suspensión registrada correctamente.\n"
+                    + "Identificador: " + idSuspension,
+            "Operación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+    );
+
+    dispose();
+
+} catch (DateTimeParseException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "El formato de fecha no es válido.\n"
+                    + "Utilice AAAA-MM-DD.",
+            "Fecha inválida",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (java.sql.SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible registrar la suspensión:\n"
+                    + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -257,6 +562,8 @@ public class FrmRegistrarSuspension extends javax.swing.JFrame {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JComboBox<String> cmbContrato;
+    private javax.swing.JComboBox<String> cmbTipoSuspension;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblContrato;
     private javax.swing.JLabel lblDescripcion;
     private javax.swing.JLabel lblEmpleado;

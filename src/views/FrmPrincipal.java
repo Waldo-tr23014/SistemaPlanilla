@@ -353,6 +353,7 @@ aplicarPermisosMenu();
         btnCapacitaciones.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnCapacitaciones.setIconTextGap(12);
         btnCapacitaciones.setOpaque(true);
+        btnCapacitaciones.addActionListener(this::btnCapacitacionesActionPerformed);
 
         btnPlanillas.setBackground(new java.awt.Color(23, 43, 69));
         btnPlanillas.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -890,10 +891,45 @@ aplicarPermisosMenu();
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         // TODO add your handling code here:
+        /*if (!SesionUsuario.tienePermiso("CONSULTAR_EMPLEADOS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar empleados.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmEmpleados ventana = new FrmEmpleados();
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+    ventana.setVisible(true);*/
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnAsistenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsistenciaActionPerformed
         // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_ASISTENCIAS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar asistencias.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmAsistencias ventana = new FrmAsistencias(
+        SesionUsuario.tienePermiso("MODIFICAR_ASISTENCIA")
+    );
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+    ventana.setVisible(true);
     }//GEN-LAST:event_btnAsistenciaActionPerformed
 
     private void lblMenuPrincipalAncestorMoved(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_lblMenuPrincipalAncestorMoved
@@ -1050,6 +1086,26 @@ ventana.setDefaultCloseOperation(
 
 ventana.setVisible(true);
     }//GEN-LAST:event_btnSuspnsionesActionPerformed
+
+    private void btnCapacitacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCapacitacionesActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_CAPACITACIONES")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar capacitaciones.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmCapacitaciones ventana = new FrmCapacitaciones();
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnCapacitacionesActionPerformed
 
     /**
      * @param args the command line arguments

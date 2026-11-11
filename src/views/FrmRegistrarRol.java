@@ -9,6 +9,7 @@ import models.Usuario;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import controllers.RolController;
+import controllers.BitacoraController;
 
 /**
  *
@@ -24,6 +25,33 @@ public class FrmRegistrarRol extends javax.swing.JFrame {
     public FrmRegistrarRol() {
         initComponents();
     }
+    
+private void registrarRolEnBitacora(String idRol) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "REGISTRAR",
+                "Rol",
+                idRol,
+                "EXITOSO",
+                "Se registró el nuevo rol " + idRol,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "El rol se creó, pero no se pudo "
+                        + "registrar en Bitácora.",
+                e
+        );
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -199,6 +227,7 @@ try {
             nombreRol,
             descripcion
     );
+    registrarRolEnBitacora(idRol);
 
     JOptionPane.showMessageDialog(
             this,

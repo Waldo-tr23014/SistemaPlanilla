@@ -11,6 +11,8 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import controllers.UsuarioController;
 import java.util.Arrays;
+import controllers.BitacoraController;
+
 /**
  *
  * @author ander
@@ -29,6 +31,33 @@ private final List<Rol> rolesCombo = new ArrayList<>();
         initComponents();
          cargarRolesCombo();
     }
+    
+private void registrarUsuarioEnBitacora(String idUsuario) {
+
+    try {
+        BitacoraController bitacora = new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "REGISTRAR",
+                "Usuario",
+                idUsuario,
+                "EXITOSO",
+                "Se registró el usuario " + idUsuario,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        java.util.logging.Logger.getLogger(
+                getClass().getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "El usuario se creó, pero falló el registro en Bitácora.",
+                e
+        );
+    }
+}
+
     
 private void cargarRolesCombo() {
 
@@ -275,6 +304,8 @@ try {
             new String(confirmarChars),
             rolSeleccionado.getIdRol()
     );
+    
+    registrarUsuarioEnBitacora(idUsuario);
 
     JOptionPane.showMessageDialog(
             this,

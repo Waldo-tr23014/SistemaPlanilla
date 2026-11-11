@@ -19,6 +19,84 @@ public class DlgDetalleBitacora extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+    
+private String valor(String texto) {
+    return texto == null || texto.isBlank()
+            ? "Sin datos"
+            : texto;
+}
+
+private void mostrarDatos(
+        javax.swing.JPanel panel,
+        javax.swing.JLabel titulo,
+        String contenido) {
+
+    javax.swing.JTextArea area =
+            new javax.swing.JTextArea(contenido);
+
+    area.setEditable(false);
+    area.setLineWrap(true);
+    area.setWrapStyleWord(true);
+    area.setFont(new java.awt.Font("Arial", 0, 12));
+
+    panel.removeAll();
+    panel.setLayout(
+            new java.awt.BorderLayout(8, 8)
+    );
+
+    panel.add(
+            titulo,
+            java.awt.BorderLayout.NORTH
+    );
+
+    panel.add(
+            new javax.swing.JScrollPane(area),
+            java.awt.BorderLayout.CENTER
+    );
+
+    panel.revalidate();
+    panel.repaint();
+}
+
+    
+public DlgDetalleBitacora(
+        java.awt.Frame parent,
+        boolean modal,
+        String[] registro) {
+
+    this(parent, modal);
+
+    if (registro == null || registro.length < 10) {
+        throw new IllegalArgumentException(
+                "Los datos de la bitácora están incompletos."
+        );
+    }
+
+    // Información de la operación
+    lblUsuarioValor.setText(valor(registro[1]));
+    lblAccionValor.setText(valor(registro[2]));
+    lblFechaValor.setText(valor(registro[5]));
+    lblResultadoValor.setText(valor(registro[6]));
+
+    // Descripción y registro afectado
+    String descripcion = valor(registro[7])
+            + " | Objeto: " + valor(registro[3])
+            + " | Registro: " + valor(registro[4]);
+
+    lblDescripcionValor.setText(descripcion);
+    lblDescripcionValor.setToolTipText(descripcion);
+
+    // Datos anteriores y nuevos
+    String anteriores = valor(registro[8]);
+    String nuevos = valor(registro[9]);
+
+    mostrarDatos(jPanel1, lblTituloAnterior, anteriores);
+    mostrarDatos(jPanel2, lblTituloNuevo, nuevos);
+
+    lblFechaValor.setToolTipText(valor(registro[5]));
+}
+
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -143,8 +221,8 @@ public class DlgDetalleBitacora extends javax.swing.JDialog {
                             .addComponent(lblUsuarioTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblUsuarioValor, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblFechaTitulo)
-                            .addComponent(lblFechaValor, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(187, 187, 187)
+                            .addComponent(lblFechaValor, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(175, 175, 175)
                         .addGroup(pnlInformacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblAccionValor, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblResultadoTitulo)
@@ -276,13 +354,13 @@ public class DlgDetalleBitacora extends javax.swing.JDialog {
         pnlCambiosLayout.setVerticalGroup(
             pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCambiosLayout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addGap(12, 12, 12)
                 .addGroup(pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
 
         getContentPane().add(pnlCambios, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 225, -1, 280));
@@ -292,6 +370,7 @@ public class DlgDetalleBitacora extends javax.swing.JDialog {
 
     private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
         // TODO add your handling code here:
+        dispose();
     }//GEN-LAST:event_btnCerrarActionPerformed
 
     /**

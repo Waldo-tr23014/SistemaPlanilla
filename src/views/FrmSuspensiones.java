@@ -4,6 +4,11 @@
  */
 package views;
 import controllers.SesionUsuario;
+import controllers.SuspensionController;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author ander
@@ -15,10 +20,95 @@ public class FrmSuspensiones extends javax.swing.JFrame {
     /**
      * Creates new form FrmSuspensiones
      */
+    private final SuspensionController suspensionController =
+        new SuspensionController();
     public FrmSuspensiones() {
         initComponents();
-        aplicarPermisos();
+        
+btnModificarSuspension.setVisible(
+        SesionUsuario.tienePermiso("MODIFICAR_SUSPENSION")
+);
+
+tblSuspensiones.getSelectionModel().addListSelectionListener(e -> {
+
+    if (!e.getValueIsAdjusting()) {
+
+        boolean tienePermiso =
+                SesionUsuario.tienePermiso("MODIFICAR_SUSPENSION");
+
+        boolean haySeleccion =
+                tblSuspensiones.getSelectedRow() >= 0;
+
+        btnModificarSuspension.setEnabled(
+                tienePermiso && haySeleccion
+        );
     }
+});
+
+        aplicarPermisos();
+          if (SesionUsuario.tienePermiso("CONSULTAR_SUSPENSIONES")) {
+        cargarSuspensiones();
+    } else {
+        JOptionPane.showMessageDialog(
+                this,
+                "No tiene permiso para consultar suspensiones.",
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+    }
+    
+private void cargarSuspensiones() {
+
+    DefaultTableModel modelo = new DefaultTableModel(
+        new Object[]{
+            "ID SUSPENSIÓN",
+            "EMPLEADO",
+            "ID CONTRATO",
+            "FECHA INICIO",
+            "FECHA FINALIZACIÓN",
+            "MOTIVO",
+            "ESTADO CONTRATO"
+        }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int fila, int columna) {
+            return false;
+        }
+    };
+
+    try {
+        List<String[]> suspensiones =
+                suspensionController.listarSuspensiones();
+
+        for (String[] suspension : suspensiones) {
+
+            modelo.addRow(new Object[]{
+                suspension[0], // ID de suspensión
+                suspension[3], // Nombre del empleado
+                suspension[1], // ID del contrato
+                suspension[6], // Fecha de inicio
+                suspension[7] == null ? "" : suspension[7],
+                suspension[5], // Tipo o motivo de suspensión
+                suspension[9]  // Estado del contrato
+            });
+        }
+
+    } catch (SQLException | SecurityException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No fue posible cargar las suspensiones:\n"
+                + e.getMessage(),
+                "Error al consultar suspensiones",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    // Actualizar la tabla
+    tblSuspensiones.setModel(modelo);
+}
+
     private void aplicarPermisos() {
 
     // Mostrar Nueva suspensión únicamente si tiene permiso
@@ -52,6 +142,7 @@ public class FrmSuspensiones extends javax.swing.JFrame {
         tblSuspensiones = new javax.swing.JTable();
         pnlAcciones = new javax.swing.JPanel();
         btnNuevaSuspensión = new javax.swing.JButton();
+        btnModificarSuspension = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Administración de Suspensiones");
@@ -109,6 +200,7 @@ public class FrmSuspensiones extends javax.swing.JFrame {
         btnBuscar.setBorderPainted(false);
         btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscar.setFocusable(false);
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         javax.swing.GroupLayout pnlBusquedaLayout = new javax.swing.GroupLayout(pnlBusqueda);
         pnlBusqueda.setLayout(pnlBusquedaLayout);
@@ -195,6 +287,11 @@ public class FrmSuspensiones extends javax.swing.JFrame {
         btnNuevaSuspensión.setFocusable(false);
         btnNuevaSuspensión.addActionListener(this::btnNuevaSuspensiónActionPerformed);
 
+        btnModificarSuspension.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnModificarSuspension.setText("MODIFICAR SUSPENSIÓN");
+        btnModificarSuspension.setEnabled(false);
+        btnModificarSuspension.addActionListener(this::btnModificarSuspensionActionPerformed);
+
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
         pnlAccionesLayout.setHorizontalGroup(
@@ -202,13 +299,17 @@ public class FrmSuspensiones extends javax.swing.JFrame {
             .addGroup(pnlAccionesLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(btnNuevaSuspensión)
-                .addContainerGap(815, Short.MAX_VALUE))
+                .addGap(66, 66, 66)
+                .addComponent(btnModificarSuspension)
+                .addContainerGap(569, Short.MAX_VALUE))
         );
         pnlAccionesLayout.setVerticalGroup(
             pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlAccionesLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnNuevaSuspensión, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnModificarSuspension, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnNuevaSuspensión, javax.swing.GroupLayout.DEFAULT_SIZE, 46, Short.MAX_VALUE))
                 .addContainerGap(48, Short.MAX_VALUE))
         );
 
@@ -240,8 +341,174 @@ ventana.setDefaultCloseOperation(
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
 );
 
+ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+
+    @Override
+    public void windowClosed(java.awt.event.WindowEvent e) {
+
+        // Actualizar la tabla si el usuario puede consultar
+        if (SesionUsuario.tienePermiso("CONSULTAR_SUSPENSIONES")) {
+            cargarSuspensiones();
+        }
+    }
+});
+
+
 ventana.setVisible(true);
     }//GEN-LAST:event_btnNuevaSuspensiónActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Obtener el texto de búsqueda
+    String textoBusqueda = txtBuscar.getText().trim();
+
+    // Si el campo está vacío, mostrar todas las suspensiones
+    if (textoBusqueda.isEmpty()) {
+        cargarSuspensiones();
+        return;
+    }
+
+    // Buscar suspensiones mediante el controlador
+    List<String[]> suspensiones =
+            suspensionController.buscarSuspensiones(textoBusqueda);
+
+    // Obtener el modelo de la tabla
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblSuspensiones.getModel();
+
+    // Limpiar los resultados anteriores
+    modelo.setRowCount(0);
+
+    // Mostrar los resultados encontrados
+    for (String[] suspension : suspensiones) {
+
+        modelo.addRow(new Object[]{
+            suspension[0], // ID de suspensión
+            suspension[3], // Nombre del empleado
+            suspension[1], // ID del contrato
+            suspension[6], // Fecha de inicio
+            suspension[7] == null ? "" : suspension[7],
+            suspension[5], // Tipo de suspensión
+            suspension[9]  // Estado del contrato
+        });
+    }
+
+    if (suspensiones.isEmpty()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "No se encontraron suspensiones para: "
+                        + textoBusqueda,
+                "Sin resultados",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Validación",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible buscar las suspensiones:\n"
+                    + e.getMessage(),
+            "Error de base de datos",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnModificarSuspensionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarSuspensionActionPerformed
+        // TODO add your handling code here:
+        
+try {
+    // Verificar permiso
+    if (!SesionUsuario.tienePermiso("MODIFICAR_SUSPENSION")) {
+        throw new SecurityException(
+                "No tiene permiso para modificar suspensiones."
+        );
+    }
+
+    // Verificar que exista una fila seleccionada
+    int fila = tblSuspensiones.getSelectedRow();
+
+    if (fila < 0) {
+        throw new IllegalArgumentException(
+                "Seleccione una suspensión de la tabla."
+        );
+    }
+
+    // Obtener el ID de la suspensión seleccionada
+    String idSuspension = tblSuspensiones.getValueAt(
+            fila, 0
+    ).toString();
+
+    // Consultar los datos completos de las suspensiones
+    List<String[]> suspensiones =
+            suspensionController.listarSuspensiones();
+
+    String[] suspensionSeleccionada = null;
+
+    for (String[] suspension : suspensiones) {
+        if (suspension[0].equals(idSuspension)) {
+            suspensionSeleccionada = suspension;
+            break;
+        }
+    }
+
+    if (suspensionSeleccionada == null) {
+        throw new IllegalArgumentException(
+                "La suspensión seleccionada ya no existe."
+        );
+    }
+
+    // Abrir el formulario con los datos encontrados
+    FrmModificarSuspension ventana =
+            new FrmModificarSuspension(suspensionSeleccionada);
+
+    ventana.setLocationRelativeTo(this);
+
+    // Actualizar la tabla cuando se cierre el formulario
+    ventana.addWindowListener(new java.awt.event.WindowAdapter() {
+
+        @Override
+        public void windowClosed(java.awt.event.WindowEvent e) {
+            cargarSuspensiones();
+        }
+    });
+
+    ventana.setVisible(true);
+
+} catch (IllegalArgumentException | SecurityException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Aviso",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "No fue posible consultar la suspensión:\n"
+                    + e.getMessage(),
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
+
+    }//GEN-LAST:event_btnModificarSuspensionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -270,6 +537,7 @@ ventana.setVisible(true);
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnModificarSuspension;
     private javax.swing.JButton btnNuevaSuspensión;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBuscar;

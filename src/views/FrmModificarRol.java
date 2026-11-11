@@ -6,6 +6,7 @@ package views;
 import controllers.RolController;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import controllers.BitacoraController;
 
 import models.Rol;
 
@@ -16,7 +17,8 @@ import models.Rol;
 public class FrmModificarRol extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmModificarRol.class.getName());
-
+private String nombreRolAnterior;
+private String descripcionAnterior;
     /**
      * Creates new form FrmModificarRol
      */
@@ -25,6 +27,9 @@ public class FrmModificarRol extends javax.swing.JFrame {
     }
     public FrmModificarRol(Rol rol) {
     initComponents();
+    nombreRolAnterior = rol.getNombreRol();
+descripcionAnterior = rol.getDescripcion() == null
+        ? "" : rol.getDescripcion();
 
     txtIdRol.setText(rol.getIdRol());
     txtNombreRol.setText(rol.getNombreRol());
@@ -33,6 +38,39 @@ public class FrmModificarRol extends javax.swing.JFrame {
                     ? ""
                     : rol.getDescripcion()
     );
+    }
+    
+private void registrarModificacionRolEnBitacora(
+        String idRol,
+        String nombreNuevo,
+        String descripcionNueva) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "UPDATE",
+        "Rol",
+                idRol,
+                "EXITOSO",
+                "Se modificó el rol " + idRol,
+                "Nombre: " + nombreRolAnterior
+                        + "\nDescripción: " + descripcionAnterior,
+                "Nombre: " + nombreNuevo
+                        + "\nDescripción: " + descripcionNueva
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "El rol se modificó, pero no se pudo "
+                        + "registrar en Bitácora.",
+                e
+        );
+    }
+
+
 }
 
     /**
@@ -230,6 +268,11 @@ try {
             nombreRol,
             descripcion
     );
+    registrarModificacionRolEnBitacora(
+        idRol,
+        nombreRol,
+        descripcion
+);
 
     JOptionPane.showMessageDialog(
             this,

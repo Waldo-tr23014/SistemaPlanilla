@@ -120,9 +120,9 @@
                               <Component id="lblUsuarioTitulo" alignment="0" min="-2" pref="55" max="-2" attributes="0"/>
                               <Component id="lblUsuarioValor" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
                               <Component id="lblFechaTitulo" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblFechaValor" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
+                              <Component id="lblFechaValor" min="-2" pref="197" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="187" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="175" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="lblAccionValor" min="-2" pref="125" max="-2" attributes="0"/>
                               <Component id="lblResultadoTitulo" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -308,14 +308,14 @@
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
                       <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="btnCerrar" min="-2" pref="33" max="-2" attributes="0"/>
-                  <EmptySpace pref="32" max="32767" attributes="0"/>
+                  <EmptySpace pref="53" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>

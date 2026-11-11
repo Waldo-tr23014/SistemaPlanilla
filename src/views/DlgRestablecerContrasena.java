@@ -5,6 +5,7 @@
 package views;
 import models.Usuario;
 import controllers.UsuarioController;
+import controllers.BitacoraController;
 /**
  *
  * @author ander
@@ -21,6 +22,35 @@ public class DlgRestablecerContrasena extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+    
+private void registrarRestablecimientoEnBitacora(
+        String idUsuario) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        bitacora.registrarBitacora(
+                "RESTABLECER",
+                "Usuario",
+                idUsuario,
+                "EXITOSO",
+                "Se restableció la contraseña del usuario "
+                        + idUsuario,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        logger.log(
+                java.util.logging.Level.WARNING,
+                "La contraseña se restableció correctamente, "
+                        + "pero no se pudo registrar en Bitácora.",
+                e
+        );
+    }
+}
+
     
     public DlgRestablecerContrasena(
         java.awt.Frame parent,
@@ -239,6 +269,7 @@ try {
             nuevaContrasena,
             confirmarContrasena
     );
+    registrarRestablecimientoEnBitacora(idUsuarioSeleccionado);
 
     javax.swing.JOptionPane.showMessageDialog(
             this,

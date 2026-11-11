@@ -5,6 +5,7 @@
 package views;
 import controllers.SesionUsuario;
 import models.Usuario;
+import dao.DashboardDAO;
 
 /**
  *
@@ -28,7 +29,68 @@ lblFechaSistema.setText("Fecha: " + fecha.format(formato));
 mostrarDatosUsuario();
 
 aplicarPermisosMenu();
+cargarResumenDashboard();
     }
+    
+    
+    
+    
+private void cargarResumenDashboard() {
+
+    new javax.swing.SwingWorker<int[], Void>() {
+
+        @Override
+        protected int[] doInBackground() throws Exception {
+
+            DashboardDAO dao = new DashboardDAO();
+
+            return new int[] {
+                dao.contarEmpleados(),
+                dao.contarContratosActivos(),
+                dao.contarAsistencias(),
+                dao.contarPlanillasProcesadas()
+            };
+        }
+
+        @Override
+        protected void done() {
+
+            try {
+                int[] datos = get();
+
+                lblNumeroEmpleados.setText(
+                    String.valueOf(datos[0])
+                );
+
+                lblNumeroContratos.setText(
+                    String.valueOf(datos[1])
+                );
+
+                lblNumeroAsistencias.setText(
+                    String.valueOf(datos[2])
+                );
+
+                lnlNumeroPlanillas.setText(
+                    String.valueOf(datos[3])
+                );
+
+            } catch (Exception ex) {
+
+                javax.swing.JOptionPane.showMessageDialog(
+                    FrmPrincipal.this,
+                    "No se pudo cargar el resumen del sistema.\n"
+                    + ex.getMessage(),
+                    "Error de conexión",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+                );
+            }
+        }
+
+    }.execute();
+}
+
+
+
     private void mostrarDatosUsuario() {
 
     Usuario usuario = SesionUsuario.getUsuarioActual();
@@ -366,6 +428,7 @@ aplicarPermisosMenu();
         btnPlanillas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnPlanillas.setIconTextGap(12);
         btnPlanillas.setOpaque(true);
+        btnPlanillas.addActionListener(this::btnPlanillasActionPerformed);
 
         btnPrestamos.setBackground(new java.awt.Color(23, 43, 69));
         btnPrestamos.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -378,6 +441,7 @@ aplicarPermisosMenu();
         btnPrestamos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnPrestamos.setIconTextGap(12);
         btnPrestamos.setOpaque(true);
+        btnPrestamos.addActionListener(this::btnPrestamosActionPerformed);
 
         btnAnticipos.setBackground(new java.awt.Color(23, 43, 69));
         btnAnticipos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -390,6 +454,7 @@ aplicarPermisosMenu();
         btnAnticipos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnAnticipos.setIconTextGap(12);
         btnAnticipos.setOpaque(true);
+        btnAnticipos.addActionListener(this::btnAnticiposActionPerformed);
 
         btnCargos.setBackground(new java.awt.Color(23, 43, 69));
         btnCargos.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -402,6 +467,7 @@ aplicarPermisosMenu();
         btnCargos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnCargos.setIconTextGap(12);
         btnCargos.setOpaque(true);
+        btnCargos.addActionListener(this::btnCargosActionPerformed);
 
         btnUsuarios.setBackground(new java.awt.Color(23, 43, 69));
         btnUsuarios.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -480,6 +546,7 @@ aplicarPermisosMenu();
         btnDepartamentos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnDepartamentos.setIconTextGap(12);
         btnDepartamentos.setOpaque(true);
+        btnDepartamentos.addActionListener(this::btnDepartamentosActionPerformed);
 
         javax.swing.GroupLayout pnlMenuLayout = new javax.swing.GroupLayout(pnlMenu);
         pnlMenu.setLayout(pnlMenuLayout);
@@ -1106,6 +1173,116 @@ ventana.setVisible(true);
     );
     ventana.setVisible(true);
     }//GEN-LAST:event_btnCapacitacionesActionPerformed
+
+    private void btnPlanillasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlanillasActionPerformed
+        // TODO add your handling code here:
+         if (!SesionUsuario.tienePermiso("CONSULTAR_PLANILLAS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar planillas.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmPlanillas ventana = new FrmPlanillas();
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnPlanillasActionPerformed
+
+    private void btnPrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrestamosActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_PRESTAMOS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar préstamos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmRegistrarPrestamo ventana = new FrmRegistrarPrestamo();
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnPrestamosActionPerformed
+
+    private void btnAnticiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnticiposActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_ANTICIPOS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar anticipos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmRegistrarAnticipo ventana = new FrmRegistrarAnticipo();
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnAnticiposActionPerformed
+
+    private void btnCargosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargosActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_CARGOS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar cargos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmCargos ventana = new FrmCargos();
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnCargosActionPerformed
+
+    private void btnDepartamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartamentosActionPerformed
+        // TODO add your handling code here:
+        if (!SesionUsuario.tienePermiso("CONSULTAR_DEPARTAMENTOS")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No tienes permiso para consultar departamentos.",
+            "Acceso denegado",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    FrmGestionDepartamentos ventana = new FrmGestionDepartamentos();
+
+    ventana.setLocationRelativeTo(this);
+    ventana.setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    ventana.setVisible(true);
+    }//GEN-LAST:event_btnDepartamentosActionPerformed
 
     /**
      * @param args the command line arguments

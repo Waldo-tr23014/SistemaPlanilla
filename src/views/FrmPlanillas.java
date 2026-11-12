@@ -6,20 +6,56 @@ package views;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import controllers.PlanillaController;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import models.Planilla;
 
 /**
  *
- * @author waldi
+ * @author waldir
  */
 public class FrmPlanillas extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPlanillas.class.getName());
+    private final PlanillaController controller = new PlanillaController();
 
     /**
      * Creates new form FrmPlanillas
      */
     public FrmPlanillas() {
         initComponents();
+        //tabla listar planilla 
+        try {
+            controller.cargarPlanillas(tablaplanilla, "");
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar planillas: " + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+        //mover por la tabla con el teclado
+        tablaplanilla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        tablaplanilla.getSelectionModel().addListSelectionListener(e -> {
+
+                if (!e.getValueIsAdjusting()) {
+
+                    int fila = tablaplanilla.getSelectedRow();
+
+                    if (fila != -1) {
+                        String idPlanilla = tablaplanilla.getValueAt(fila, 0).toString();
+
+                        planillaseleclbl.setText(idPlanilla);
+                    } else {
+                        planillaseleclbl.setText("Nada");
+                    }
+                }
+            });
     }
 
     /**
@@ -38,10 +74,12 @@ public class FrmPlanillas extends javax.swing.JFrame {
         desdelbl = new javax.swing.JLabel();
         desdejdc = new com.toedter.calendar.JDateChooser();
         hastalbl = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        hastajdc = new com.toedter.calendar.JDateChooser();
         estadolbl = new javax.swing.JLabel();
         estadocmb = new javax.swing.JComboBox<>();
         buscarbtn = new javax.swing.JButton();
+        idplanillalbl = new javax.swing.JLabel();
+        idplanillatxt = new javax.swing.JTextField();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaplanilla = new javax.swing.JTable();
@@ -52,6 +90,8 @@ public class FrmPlanillas extends javax.swing.JFrame {
         refreshbtn = new javax.swing.JButton();
         cerrarsesionbtn = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
+        planillaselectitulolbl = new javax.swing.JLabel();
+        planillaseleclbl = new javax.swing.JLabel();
         formnuevopnl = new javax.swing.JPanel();
         idlbl = new javax.swing.JLabel();
         idtxt = new javax.swing.JTextField();
@@ -83,9 +123,12 @@ public class FrmPlanillas extends javax.swing.JFrame {
             .addGroup(encabezadopnlLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(titulolbl)
-                    .addComponent(jLabel1))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(encabezadopnlLayout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(encabezadopnlLayout.createSequentialGroup()
+                        .addComponent(titulolbl)
+                        .addGap(312, 1081, Short.MAX_VALUE))))
         );
         encabezadopnlLayout.setVerticalGroup(
             encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -110,51 +153,65 @@ public class FrmPlanillas extends javax.swing.JFrame {
         estadolbl.setText("Estado:");
 
         estadocmb.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
-        estadocmb.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        estadocmb.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Anulada", "Pagada", "Generada" }));
 
         buscarbtn.setBackground(new java.awt.Color(36, 77, 112));
         buscarbtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         buscarbtn.setForeground(new java.awt.Color(255, 255, 255));
         buscarbtn.setText("BUSCAR");
         buscarbtn.setBorderPainted(false);
+        buscarbtn.addActionListener(this::buscarbtnActionPerformed);
+
+        idplanillalbl.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        idplanillalbl.setForeground(new java.awt.Color(51, 51, 255));
+        idplanillalbl.setText("ID Planilla:");
 
         javax.swing.GroupLayout formulariopnlLayout = new javax.swing.GroupLayout(formulariopnl);
         formulariopnl.setLayout(formulariopnlLayout);
         formulariopnlLayout.setHorizontalGroup(
             formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(formulariopnlLayout.createSequentialGroup()
-                .addGap(84, 84, 84)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, formulariopnlLayout.createSequentialGroup()
+                .addGap(122, 122, 122)
+                .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(formulariopnlLayout.createSequentialGroup()
+                        .addComponent(idplanillalbl)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(idplanillatxt))
+                .addGap(18, 18, 18)
                 .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(desdelbl))
-                .addGap(57, 57, 57)
+                .addGap(21, 21, 21)
                 .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(hastalbl))
-                .addGap(46, 46, 46)
+                    .addComponent(hastalbl)
+                    .addComponent(hastajdc, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
                 .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(formulariopnlLayout.createSequentialGroup()
                         .addComponent(estadocmb, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(83, 83, 83)
+                        .addGap(31, 31, 31)
                         .addComponent(buscarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(estadolbl))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(66, 66, 66))
         );
         formulariopnlLayout.setVerticalGroup(
             formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(formulariopnlLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(19, 19, 19)
                 .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(desdelbl)
                     .addComponent(hastalbl)
-                    .addComponent(estadolbl))
+                    .addComponent(estadolbl)
+                    .addComponent(idplanillalbl))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(desdejdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(buscarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(estadocmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(44, Short.MAX_VALUE))
+                    .addComponent(hastajdc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(formulariopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(buscarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(estadocmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(idplanillatxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
 
         tablaplanilla.setModel(new javax.swing.table.DefaultTableModel(
@@ -171,9 +228,21 @@ public class FrmPlanillas extends javax.swing.JFrame {
             Class[] types = new Class [] {
                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Double.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tablaplanilla.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaplanillaMouseClicked(evt);
             }
         });
         jScrollPane1.setViewportView(tablaplanilla);
@@ -196,23 +265,27 @@ public class FrmPlanillas extends javax.swing.JFrame {
         detallebtn.setForeground(new java.awt.Color(255, 255, 255));
         detallebtn.setText("VER DETALLE");
         detallebtn.setBorderPainted(false);
+        detallebtn.addActionListener(this::detallebtnActionPerformed);
 
         anularbtn.setBackground(new java.awt.Color(36, 77, 112));
         anularbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         anularbtn.setForeground(new java.awt.Color(255, 255, 255));
         anularbtn.setText("ANULAR");
         anularbtn.setBorderPainted(false);
+        anularbtn.addActionListener(this::anularbtnActionPerformed);
 
         pagarbtn.setBackground(new java.awt.Color(36, 77, 112));
         pagarbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         pagarbtn.setForeground(new java.awt.Color(255, 255, 255));
         pagarbtn.setText("PAGAR");
         pagarbtn.setBorderPainted(false);
+        pagarbtn.addActionListener(this::pagarbtnActionPerformed);
 
         refreshbtn.setBackground(new java.awt.Color(36, 77, 112));
         refreshbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         refreshbtn.setForeground(new java.awt.Color(255, 255, 255));
-        refreshbtn.setText("ACTUALIZAR TABLA");
+        refreshbtn.setText("REFRESCAR TABLA");
+        refreshbtn.addActionListener(this::refreshbtnActionPerformed);
 
         cerrarsesionbtn.setBackground(new java.awt.Color(255, 0, 51));
         cerrarsesionbtn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -226,24 +299,35 @@ public class FrmPlanillas extends javax.swing.JFrame {
         jButton1.setText("VOLVER A MENU");
         jButton1.setBorderPainted(false);
 
+        planillaselectitulolbl.setText("Planilla Seleccionada:");
+
+        planillaseleclbl.setText("Nada");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(detallebtn, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addComponent(anularbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
-                .addComponent(pagarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(refreshbtn)
-                .addGap(84, 84, 84)
-                .addComponent(jButton1)
-                .addGap(33, 33, 33)
-                .addComponent(cerrarsesionbtn)
-                .addGap(28, 28, 28))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(planillaselectitulolbl)
+                        .addGap(18, 18, 18)
+                        .addComponent(planillaseleclbl)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(detallebtn, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(30, 30, 30)
+                        .addComponent(anularbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(28, 28, 28)
+                        .addComponent(pagarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 402, Short.MAX_VALUE)
+                        .addComponent(refreshbtn)
+                        .addGap(84, 84, 84)
+                        .addComponent(jButton1)
+                        .addGap(33, 33, 33)
+                        .addComponent(cerrarsesionbtn)
+                        .addGap(28, 28, 28))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -256,7 +340,11 @@ public class FrmPlanillas extends javax.swing.JFrame {
                             .addComponent(cerrarsesionbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
+                        .addGap(5, 5, 5)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(planillaselectitulolbl)
+                            .addComponent(planillaseleclbl))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(detallebtn, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
                             .addComponent(anularbtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -291,6 +379,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
         nuevabtn.setForeground(new java.awt.Color(255, 255, 255));
         nuevabtn.setText("GENERAR NUEVA PLANILLA");
         nuevabtn.setBorderPainted(false);
+        nuevabtn.addActionListener(this::nuevabtnActionPerformed);
 
         javax.swing.GroupLayout formnuevopnlLayout = new javax.swing.GroupLayout(formnuevopnl);
         formnuevopnl.setLayout(formnuevopnlLayout);
@@ -383,6 +472,459 @@ public class FrmPlanillas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void tablaplanillaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaplanillaMouseClicked
+        // TODO add your handling code here:
+         int fila = tablaplanilla.getSelectedRow();
+
+        if (fila != -1) {
+
+            String idPlanilla = tablaplanilla.getValueAt(fila, 0).toString();
+
+            planillaseleclbl.setText(idPlanilla);
+        }
+    }//GEN-LAST:event_tablaplanillaMouseClicked
+
+    private void buscarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarbtnActionPerformed
+        // TODO add your handling code here:
+        try {
+            // 1. Obtener ID de planilla
+            String id = idplanillatxt.getText().trim();
+
+            // 2. Obtener fecha DESDE
+            LocalDate desde = null;
+
+            if (desdejdc.getDate() != null) {
+
+                desde = desdejdc.getDate()
+                    .toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate();
+            }
+
+            // 3. Obtener fecha HASTA
+            LocalDate hasta = null;
+
+            if (hastajdc.getDate() != null) {
+
+                hasta = hastajdc.getDate()
+                    .toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate();
+            }
+
+            // 4. Validar fechas
+            if (desde != null && hasta != null
+                    && desde.isAfter(hasta)) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "La fecha de inicio no puede ser "
+                    + "posterior a la fecha de fin."
+                );
+                return;
+            }
+
+            // 5. Obtener estado seleccionado
+            Object seleccion = estadocmb.getSelectedItem();
+
+            String estado = seleccion == null
+                    ? "" : seleccion.toString().trim();
+
+            if (estado.equalsIgnoreCase("Todos")) {
+                estado = "";
+            }
+
+            // 6. Consultar y actualizar JTable
+            controller.cargarPlanillas(
+                tablaplanilla,
+                id,
+                desde,
+                hasta,
+                estado
+            );
+
+            // Limpiar la selección anterior
+            planillaseleclbl.setText("Nada");
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al buscar planillas:\n"
+                    + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_buscarbtnActionPerformed
+
+    private void refreshbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshbtnActionPerformed
+        // TODO add your handling code here:
+        // Limpiar controles de búsqueda
+        idplanillatxt.setText("");
+
+        desdejdc.setDate(null);
+        hastajdc.setDate(null);
+
+        estadocmb.setSelectedItem("Todos");
+
+        // Limpiar planilla seleccionada
+        planillaseleclbl.setText("Nada");
+
+        try {
+
+            controller.cargarPlanillas(
+                tablaplanilla,
+                ""
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al actualizar la tabla:\n"
+                    + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_refreshbtnActionPerformed
+
+    private void nuevabtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nuevabtnActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            // 1. Obtener los campos de texto
+            String id = idtxt.getText().trim();
+            String periodo = periodotxt.getText().trim();
+
+            // 2. Verificar fechas
+            if (fechainiciojdc.getDate() == null ||
+                fechafinjdc.getDate() == null) {
+
+                throw new IllegalArgumentException(
+                    "Debe seleccionar ambas fechas."
+                );
+            }
+
+            // 3. Convertir fechas a LocalDate
+            LocalDate fechaInicio = fechainiciojdc
+                .getDate()
+                .toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate();
+
+            LocalDate fechaFin = fechafinjdc
+                .getDate()
+                .toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate();
+
+            // 4. Crear objeto Planilla
+            Planilla planilla = new Planilla(
+                id,
+                fechaInicio,
+                fechaFin,
+                periodo
+            );
+
+            // 5. Confirmar la operación
+            int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea generar la planilla " + id + "?\n"
+                + "Periodo: " + periodo + "\n"
+                + "Desde: " + fechaInicio + "\n"
+                + "Hasta: " + fechaFin,
+                "Confirmar generación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (respuesta != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            // 6. Registrar la planilla mediante Controller
+            int empleados = controller.registrarPlanilla(
+                planilla,
+                "USER",
+                "ROL"
+            );
+
+            // 7. Mostrar resultado
+            JOptionPane.showMessageDialog(
+                this,
+                "Planilla generada correctamente.\n"
+                + "ID: " + id + "\n"
+                + "Empleados procesados: " + empleados,
+                "Operación exitosa",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // 8. Limpiar campos
+            idtxt.setText("");
+            periodotxt.setText("");
+            fechainiciojdc.setDate(null);
+            fechafinjdc.setDate(null);
+
+            // 9. Actualizar JTable
+            controller.cargarPlanillas(
+                tablaplanilla,
+                ""
+            );
+
+            planillaseleclbl.setText("Nada");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Datos incorrectos",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al procesar la planilla:\n"
+                + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_nuevabtnActionPerformed
+
+    private void anularbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_anularbtnActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            // 1. Obtener planilla seleccionada
+            String idPlanilla =
+                planillaseleclbl.getText().trim();
+
+            // 2. Comprobar selección
+            if (idPlanilla.isEmpty() ||
+                idPlanilla.equalsIgnoreCase("Nada")) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Debe seleccionar una planilla para anular.",
+                    "Sin selección",
+                    JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            // 3. Solicitar confirmación
+            int confirmacion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea anular "
+                + "la planilla " + idPlanilla + "?\n\n"
+                + "Esta acción cambiará su estado a Anulada y no se puede revertir.",
+                "Confirmar anulación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+            );
+
+            if (confirmacion != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            // 4. Ejecutar el Controller
+            controller.anularPlanilla(
+                idPlanilla,
+                "Usuario",
+                "Rol"
+            );
+
+            // 5. Mostrar resultado
+            JOptionPane.showMessageDialog(
+                this,
+                "La planilla " + idPlanilla
+                + " fue anulada correctamente.",
+                "Operación exitosa",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // 6. Limpiar selección anterior
+            tablaplanilla.clearSelection();
+            planillaseleclbl.setText("Nada");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Datos incorrectos",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al anular la planilla:\n"
+                + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        // 7. Actualizar tabla después de la anulación
+        try {
+
+            controller.cargarPlanillas(
+                tablaplanilla,
+                ""
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "La anulación se realizó, pero no se "
+                + "pudo actualizar la tabla:\n"
+                + e.getMessage(),
+                "Error al actualizar",
+                JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_anularbtnActionPerformed
+
+    private void pagarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pagarbtnActionPerformed
+        // TODO add your handling code here:
+        // 1. Obtener la planilla seleccionada
+        String idPlanilla = planillaseleclbl.getText().trim();
+
+        // 2. Validar selección
+        if (idPlanilla.isEmpty() ||
+            idPlanilla.equalsIgnoreCase("Nada")) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Debe seleccionar una planilla para pagar.",
+                "Sin selección",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // 3. Solicitar confirmación
+        int confirmacion = JOptionPane.showConfirmDialog(
+            this,
+            "¿Está seguro de que desea pagar la planilla "
+            + idPlanilla + "?\n\n"
+            + "Se aplicarán los descuentos de préstamos "
+            + "y anticipos correspondientes.\n"
+            + "Esta operación no podrá deshacerse "
+            + "mediante la anulación de la planilla.",
+            "Confirmar pago",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirmacion != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        // 4. Ejecutar procedimiento almacenado
+        try {
+
+            controller.pagarPlanilla(
+                idPlanilla,
+                "Usuario",
+                "ROL"
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Datos incorrectos",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al pagar la planilla:\n"
+                + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        // 5. Limpiar selección
+        tablaplanilla.clearSelection();
+        planillaseleclbl.setText("Nada");
+
+        // 6. Actualizar JTable
+        try {
+
+            controller.cargarPlanillas(
+                tablaplanilla,
+                ""
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "La planilla fue pagada, pero no se pudo "
+                + "actualizar la tabla:\n"
+                + e.getMessage(),
+                "Error de actualización",
+                JOptionPane.WARNING_MESSAGE
+            );
+        }
+
+        // 7. Mostrar confirmación
+        JOptionPane.showMessageDialog(
+            this,
+            "La planilla " + idPlanilla
+            + " fue pagada correctamente.",
+            "Operación exitosa",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_pagarbtnActionPerformed
+
+    private void detallebtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_detallebtnActionPerformed
+        // TODO add your handling code here:
+        // 1. Obtener la planilla seleccionada
+        String idPlanilla = planillaseleclbl.getText();
+
+        // 2. Validar selección
+        if (idPlanilla == null ||
+            idPlanilla.trim().isEmpty() ||
+            idPlanilla.trim().equalsIgnoreCase("Nada")) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Debe seleccionar una planilla para ver su detalle.",
+                "Sin selección",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // 3. Abrir FrmDetallePlanillaList enviando el ID
+        FrmDetallePlanillaList ventana =
+            new FrmDetallePlanillaList(idPlanilla.trim());
+
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_detallebtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -424,11 +966,13 @@ public class FrmPlanillas extends javax.swing.JFrame {
     private javax.swing.JLabel fechalbl;
     private javax.swing.JPanel formnuevopnl;
     private javax.swing.JPanel formulariopnl;
+    private com.toedter.calendar.JDateChooser hastajdc;
     private javax.swing.JLabel hastalbl;
     private javax.swing.JLabel idlbl;
+    private javax.swing.JLabel idplanillalbl;
+    private javax.swing.JTextField idplanillatxt;
     private javax.swing.JTextField idtxt;
     private javax.swing.JButton jButton1;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
@@ -438,6 +982,8 @@ public class FrmPlanillas extends javax.swing.JFrame {
     private javax.swing.JButton pagarbtn;
     private javax.swing.JLabel periodolbl;
     private javax.swing.JTextField periodotxt;
+    private javax.swing.JLabel planillaseleclbl;
+    private javax.swing.JLabel planillaselectitulolbl;
     private javax.swing.JButton refreshbtn;
     private javax.swing.JTable tablaplanilla;
     private javax.swing.JLabel titulolbl;

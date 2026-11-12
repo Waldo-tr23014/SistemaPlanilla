@@ -4,6 +4,13 @@
  */
 package views;
 import recursos.PanelRedondeado;
+import controllers.DetallePlanillaController;
+import controllers.PlanillaController;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import models.Planilla;
+import java.time.format.DateTimeFormatter;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author waldi
@@ -11,14 +18,143 @@ import recursos.PanelRedondeado;
 public class FrmDetallePlanillaList extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmDetallePlanillaList.class.getName());
+    private final DetallePlanillaController controller = new DetallePlanillaController();
+    private final PlanillaController planillaController = new PlanillaController();
+    private final DetallePlanillaController detalleController = new DetallePlanillaController();
 
     /**
      * Creates new form FrmDetallePlanillaList
      */
     public FrmDetallePlanillaList() {
         initComponents();
+        try {
+
+            // Cargar todos los detalles de todas las planillas
+            controller.cargarDetalles(tabladetalle);
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar los detalles de planilla:\n"
+                    + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    
+    public FrmDetallePlanillaList(String idPlanilla) {
+        initComponents();
+
+        // Colocar el ID recibido en el JTextField
+        idplanillatxt.setText(idPlanilla);
+
+        // Buscar automáticamente la planilla
+        buscarPlanilla();
+    }
+    
+    
+    private void buscarPlanilla() {
+
+        String idPlanilla = idplanillatxt.getText().trim();
+
+        if (idPlanilla.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Debe ingresar un ID de planilla."
+            );
+            return;
+        }
+
+        try {
+
+            // 1. Buscar los datos generales
+            Planilla planilla =
+                planillaController.buscarPlanillaPorId(idPlanilla);
+
+            if (planilla == null) {
+
+                limpiarDatosPlanilla();
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "No se encontró la planilla: " + idPlanilla
+                );
+                return;
+            }
+
+            // 2. Cargar los detalles de esa planilla
+            detalleController.cargarDetalles(
+                tabladetalle,
+                planilla.getId_planilla()
+            );
+
+            // 3. Formatear fechas
+            DateTimeFormatter formato =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            // 4. Completar los JTextField
+            periodotxt.setText(planilla.getPeriodo());
+
+            finiciotxt.setText(
+                planilla.getFecha_inicio().format(formato)
+            );
+
+            ffintxt.setText(
+                planilla.getFecha_fin().format(formato)
+            );
+
+            estadotxt.setText(planilla.getEstado());
+
+            fpagotxt.setText(
+                planilla.getFecha_pago() != null
+                    ? planilla.getFecha_pago().format(formato)
+                    : "Sin pagar"
+            );
+
+            templeadostxt.setText(
+                String.valueOf(planilla.getTotal_empleados())
+            );
+
+            tplanillatxt.setText(
+                String.format(
+                    java.util.Locale.US,
+                    "%.2f",
+                    planilla.getTotal_planilla()
+                )
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al consultar la planilla:\n"
+                    + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
+    
+    private void limpiarDatosPlanilla() {
+
+        periodotxt.setText("NONE");
+        finiciotxt.setText("NONE");
+        ffintxt.setText("NONE");
+        estadotxt.setText("NONE");
+        fpagotxt.setText("NONE");
+        templeadostxt.setText("NONE");
+        tplanillatxt.setText("");
+
+        // Limpiar las filas de la tabla
+        javax.swing.table.DefaultTableModel modelo =
+            (javax.swing.table.DefaultTableModel)
+            tabladetalle.getModel();
+
+        modelo.setRowCount(0);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -53,11 +189,9 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         limpiarformbtn = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tabladetalle = new javax.swing.JTable();
         botonespnl = new PanelRedondeado(25);
-        verdetallebtn = new javax.swing.JButton();
         exportarbtn = new javax.swing.JButton();
-        volverbtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -159,11 +293,13 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         buscarbtn.setForeground(new java.awt.Color(255, 255, 255));
         buscarbtn.setText("BUSCAR PLANILLA");
         buscarbtn.setBorderPainted(false);
+        buscarbtn.addActionListener(this::buscarbtnActionPerformed);
 
         limpiarformbtn.setBackground(new java.awt.Color(36, 77, 112));
         limpiarformbtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         limpiarformbtn.setForeground(new java.awt.Color(255, 255, 255));
         limpiarformbtn.setText("LIMPIAR FORMULARIO");
+        limpiarformbtn.addActionListener(this::limpiarformbtnActionPerformed);
 
         javax.swing.GroupLayout formulariopnlLayout = new javax.swing.GroupLayout(formulariopnl);
         formulariopnl.setLayout(formulariopnlLayout);
@@ -238,7 +374,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
                 .addContainerGap(40, Short.MAX_VALUE))
         );
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tabladetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null},
@@ -246,18 +382,25 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID EMPLEADO", "EMPLEADO", "MIN. TRABAJADOS", "SALARIO DEV.", "MIN. EXTRA", "PAGO H. EXTRA", "MIN. NOCT", "PAGO NOCT.", "BONIFICACION", "RENTA", "PRESTAMO", "ANTICIPO", "ISSS", "AFP", "INCAP", "SALARIO NETO"
+                "ID EMPLEADO", "EMPLEADO", "MIN. TRABAJADOS", "SALARIO DEV.", "MIN. EXTRA", "PAGO H. EXTRA", "MIN. NOCT", "PAGO NOCT.", "BONIFICACION", "RENTA", "PRESTAMO", "ANTICIPO", "ISSS", "AFP", "INCAPACIDAD", "SALARIO NETO"
             }
         ) {
             Class[] types = new Class [] {
                 java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Double.class, java.lang.Integer.class, java.lang.Double.class, java.lang.Integer.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class, java.lang.Double.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
             }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tabladetalle);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -265,7 +408,8 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1294, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1481, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -277,45 +421,26 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
 
         botonespnl.setBackground(new java.awt.Color(204, 204, 204));
 
-        verdetallebtn.setBackground(new java.awt.Color(36, 77, 112));
-        verdetallebtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        verdetallebtn.setForeground(new java.awt.Color(255, 255, 255));
-        verdetallebtn.setText("VER DETALLE");
-        verdetallebtn.setBorderPainted(false);
-
         exportarbtn.setBackground(new java.awt.Color(36, 77, 112));
         exportarbtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         exportarbtn.setForeground(new java.awt.Color(255, 255, 255));
         exportarbtn.setText("EXPORTAR");
         exportarbtn.setBorderPainted(false);
 
-        volverbtn.setBackground(new java.awt.Color(36, 77, 112));
-        volverbtn.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        volverbtn.setForeground(new java.awt.Color(255, 255, 255));
-        volverbtn.setText("VOLVER");
-        volverbtn.setBorderPainted(false);
-
         javax.swing.GroupLayout botonespnlLayout = new javax.swing.GroupLayout(botonespnl);
         botonespnl.setLayout(botonespnlLayout);
         botonespnlLayout.setHorizontalGroup(
             botonespnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(botonespnlLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(verdetallebtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(38, 38, 38)
+                .addGap(33, 33, 33)
                 .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
-                .addComponent(volverbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(111, Short.MAX_VALUE))
+                .addContainerGap(469, Short.MAX_VALUE))
         );
         botonespnlLayout.setVerticalGroup(
             botonespnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(botonespnlLayout.createSequentialGroup()
                 .addGap(38, 38, 38)
-                .addGroup(botonespnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(verdetallebtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(volverbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(30, Short.MAX_VALUE))
         );
 
@@ -323,7 +448,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(encabezadopnl, javax.swing.GroupLayout.DEFAULT_SIZE, 1400, Short.MAX_VALUE)
+            .addComponent(encabezadopnl, javax.swing.GroupLayout.DEFAULT_SIZE, 1500, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(formulariopnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -333,7 +458,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(botonespnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 100, Short.MAX_VALUE))
+                .addGap(0, 7, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -350,6 +475,142 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void buscarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarbtnActionPerformed
+        // TODO add your handling code here:
+        String idPlanilla = idplanillatxt.getText().trim();
+        
+        // 1. Validar ID
+        if (idPlanilla.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Ingrese el ID de una planilla.",
+                "Campo obligatorio",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        try {
+
+            // 2. Buscar planilla en la BD
+            Planilla planilla =
+                planillaController.buscarPlanillaPorId(idPlanilla);
+
+            // 3. Verificar si existe
+            if (planilla == null) {
+
+                limpiarDatosPlanilla();
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "No se encontró la planilla: " + idPlanilla,
+                    "Planilla no encontrada",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
+                return;
+            }
+
+            // 4. Cargar los detalles en la tabla
+            detalleController.cargarDetalles(
+                tabladetalle,
+                planilla.getId_planilla()
+            );
+
+            // 5. Formatear fechas
+            DateTimeFormatter formato =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            // 6. Completar campos generales
+            periodotxt.setText(
+                planilla.getPeriodo()
+            );
+
+            finiciotxt.setText(
+                planilla.getFecha_inicio().format(formato)
+            );
+
+            ffintxt.setText(
+                planilla.getFecha_fin().format(formato)
+            );
+
+            estadotxt.setText(
+                planilla.getEstado()
+            );
+
+            // Fecha de pago puede ser NULL
+            if (planilla.getFecha_pago() != null) {
+
+                fpagotxt.setText(
+                    planilla.getFecha_pago().format(formato)
+                );
+
+            } else {
+                fpagotxt.setText("Sin pagar");
+            }
+
+            // 7. Cantidad de empleados
+            templeadostxt.setText(
+                String.valueOf(
+                    planilla.getTotal_empleados()
+                )
+            );
+
+            // 8. Total monetario de la planilla
+            tplanillatxt.setText(
+                String.format(
+                    java.util.Locale.US,
+                    "%.2f",
+                    planilla.getTotal_planilla()
+                )
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al consultar la planilla:\n"
+                    + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Datos incorrectos",
+                JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_buscarbtnActionPerformed
+
+    private void limpiarformbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limpiarformbtnActionPerformed
+        // TODO add your handling code here:
+        // 1. Limpiar el ID de búsqueda
+        idplanillatxt.setText("");
+
+        // 2. Limpiar los datos de la planilla
+        limpiarDatosPlanilla();
+
+        // 3. Cargar nuevamente todos los detalles
+        try {
+
+            detalleController.cargarDetalles(tabladetalle);
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar los detalles:\n"
+                    + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_limpiarformbtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -395,17 +656,15 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
     private javax.swing.JTextField idplanillatxt;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JButton limpiarformbtn;
     private javax.swing.JLabel periodolbl;
     private javax.swing.JTextField periodotxt;
     private javax.swing.JLabel planillatitulolbl;
+    private javax.swing.JTable tabladetalle;
     private javax.swing.JLabel templeadoslbl;
     private javax.swing.JTextField templeadostxt;
     private javax.swing.JLabel titulolistalbl;
     private javax.swing.JLabel tplanillalbl;
     private javax.swing.JTextField tplanillatxt;
-    private javax.swing.JButton verdetallebtn;
-    private javax.swing.JButton volverbtn;
     // End of variables declaration//GEN-END:variables
 }

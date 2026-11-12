@@ -29,7 +29,7 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="encabezadopnl" alignment="0" pref="1400" max="32767" attributes="0"/>
+          <Component id="encabezadopnl" alignment="0" pref="1500" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Component id="formulariopnl" max="32767" attributes="0"/>
@@ -42,7 +42,7 @@
                       <Component id="botonespnl" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace min="0" pref="100" max="32767" attributes="0"/>
+              <EmptySpace min="0" pref="7" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -373,6 +373,9 @@
             <Property name="text" type="java.lang.String" value="BUSCAR PLANILLA"/>
             <Property name="borderPainted" type="boolean" value="false"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="buscarbtnActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="limpiarformbtn">
           <Properties>
@@ -387,6 +390,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="LIMPIAR FORMULARIO"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="limpiarformbtnActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
@@ -397,7 +403,8 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" pref="1294" max="32767" attributes="0"/>
+                  <Component id="jScrollPane1" min="-2" pref="1481" max="-2" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -419,26 +426,26 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTable" name="jTable1">
+            <Component class="javax.swing.JTable" name="tabladetalle">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                   <Table columnCount="16" rowCount="4">
-                    <Column editable="true" title="ID EMPLEADO" type="java.lang.String"/>
-                    <Column editable="true" title="EMPLEADO" type="java.lang.String"/>
-                    <Column editable="true" title="MIN. TRABAJADOS" type="java.lang.Integer"/>
-                    <Column editable="true" title="SALARIO DEV." type="java.lang.Double"/>
-                    <Column editable="true" title="MIN. EXTRA" type="java.lang.Integer"/>
-                    <Column editable="true" title="PAGO H. EXTRA" type="java.lang.Double"/>
-                    <Column editable="true" title="MIN. NOCT" type="java.lang.Integer"/>
-                    <Column editable="true" title="PAGO NOCT." type="java.lang.Double"/>
-                    <Column editable="true" title="BONIFICACION" type="java.lang.Double"/>
-                    <Column editable="true" title="RENTA" type="java.lang.Double"/>
-                    <Column editable="true" title="PRESTAMO" type="java.lang.Double"/>
-                    <Column editable="true" title="ANTICIPO" type="java.lang.Double"/>
-                    <Column editable="true" title="ISSS" type="java.lang.Double"/>
-                    <Column editable="true" title="AFP" type="java.lang.Double"/>
-                    <Column editable="true" title="INCAP" type="java.lang.Double"/>
-                    <Column editable="true" title="SALARIO NETO" type="java.lang.Double"/>
+                    <Column editable="false" title="ID EMPLEADO" type="java.lang.String"/>
+                    <Column editable="false" title="EMPLEADO" type="java.lang.String"/>
+                    <Column editable="false" title="MIN. TRABAJADOS" type="java.lang.Integer"/>
+                    <Column editable="false" title="SALARIO DEV." type="java.lang.Double"/>
+                    <Column editable="false" title="MIN. EXTRA" type="java.lang.Integer"/>
+                    <Column editable="false" title="PAGO H. EXTRA" type="java.lang.Double"/>
+                    <Column editable="false" title="MIN. NOCT" type="java.lang.Integer"/>
+                    <Column editable="false" title="PAGO NOCT." type="java.lang.Double"/>
+                    <Column editable="false" title="BONIFICACION" type="java.lang.Double"/>
+                    <Column editable="false" title="RENTA" type="java.lang.Double"/>
+                    <Column editable="false" title="PRESTAMO" type="java.lang.Double"/>
+                    <Column editable="false" title="ANTICIPO" type="java.lang.Double"/>
+                    <Column editable="false" title="ISSS" type="java.lang.Double"/>
+                    <Column editable="false" title="AFP" type="java.lang.Double"/>
+                    <Column editable="false" title="INCAPACIDAD" type="java.lang.Double"/>
+                    <Column editable="false" title="SALARIO NETO" type="java.lang.Double"/>
                   </Table>
                 </Property>
               </Properties>
@@ -461,13 +468,9 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
-                  <Component id="verdetallebtn" min="-2" pref="150" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                   <Component id="exportarbtn" min="-2" pref="150" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
-                  <Component id="volverbtn" min="-2" pref="150" max="-2" attributes="0"/>
-                  <EmptySpace pref="111" max="32767" attributes="0"/>
+                  <EmptySpace pref="469" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -475,32 +478,13 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="verdetallebtn" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                      <Component id="exportarbtn" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                      <Component id="volverbtn" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                  </Group>
+                  <Component id="exportarbtn" min="-2" pref="30" max="-2" attributes="0"/>
                   <EmptySpace pref="30" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JButton" name="verdetallebtn">
-          <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="70" green="4d" red="24" type="rgb"/>
-            </Property>
-            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Arial" size="12" style="1"/>
-            </Property>
-            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="VER DETALLE"/>
-            <Property name="borderPainted" type="boolean" value="false"/>
-          </Properties>
-        </Component>
         <Component class="javax.swing.JButton" name="exportarbtn">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -513,21 +497,6 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="EXPORTAR"/>
-            <Property name="borderPainted" type="boolean" value="false"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JButton" name="volverbtn">
-          <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="70" green="4d" red="24" type="rgb"/>
-            </Property>
-            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Arial" size="12" style="1"/>
-            </Property>
-            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="VOLVER"/>
             <Property name="borderPainted" type="boolean" value="false"/>
           </Properties>
         </Component>

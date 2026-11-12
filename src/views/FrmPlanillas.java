@@ -123,12 +123,9 @@ public class FrmPlanillas extends javax.swing.JFrame {
             .addGroup(encabezadopnlLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(encabezadopnlLayout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(encabezadopnlLayout.createSequentialGroup()
-                        .addComponent(titulolbl)
-                        .addGap(312, 1081, Short.MAX_VALUE))))
+                    .addComponent(jLabel1)
+                    .addComponent(titulolbl))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         encabezadopnlLayout.setVerticalGroup(
             encabezadopnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -298,6 +295,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("VOLVER A MENU");
         jButton1.setBorderPainted(false);
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         planillaselectitulolbl.setText("Planilla Seleccionada:");
 
@@ -923,7 +921,20 @@ public class FrmPlanillas extends javax.swing.JFrame {
 
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_detallebtnActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        FrmPrincipal ventana = new FrmPrincipal();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

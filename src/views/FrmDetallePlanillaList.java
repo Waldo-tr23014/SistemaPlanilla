@@ -192,6 +192,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         tabladetalle = new javax.swing.JTable();
         botonespnl = new PanelRedondeado(25);
         exportarbtn = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -427,6 +428,13 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         exportarbtn.setText("EXPORTAR");
         exportarbtn.setBorderPainted(false);
 
+        jButton1.setBackground(new java.awt.Color(36, 77, 112));
+        jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("VOLVER");
+        jButton1.setBorderPainted(false);
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout botonespnlLayout = new javax.swing.GroupLayout(botonespnl);
         botonespnl.setLayout(botonespnlLayout);
         botonespnlLayout.setHorizontalGroup(
@@ -434,13 +442,17 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
             .addGroup(botonespnlLayout.createSequentialGroup()
                 .addGap(33, 33, 33)
                 .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(469, Short.MAX_VALUE))
+                .addGap(60, 60, 60)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(261, Short.MAX_VALUE))
         );
         botonespnlLayout.setVerticalGroup(
             botonespnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(botonespnlLayout.createSequentialGroup()
                 .addGap(38, 38, 38)
-                .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(botonespnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(exportarbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
 
@@ -612,6 +624,18 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_limpiarformbtnActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        FrmPlanillas ventana = new FrmPlanillas();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -654,6 +678,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
     private javax.swing.JTextField fpagotxt;
     private javax.swing.JLabel idlbl;
     private javax.swing.JTextField idplanillatxt;
+    private javax.swing.JButton jButton1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton limpiarformbtn;

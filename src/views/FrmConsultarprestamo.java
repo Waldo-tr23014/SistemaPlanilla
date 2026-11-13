@@ -43,7 +43,9 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         tablaPrestamos = new javax.swing.JTable();
         btnRegresar = new javax.swing.JButton();
         btnConsultarSaldoPendiente = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        btnVercuotas = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
 
         jLabel3.setText("jLabel3");
 
@@ -108,6 +110,8 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
 
         tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
+                {"1231", "1423412", "142341", "14231243", "1234", "1234123", "14234", "14234"},
+                {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
@@ -130,7 +134,15 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         btnConsultarSaldoPendiente.setForeground(new java.awt.Color(255, 255, 255));
         btnConsultarSaldoPendiente.setText("Consultar saldo pendiente");
 
-        jLabel1.setText("Replantear forma de busqueda");
+        btnVercuotas.setBackground(new java.awt.Color(36, 77, 112));
+        btnVercuotas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnVercuotas.setForeground(new java.awt.Color(255, 255, 255));
+        btnVercuotas.setText("Ver cuotas");
+        btnVercuotas.addActionListener(this::btnVercuotasActionPerformed);
+
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(51, 65, 85));
+        jLabel2.setText("Dui:");
 
         javax.swing.GroupLayout PanelDatosLayout = new javax.swing.GroupLayout(PanelDatos);
         PanelDatos.setLayout(PanelDatosLayout);
@@ -142,45 +154,47 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1080, Short.MAX_VALUE)
                     .addGroup(PanelDatosLayout.createSequentialGroup()
                         .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNombreEmpleado)
-                            .addComponent(btnBuscarPrestamo)
-                            .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(50, 50, 50)
-                        .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(PanelDatosLayout.createSequentialGroup()
+                                .addComponent(btnBuscarPrestamo)
+                                .addGap(18, 18, 18)
                                 .addComponent(btnConsultarSaldoPendiente)
-                                .addGap(100, 100, 100)
+                                .addGap(18, 18, 18)
                                 .addComponent(btnRegresar))
                             .addGroup(PanelDatosLayout.createSequentialGroup()
                                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblNombreEmpleado)
+                                    .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(29, 29, 29)
+                                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2))
+                                .addGap(18, 18, 18)
+                                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblEstadoPrestamo)
-                                    .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(111, 111, 111)
-                                .addComponent(jLabel1)))
+                                    .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(18, 18, 18)
+                        .addComponent(btnVercuotas)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         PanelDatosLayout.setVerticalGroup(
             PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelDatosLayout.createSequentialGroup()
-                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelDatosLayout.createSequentialGroup()
-                        .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblNombreEmpleado)
-                            .addComponent(lblEstadoPrestamo))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(PanelDatosLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1)))
+                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombreEmpleado)
+                    .addComponent(lblEstadoPrestamo)
+                    .addComponent(jLabel2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBuscarPrestamo)
+                    .addComponent(btnRegresar)
                     .addComponent(btnConsultarSaldoPendiente)
-                    .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnBuscarPrestamo)
-                        .addComponent(btnRegresar)))
+                    .addComponent(btnVercuotas))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 187, Short.MAX_VALUE)
                 .addContainerGap())
@@ -209,6 +223,12 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         regresar.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnRegresarActionPerformed
+
+    private void btnVercuotasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVercuotasActionPerformed
+        FrmConsultarCuota cuota = new FrmConsultarCuota();
+        cuota.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnVercuotasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -241,11 +261,13 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     private javax.swing.JButton btnBuscarPrestamo;
     private javax.swing.JButton btnConsultarSaldoPendiente;
     private javax.swing.JButton btnRegresar;
+    private javax.swing.JButton btnVercuotas;
     private javax.swing.JComboBox<String> cbbEstados;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblDescripción;
     private javax.swing.JLabel lblEstadoPrestamo;
     private javax.swing.JLabel lblNombreEmpleado;

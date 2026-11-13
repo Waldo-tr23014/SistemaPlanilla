@@ -44,7 +44,6 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         txtMonto = new javax.swing.JTextField();
         btnAprobar = new javax.swing.JButton();
         btnRegresaramenu = new javax.swing.JButton();
-        btnConsultarCuotas = new javax.swing.JButton();
         btnConsultarPrestamos = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -120,12 +119,6 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         btnRegresaramenu.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresaramenu.setText("Regresar a menu");
 
-        btnConsultarCuotas.setBackground(new java.awt.Color(36, 77, 112));
-        btnConsultarCuotas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnConsultarCuotas.setForeground(new java.awt.Color(255, 255, 255));
-        btnConsultarCuotas.setText("Consultar cuotas");
-        btnConsultarCuotas.addActionListener(this::btnConsultarCuotasActionPerformed);
-
         btnConsultarPrestamos.setBackground(new java.awt.Color(36, 77, 112));
         btnConsultarPrestamos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnConsultarPrestamos.setForeground(new java.awt.Color(255, 255, 255));
@@ -161,8 +154,7 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnConsultarPrestamos)
                     .addComponent(btnRegresaramenu)
-                    .addComponent(btnAprobar)
-                    .addComponent(btnConsultarCuotas))
+                    .addComponent(btnAprobar))
                 .addContainerGap(49, Short.MAX_VALUE))
         );
         panelDatosLayout.setVerticalGroup(
@@ -192,8 +184,6 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                             .addComponent(lblFechadesolicitud))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRegresaramenu)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnConsultarCuotas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnConsultarPrestamos)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -258,12 +248,6 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnConsultarCuotasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarCuotasActionPerformed
-        FrmConsultarCuota consultarCuotas = new FrmConsultarCuota();
-        consultarCuotas.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_btnConsultarCuotasActionPerformed
-
     private void btnConsultarPrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarPrestamosActionPerformed
         FrmConsultarprestamo consultarPrestamo = new FrmConsultarprestamo();
         consultarPrestamo.setVisible(true);
@@ -304,7 +288,6 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAprobar;
-    private javax.swing.JButton btnConsultarCuotas;
     private javax.swing.JButton btnConsultarPrestamos;
     private javax.swing.JButton btnRegresaramenu;
     private javax.swing.JLabel jLabel10;

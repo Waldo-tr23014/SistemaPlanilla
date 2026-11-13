@@ -208,7 +208,7 @@
             <Component class="javax.swing.JTable" name="tablaEmpleados">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="13" rowCount="4">
+                  <Table columnCount="12" rowCount="4">
                     <Column editable="true" title="Nombre" type="java.lang.Object"/>
                     <Column editable="true" title="Direcci&#xf3;n" type="java.lang.Object"/>
                     <Column editable="true" title="Municipio" type="java.lang.Object"/>
@@ -221,16 +221,10 @@
                     <Column editable="true" title="Salario base" type="java.lang.Object"/>
                     <Column editable="true" title="Tel&#xe9;fono principal" type="java.lang.Object"/>
                     <Column editable="true" title="Tel&#xe9;fono de emergencia" type="java.lang.Object"/>
-                    <Column editable="true" title="Telefono extra" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
-                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title/>
-                      <Editor/>
-                      <Renderer/>
-                    </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                       <Title/>
                       <Editor/>

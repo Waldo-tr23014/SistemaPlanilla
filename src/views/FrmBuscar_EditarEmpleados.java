@@ -89,13 +89,13 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
 
         tablaEmpleados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Nombre", "Dirección", "Municipio", "Fecha de nacimiento", "Dui", "Nit", "Número AFP", "Número ISS", "Cargo", "Salario base", "Teléfono principal", "Teléfono de emergencia", "Telefono extra"
+                "Nombre", "Dirección", "Municipio", "Fecha de nacimiento", "Dui", "Nit", "Número AFP", "Número ISS", "Cargo", "Salario base", "Teléfono principal", "Teléfono de emergencia"
             }
         ));
         jScrollPane1.setViewportView(tablaEmpleados);

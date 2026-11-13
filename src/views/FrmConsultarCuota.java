@@ -33,15 +33,9 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
         lblTitulo = new javax.swing.JLabel();
         lblDescripción = new javax.swing.JLabel();
         PanelDatosCuotas = new javax.swing.JPanel();
-        lblNombreEmpleado = new javax.swing.JLabel();
-        lblPrestamosEmpleados = new javax.swing.JLabel();
-        CbbPrestamos = new javax.swing.JComboBox<>();
-        txtNombreEmpleado = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         TableCuotas = new javax.swing.JTable();
-        btnMostrarCuotas = new javax.swing.JButton();
         btnRegresarMenu = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -77,33 +71,18 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
                 .addComponent(lblDescripción))
         );
 
-        lblNombreEmpleado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblNombreEmpleado.setForeground(new java.awt.Color(51, 65, 85));
-        lblNombreEmpleado.setText("Nombre del empleado:");
-
-        lblPrestamosEmpleados.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblPrestamosEmpleados.setForeground(new java.awt.Color(51, 65, 85));
-        lblPrestamosEmpleados.setText("Prestamos del empleado:");
-
-        CbbPrestamos.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         TableCuotas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Número cuota", "Monto minimo", "Fecha de vencimiento", "Fecha de pago", "Monto pagado", "Estado cuota"
+                "Número cuota", "Monto minimo", "Fecha de vencimiento", "Estado cuota"
             }
         ));
         jScrollPane1.setViewportView(TableCuotas);
-
-        btnMostrarCuotas.setBackground(new java.awt.Color(36, 77, 112));
-        btnMostrarCuotas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnMostrarCuotas.setForeground(new java.awt.Color(255, 255, 255));
-        btnMostrarCuotas.setText("Mostrar cuotas");
 
         btnRegresarMenu.setBackground(new java.awt.Color(36, 77, 112));
         btnRegresarMenu.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -111,56 +90,23 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
         btnRegresarMenu.setText("Regresar a menu");
         btnRegresarMenu.addActionListener(this::btnRegresarMenuActionPerformed);
 
-        jLabel1.setText("Replantear forma de busqueda");
-
         javax.swing.GroupLayout PanelDatosCuotasLayout = new javax.swing.GroupLayout(PanelDatosCuotas);
         PanelDatosCuotas.setLayout(PanelDatosCuotasLayout);
         PanelDatosCuotasLayout.setHorizontalGroup(
             PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 972, Short.MAX_VALUE)
             .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
-                        .addComponent(jScrollPane1)
-                        .addContainerGap())
-                    .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
-                        .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNombreEmpleado)
-                            .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, 40)
-                        .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
-                                .addComponent(CbbPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(38, 38, 38)
-                                .addComponent(btnMostrarCuotas)
-                                .addGap(26, 26, 26)
-                                .addComponent(btnRegresarMenu)
-                                .addGap(234, 234, Short.MAX_VALUE))
-                            .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
-                                .addComponent(lblPrestamosEmpleados)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel1)
-                                .addGap(145, 145, 145))))))
+                .addComponent(btnRegresarMenu)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         PanelDatosCuotasLayout.setVerticalGroup(
             PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelDatosCuotasLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lblNombreEmpleado)
-                        .addComponent(lblPrestamosEmpleados))
-                    .addComponent(jLabel1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelDatosCuotasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(CbbPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnMostrarCuotas)
-                        .addComponent(btnRegresarMenu)))
-                .addGap(25, 25, 25)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnRegresarMenu)
+                .addContainerGap(66, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -183,7 +129,7 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarMenuActionPerformed
-        FrmRegistrarPrestamo regresar = new FrmRegistrarPrestamo();
+        FrmConsultarprestamo regresar = new FrmConsultarprestamo();
         regresar.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnRegresarMenuActionPerformed
@@ -214,19 +160,13 @@ public class FrmConsultarCuota extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> CbbPrestamos;
     private javax.swing.JPanel PanelDatosCuotas;
     private javax.swing.JPanel PanelDescripción;
     private javax.swing.JTable TableCuotas;
-    private javax.swing.JButton btnMostrarCuotas;
     private javax.swing.JButton btnRegresarMenu;
     private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDescripción;
-    private javax.swing.JLabel lblNombreEmpleado;
-    private javax.swing.JLabel lblPrestamosEmpleados;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JTextField txtNombreEmpleado;
     // End of variables declaration//GEN-END:variables
 }

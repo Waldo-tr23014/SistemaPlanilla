@@ -24,9 +24,7 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
         aplicarFiltroSoloLetras(txtMunicipio);
     }
     private void OcultarComponentes(){
-        rdMásdedostelefonos.setSelected(false);
-        lblTeléfonoExtr.setVisible(false);
-        ftxtTel3.setVisible(false);
+
     }
     
     private void aplicarFiltroSoloLetras(JTextField campo) {
@@ -64,7 +62,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
         lblNombreEmpleado = new javax.swing.JLabel();
         lblDireccion = new javax.swing.JLabel();
         lblDui = new javax.swing.JLabel();
-        lblNit = new javax.swing.JLabel();
         lblMunicipio = new javax.swing.JLabel();
         lblFechaNacimiento = new javax.swing.JLabel();
         lblSalarioBase = new javax.swing.JLabel();
@@ -81,18 +78,14 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
         lblTeléfonoEmergencia = new javax.swing.JLabel();
         lblTipocontrato = new javax.swing.JLabel();
         cbbTipocontrato = new javax.swing.JComboBox<>();
-        rdMásdedostelefonos = new javax.swing.JRadioButton();
-        lblTeléfonoExtr = new javax.swing.JLabel();
         btnSaltarventanaBuscarEmpleado = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         cbbJornada = new javax.swing.JComboBox<>();
         ftxtDui = new javax.swing.JFormattedTextField();
-        ftxtNit = new javax.swing.JFormattedTextField();
         ftxtFecha = new javax.swing.JFormattedTextField();
         ftxtSalbase = new javax.swing.JFormattedTextField();
         ftxtTel1 = new javax.swing.JFormattedTextField();
         ftxtTel2 = new javax.swing.JFormattedTextField();
-        ftxtTel3 = new javax.swing.JFormattedTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
@@ -147,10 +140,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
         lblDui.setForeground(new java.awt.Color(51, 65, 85));
         lblDui.setText("Dui:");
 
-        lblNit.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblNit.setForeground(new java.awt.Color(51, 65, 85));
-        lblNit.setText("Nit:");
-
         lblMunicipio.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblMunicipio.setForeground(new java.awt.Color(51, 65, 85));
         lblMunicipio.setText("Municipio:");
@@ -203,13 +192,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
 
         cbbTipocontrato.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        rdMásdedostelefonos.setText("Más de 2 teléfonos");
-        rdMásdedostelefonos.addActionListener(this::rdMásdedostelefonosActionPerformed);
-
-        lblTeléfonoExtr.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblTeléfonoExtr.setForeground(new java.awt.Color(51, 65, 85));
-        lblTeléfonoExtr.setText("Telefono extra:");
-
         btnSaltarventanaBuscarEmpleado.setBackground(new java.awt.Color(36, 77, 112));
         btnSaltarventanaBuscarEmpleado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnSaltarventanaBuscarEmpleado.setForeground(new java.awt.Color(255, 255, 255));
@@ -226,12 +208,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
             ex.printStackTrace();
         }
 
-        try {
-            ftxtNit.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("####-######-###-#")));
-        } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
-        }
-
         ftxtFecha.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
 
         ftxtSalbase.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#,##0.00"))));
@@ -244,12 +220,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
 
         try {
             ftxtTel2.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("####-####")));
-        } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
-        }
-
-        try {
-            ftxtTel3.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("####-####")));
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
@@ -278,12 +248,10 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(cbbTipocontrato, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(lblNit)
                                 .addComponent(lblDui)
                                 .addComponent(jLabel2)
                                 .addComponent(cbbJornada, 0, 150, Short.MAX_VALUE)
                                 .addComponent(ftxtDui)
-                                .addComponent(ftxtNit)
                                 .addComponent(lblTipocontrato))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
@@ -298,8 +266,7 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblSalarioBase)
                                     .addComponent(lblCargo)
-                                    .addComponent(lblDept)
-                                    .addComponent(lblTeléfonoExtr))
+                                    .addComponent(lblDept))
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addComponent(cbbCargos, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -307,12 +274,10 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                                 .addComponent(cbbDepartamentos, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addComponent(ftxtSalbase)
                             .addComponent(ftxtTel1)
-                            .addComponent(ftxtTel2)
-                            .addComponent(ftxtTel3))
+                            .addComponent(ftxtTel2))
                         .addGap(31, 31, 31)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnGuardar)
-                            .addComponent(rdMásdedostelefonos)
                             .addComponent(btnRegresarMenuPrincipal)
                             .addComponent(btnSaltarventanaBuscarEmpleado))))
                 .addGap(26, 26, 26))
@@ -329,48 +294,46 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(cbbDepartamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(rdMásdedostelefonos)
                         .addComponent(ftxtDui, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNit)
-                    .addComponent(lblDireccion)
-                    .addComponent(lblCargo))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblDireccion)
+                        .addComponent(lblCargo))
+                    .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cbbCargos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnGuardar, javax.swing.GroupLayout.Alignment.TRAILING))
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(cbbCargos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnGuardar, javax.swing.GroupLayout.Alignment.TRAILING))
+                            .addComponent(cbbJornada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblSalarioBase)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtMunicipio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnRegresarMenuPrincipal)
-                            .addComponent(cbbJornada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(ftxtSalbase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblSalarioBase)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txtMunicipio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnRegresarMenuPrincipal)
+                                    .addComponent(ftxtSalbase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblTipocontrato)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cbbTipocontrato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(ftxtNit, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblMunicipio)
-                            .addComponent(jLabel2))))
+                        .addComponent(lblMunicipio)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(lblFechaNacimiento)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(ftxtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTeléfonoPrincipal)
-                            .addComponent(lblTipocontrato))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cbbTipocontrato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblTeléfonoPrincipal)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnSaltarventanaBuscarEmpleado)
                         .addComponent(ftxtTel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -380,11 +343,7 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                     .addComponent(jLabel5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ftxtTel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblTeléfonoExtr)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(ftxtTel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(64, Short.MAX_VALUE))
         );
 
         jLabel19.setText("Esta la voy a editar");
@@ -430,7 +389,7 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
                     .addComponent(jLabel19))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
 
         pack();
@@ -447,14 +406,6 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
         // TODO add your handling code here:
         
     }//GEN-LAST:event_btnSaltarventanaBuscarEmpleadoActionPerformed
-
-    private void rdMásdedostelefonosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdMásdedostelefonosActionPerformed
-        boolean visible = rdMásdedostelefonos.isSelected();
-        lblTeléfonoExtr.setVisible(visible);
-        ftxtTel3.setVisible(visible);
-        this.revalidate();
-        this.repaint();
-    }//GEN-LAST:event_rdMásdedostelefonosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -491,11 +442,9 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cbbTipocontrato;
     private javax.swing.JFormattedTextField ftxtDui;
     private javax.swing.JFormattedTextField ftxtFecha;
-    private javax.swing.JFormattedTextField ftxtNit;
     private javax.swing.JFormattedTextField ftxtSalbase;
     private javax.swing.JFormattedTextField ftxtTel1;
     private javax.swing.JFormattedTextField ftxtTel2;
-    private javax.swing.JFormattedTextField ftxtTel3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel19;
@@ -512,16 +461,13 @@ public class FrmAgregarEmpleado extends javax.swing.JFrame {
     private javax.swing.JLabel lblDui;
     private javax.swing.JLabel lblFechaNacimiento;
     private javax.swing.JLabel lblMunicipio;
-    private javax.swing.JLabel lblNit;
     private javax.swing.JLabel lblNombreEmpleado;
     private javax.swing.JLabel lblSalarioBase;
     private javax.swing.JLabel lblTeléfonoEmergencia;
-    private javax.swing.JLabel lblTeléfonoExtr;
     private javax.swing.JLabel lblTeléfonoPrincipal;
     private javax.swing.JLabel lblTipocontrato;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel panelTitulo;
-    private javax.swing.JRadioButton rdMásdedostelefonos;
     private javax.swing.JTextField txtDireccion;
     private javax.swing.JTextField txtMunicipio;
     private javax.swing.JTextField txtNombreEmpleado;

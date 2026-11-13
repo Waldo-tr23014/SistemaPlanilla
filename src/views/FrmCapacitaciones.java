@@ -65,6 +65,8 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
         btnNuevo1 = new javax.swing.JButton();
         btnModificarCapacitacion = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
+        btnAsignar = new javax.swing.JButton();
+        btnMenu = new javax.swing.JButton();
         pnlTabla1 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblCapacitaciones = new javax.swing.JTable();
@@ -177,6 +179,24 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
         btnEliminar.setFocusPainted(false);
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
+        btnAsignar.setBackground(new java.awt.Color(36, 77, 112));
+        btnAsignar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnAsignar.setForeground(new java.awt.Color(255, 255, 255));
+        btnAsignar.setText("ASIGNAR EMPLEADO");
+        btnAsignar.setBorderPainted(false);
+        btnAsignar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnAsignar.setFocusPainted(false);
+        btnAsignar.addActionListener(this::btnAsignarActionPerformed);
+
+        btnMenu.setBackground(new java.awt.Color(36, 77, 112));
+        btnMenu.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnMenu.setForeground(new java.awt.Color(255, 255, 255));
+        btnMenu.setText("VOLVER A MENU");
+        btnMenu.setBorderPainted(false);
+        btnMenu.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnMenu.setFocusPainted(false);
+        btnMenu.addActionListener(this::btnMenuActionPerformed);
+
         javax.swing.GroupLayout pnlAcciones1Layout = new javax.swing.GroupLayout(pnlAcciones1);
         pnlAcciones1.setLayout(pnlAcciones1Layout);
         pnlAcciones1Layout.setHorizontalGroup(
@@ -184,11 +204,15 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
             .addGroup(pnlAcciones1Layout.createSequentialGroup()
                 .addGap(21, 21, 21)
                 .addComponent(btnNuevo1)
-                .addGap(45, 45, 45)
+                .addGap(35, 35, 35)
                 .addComponent(btnModificarCapacitacion, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(56, 56, 56)
+                .addGap(28, 28, 28)
                 .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(470, Short.MAX_VALUE))
+                .addGap(26, 26, 26)
+                .addComponent(btnAsignar, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 155, Short.MAX_VALUE)
+                .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
         );
         pnlAcciones1Layout.setVerticalGroup(
             pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -197,8 +221,13 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
                 .addGroup(pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNuevo1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnModificarCapacitacion, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAsignar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(43, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlAcciones1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
         );
 
         pnlTabla1.setBackground(new java.awt.Color(242, 245, 249));
@@ -307,6 +336,24 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
     if (dao.eliminar(id)) cargarTabla();
     else JOptionPane.showMessageDialog(this, dao.getUltimoError());
     }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnAsignarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsignarActionPerformed
+    FrmAsignacionCapacitaciones frm = new FrmAsignacionCapacitaciones();
+    frm.setLocationRelativeTo(null);   
+    frm.setVisible(true);
+    this.dispose(); 
+    }//GEN-LAST:event_btnAsignarActionPerformed
+
+    private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
+        FrmPrincipal ventana = new FrmPrincipal();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
+        this.dispose();
+    }//GEN-LAST:event_btnMenuActionPerformed
     
     public static void main(String[] args) {
     java.awt.EventQueue.invokeLater(() -> new FrmCapacitaciones().setVisible(true));
@@ -317,8 +364,10 @@ public class FrmCapacitaciones extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAsignar;
     private javax.swing.JButton btnBuscar1;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnModificarCapacitacion;
     private javax.swing.JButton btnNuevo1;
     private javax.swing.JScrollPane jScrollPane2;

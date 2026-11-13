@@ -135,6 +135,7 @@ private EmpleadoCapacitacion leerFormulario(String idAsignacion) {
         btnLimpiar = new javax.swing.JButton();
         lblObs = new javax.swing.JLabel();
         txtObservaciones = new javax.swing.JTextField();
+        btnVolver = new javax.swing.JButton();
         pnlTabla1 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblParticipantes = new javax.swing.JTable();
@@ -204,20 +205,19 @@ private EmpleadoCapacitacion leerFormulario(String idAsignacion) {
 
         txtObservaciones.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
 
+        btnVolver.setBackground(new java.awt.Color(36, 77, 112));
+        btnVolver.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setText("VOLVER");
+        btnVolver.setBorderPainted(false);
+        btnVolver.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnVolver.setFocusPainted(false);
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
+
         javax.swing.GroupLayout pnlAcciones1Layout = new javax.swing.GroupLayout(pnlAcciones1);
         pnlAcciones1.setLayout(pnlAcciones1Layout);
         pnlAcciones1Layout.setHorizontalGroup(
             pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlAcciones1Layout.createSequentialGroup()
-                .addGap(163, 163, 163)
-                .addComponent(btnAsignar)
-                .addGap(74, 74, 74)
-                .addComponent(btnGuardarResultados, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(61, 61, 61)
-                .addComponent(btnHistorial)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnLimpiar)
-                .addGap(55, 55, 55))
             .addGroup(pnlAcciones1Layout.createSequentialGroup()
                 .addGap(52, 52, 52)
                 .addGroup(pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -225,7 +225,19 @@ private EmpleadoCapacitacion leerFormulario(String idAsignacion) {
                     .addGroup(pnlAcciones1Layout.createSequentialGroup()
                         .addGap(10, 10, 10)
                         .addComponent(lblObs)))
-                .addContainerGap(631, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlAcciones1Layout.createSequentialGroup()
+                .addGap(62, 62, 62)
+                .addComponent(btnAsignar)
+                .addGap(46, 46, 46)
+                .addComponent(btnGuardarResultados, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(btnHistorial)
+                .addGap(32, 32, 32)
+                .addComponent(btnLimpiar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 161, Short.MAX_VALUE)
+                .addComponent(btnVolver)
+                .addGap(15, 15, 15))
         );
         pnlAcciones1Layout.setVerticalGroup(
             pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -234,12 +246,16 @@ private EmpleadoCapacitacion leerFormulario(String idAsignacion) {
                 .addComponent(lblObs)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtObservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(pnlAcciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAsignar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnGuardarResultados, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(13, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlAcciones1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -576,6 +592,13 @@ try {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscarEmpleadoActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        FrmCapacitaciones frm = new FrmCapacitaciones();
+        frm.setLocationRelativeTo(null);   
+        frm.setVisible(true);
+        this.dispose(); 
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -589,6 +612,7 @@ try {
     private javax.swing.JButton btnGuardarResultados;
     private javax.swing.JButton btnHistorial;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JComboBox<models.Item> cmbCapacitacion;
     private javax.swing.JComboBox<String> cmbResultado;
     private javax.swing.JScrollPane jScrollPane2;

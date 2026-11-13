@@ -629,7 +629,7 @@ private void cargarResumenDashboard() {
 
         lblNumeroEmpleados.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         lblNumeroEmpleados.setText("-");
-        pnlEmpleados.add(lblNumeroEmpleados, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 20, 70, 70));
+        pnlEmpleados.add(lblNumeroEmpleados, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 20, 220, 70));
 
         jButton1.setBackground(new java.awt.Color(232, 240, 250));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/ico_empleados_40.png"))); // NOI18N
@@ -648,7 +648,7 @@ private void cargarResumenDashboard() {
 
         lblNumeroContratos.setFont(new java.awt.Font("Arial", 0, 30)); // NOI18N
         lblNumeroContratos.setText("-");
-        pnlContratos.add(lblNumeroContratos, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, 40, 60));
+        pnlContratos.add(lblNumeroContratos, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, 200, 60));
 
         lblTextoContratos.setBackground(new java.awt.Color(52, 91, 71));
         lblTextoContratos.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
@@ -667,7 +667,7 @@ private void cargarResumenDashboard() {
 
         lblNumeroAsistencias.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         lblNumeroAsistencias.setText("-");
-        pnlAsistencias.add(lblNumeroAsistencias, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 30, 40, 40));
+        pnlAsistencias.add(lblNumeroAsistencias, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 30, 200, 40));
 
         lblTextoAsistencias.setBackground(new java.awt.Color(255, 204, 0));
         lblTextoAsistencias.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
@@ -694,7 +694,7 @@ private void cargarResumenDashboard() {
         lnlNumeroPlanillas.setBackground(new java.awt.Color(81, 53, 132));
         lnlNumeroPlanillas.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         lnlNumeroPlanillas.setText("-");
-        pnlPlanillas.add(lnlNumeroPlanillas, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 20, 40, 50));
+        pnlPlanillas.add(lnlNumeroPlanillas, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 20, 230, 50));
 
         lblTextoPlanillas.setBackground(new java.awt.Color(89, 75, 112));
         lblTextoPlanillas.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
@@ -958,7 +958,7 @@ private void cargarResumenDashboard() {
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         // TODO add your handling code here:
-        /*if (!SesionUsuario.tienePermiso("CONSULTAR_EMPLEADOS")) {
+        if (!SesionUsuario.tienePermiso("CONSULTAR_EMPLEADOS")) {
         javax.swing.JOptionPane.showMessageDialog(
             this,
             "No tienes permiso para consultar empleados.",
@@ -968,12 +968,12 @@ private void cargarResumenDashboard() {
         return;
     }
 
-    FrmEmpleados ventana = new FrmEmpleados();
+    FrmAgregarEmpleado ventana = new FrmAgregarEmpleado();
     ventana.setLocationRelativeTo(this);
     ventana.setDefaultCloseOperation(
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
     );
-    ventana.setVisible(true);*/
+    ventana.setVisible(true);
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnAsistenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsistenciaActionPerformed

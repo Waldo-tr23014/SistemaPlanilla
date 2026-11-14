@@ -4,6 +4,7 @@
  */
 package controllers;
 import dao.PlanillaDAO;
+import dao.RolDAO;
 import models.Planilla;
 
 import java.sql.Connection;
@@ -20,7 +21,7 @@ import javax.swing.table.DefaultTableModel;
  * @author waldi
  */
 public class PlanillaController {
-    //Insertar Planilla
+    
     public int registrarPlanilla(
             Planilla planilla,
             String idUsuario,
@@ -195,7 +196,14 @@ public class PlanillaController {
             LocalDate hasta,
             String estado
     ) throws SQLException {
-
+        
+        // Verificar que exista una sesión activa
+        if (SesionUsuario.getUsuarioActual() == null) {
+            throw new SecurityException(
+                    "No existe una sesión activa."
+            );
+        }
+        
         List<Planilla> lista;
 
         try (Connection cn = Conexion.conectar()) {

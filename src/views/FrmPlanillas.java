@@ -4,9 +4,11 @@
  */
 package views;
 
+import controllers.BitacoraController;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import controllers.PlanillaController;
+import controllers.SesionUsuario;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import java.time.LocalDate;
@@ -27,37 +29,128 @@ public class FrmPlanillas extends javax.swing.JFrame {
      */
     public FrmPlanillas() {
         initComponents();
+        
         //tabla listar planilla 
         try {
             controller.cargarPlanillas(tablaplanilla, "");
-        } catch (SQLException e) {
+
+        } catch (SecurityException e) {
+
             JOptionPane.showMessageDialog(
-                this,
-                "Error al cargar planillas: " + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE
+                    this,
+                    e.getMessage(),
+                    "Acceso denegado",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                FrmLogin ventana = new FrmLogin();
+                ventana.setLocationRelativeTo(null);
+                ventana.setVisible(true);
+
+                this.dispose();
+            });
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error al cargar planillas: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
             );
         }
+        
         //mover por la tabla con el teclado
         tablaplanilla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 
         tablaplanilla.getSelectionModel().addListSelectionListener(e -> {
-
-                if (!e.getValueIsAdjusting()) {
-
-                    int fila = tablaplanilla.getSelectedRow();
-
-                    if (fila != -1) {
-                        String idPlanilla = tablaplanilla.getValueAt(fila, 0).toString();
-
-                        planillaseleclbl.setText(idPlanilla);
-                    } else {
-                        planillaseleclbl.setText("Nada");
-                    }
+            if (!e.getValueIsAdjusting()) {
+                int fila = tablaplanilla.getSelectedRow();
+                if (fila != -1) {
+                    String idPlanilla = tablaplanilla.getValueAt(fila, 0).toString();
+                    planillaseleclbl.setText(idPlanilla);
+                } else {
+                    planillaseleclbl.setText("Nada");
                 }
-            });
+            }
+        });
     }
+    
+    private void generarPlanillaEnBitacora(String id_planilla) {
+        try {
+            BitacoraController bitacora = new BitacoraController();
 
+            bitacora.registrarBitacora(
+                    "REGISTRAR",
+                    "Planilla",
+                    id_planilla,
+                    "EXITOSO",
+                    "Se registró la planilla " + id_planilla,
+                    null,
+                    null
+            );
+
+        } catch (Exception e) {
+            java.util.logging.Logger.getLogger(
+                    getClass().getName()
+            ).log(
+                    java.util.logging.Level.WARNING,
+                    "El usuario se creó, pero falló el registro en Bitácora.",
+                    e
+            );
+        }
+    }
+    
+    private void anularPlanillaEnBitacora(String id_planilla) {
+        try {
+            BitacoraController bitacora = new BitacoraController();
+
+            bitacora.registrarBitacora(
+                    "MODIFICAR",
+                    "Planilla",
+                    id_planilla,
+                    "EXITOSO",
+                    "Se anuló la planilla " + id_planilla,
+                    null,
+                    null
+            );
+
+        } catch (Exception e) {
+            java.util.logging.Logger.getLogger(
+                    getClass().getName()
+            ).log(
+                    java.util.logging.Level.WARNING,
+                    "El usuario se creó, pero falló el registro en Bitácora.",
+                    e
+            );
+        }
+    }
+    
+        private void pagarPlanillaEnBitacora(String id_planilla) {
+        try {
+            BitacoraController bitacora = new BitacoraController();
+
+            bitacora.registrarBitacora(
+                    "MODIFICAR",
+                    "Planilla",
+                    id_planilla,
+                    "EXITOSO",
+                    "Se pagó la planilla " + id_planilla,
+                    null,
+                    null
+            );
+
+        } catch (Exception e) {
+            java.util.logging.Logger.getLogger(
+                    getClass().getName()
+            ).log(
+                    java.util.logging.Level.WARNING,
+                    "El usuario se creó, pero falló el registro en Bitácora.",
+                    e
+            );
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -595,7 +688,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
             // 1. Obtener los campos de texto
             String id = idtxt.getText().trim();
             String periodo = periodotxt.getText().trim();
-
+            generarPlanillaEnBitacora(id);
             // 2. Verificar fechas
             if (fechainiciojdc.getDate() == null ||
                 fechafinjdc.getDate() == null) {
@@ -641,12 +734,17 @@ public class FrmPlanillas extends javax.swing.JFrame {
             if (respuesta != JOptionPane.YES_OPTION) {
                 return;
             }
-
+            // Verificar que exista una sesión activa
+            if (SesionUsuario.getUsuarioActual() == null) {
+                throw new SecurityException(
+                        "No existe una sesión activa."
+                );
+            }
             // 6. Registrar la planilla mediante Controller
             int empleados = controller.registrarPlanilla(
                 planilla,
-                "USER",
-                "ROL"
+                SesionUsuario.getUsuarioActual().getIdUsuario(),
+                SesionUsuario.getUsuarioActual().getIdRol()
             );
 
             // 7. Mostrar resultado
@@ -672,7 +770,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
             );
 
             planillaseleclbl.setText("Nada");
-
+            
         } catch (IllegalArgumentException e) {
 
             JOptionPane.showMessageDialog(
@@ -697,14 +795,11 @@ public class FrmPlanillas extends javax.swing.JFrame {
     private void anularbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_anularbtnActionPerformed
         // TODO add your handling code here:
         try {
-
             // 1. Obtener planilla seleccionada
-            String idPlanilla =
-                planillaseleclbl.getText().trim();
-
+            String idPlanilla =planillaseleclbl.getText().trim();
+            anularPlanillaEnBitacora(idPlanilla);
             // 2. Comprobar selección
-            if (idPlanilla.isEmpty() ||
-                idPlanilla.equalsIgnoreCase("Nada")) {
+            if (idPlanilla.isEmpty() ||idPlanilla.equalsIgnoreCase("Nada")) {
 
                 JOptionPane.showMessageDialog(
                     this,
@@ -729,12 +824,14 @@ public class FrmPlanillas extends javax.swing.JFrame {
             if (confirmacion != JOptionPane.YES_OPTION) {
                 return;
             }
-
+            
+            
+            
             // 4. Ejecutar el Controller
             controller.anularPlanilla(
                 idPlanilla,
-                "Usuario",
-                "Rol"
+                SesionUsuario.getUsuarioActual().getIdUsuario(),
+                SesionUsuario.getUsuarioActual().getIdRol()
             );
 
             // 5. Mostrar resultado
@@ -749,7 +846,7 @@ public class FrmPlanillas extends javax.swing.JFrame {
             // 6. Limpiar selección anterior
             tablaplanilla.clearSelection();
             planillaseleclbl.setText("Nada");
-
+            
         } catch (IllegalArgumentException e) {
 
             JOptionPane.showMessageDialog(
@@ -799,10 +896,9 @@ public class FrmPlanillas extends javax.swing.JFrame {
         // TODO add your handling code here:
         // 1. Obtener la planilla seleccionada
         String idPlanilla = planillaseleclbl.getText().trim();
-
+        
         // 2. Validar selección
-        if (idPlanilla.isEmpty() ||
-            idPlanilla.equalsIgnoreCase("Nada")) {
+        if (idPlanilla.isEmpty() ||idPlanilla.equalsIgnoreCase("Nada")) {
 
             JOptionPane.showMessageDialog(
                 this,
@@ -833,12 +929,13 @@ public class FrmPlanillas extends javax.swing.JFrame {
 
         // 4. Ejecutar procedimiento almacenado
         try {
-
+            pagarPlanillaEnBitacora(idPlanilla);
             controller.pagarPlanilla(
                 idPlanilla,
-                "Usuario",
-                "ROL"
+                SesionUsuario.getUsuarioActual().getIdUsuario(),
+                SesionUsuario.getUsuarioActual().getIdRol()
             );
+            
 
         } catch (IllegalArgumentException e) {
 

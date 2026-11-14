@@ -3,14 +3,33 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
+
 import recursos.PanelRedondeado;
+// Controllers
 import controllers.DetallePlanillaController;
 import controllers.PlanillaController;
-import java.sql.SQLException;
-import javax.swing.JOptionPane;
+// Models
 import models.Planilla;
+// Java IO
+import java.io.File;
+import java.io.IOException;
+import java.io.BufferedWriter;
+// Java NIO
+import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
+// Java SQL
+import java.sql.SQLException;
+// Java Time
 import java.time.format.DateTimeFormatter;
+// Java Util
+import java.util.Locale;
+// Java Swing
+import javax.swing.JTable;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author waldi
@@ -155,6 +174,67 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
 
         modelo.setRowCount(0);
     }
+    
+    
+    private String escaparCSV(Object valor) {
+
+        if (valor == null) {
+            return "";
+        }
+
+        String texto = valor.toString();
+        if (!texto.isEmpty() &&"=+-@\t\r".indexOf(texto.charAt(0)) >= 0) {
+            texto = "'" + texto;
+        }
+        return "\"" + texto.replace("\"", "\"\"") + "\"";
+    }
+
+    private void exportarTablaCSV(
+            JTable tabla,
+            File archivo
+    ) throws IOException {
+
+        try (BufferedWriter escritor = Files.newBufferedWriter(
+                archivo.toPath(),
+                StandardCharsets.UTF_8)) {
+
+            // BOM para compatibilidad con Excel
+            escritor.write('\uFEFF');
+
+            // 1. Exportar encabezados
+            for (int col = 0; col < tabla.getColumnCount(); col++) {
+
+                escritor.write(
+                    escaparCSV(tabla.getColumnName(col))
+                );
+
+                if (col < tabla.getColumnCount() - 1) {
+                    escritor.write(";");
+                }
+            }
+
+            escritor.newLine();
+
+            // 2. Exportar todas las filas visibles
+            for (int fila = 0; fila < tabla.getRowCount(); fila++) {
+
+                for (int col = 0;
+                        col < tabla.getColumnCount(); col++) {
+
+                    Object valor = tabla.getValueAt(fila, col);
+
+                    escritor.write(escaparCSV(valor));
+
+                    if (col < tabla.getColumnCount() - 1) {
+                        escritor.write(";");
+                    }
+                }
+
+                escritor.newLine();
+            }
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -427,6 +507,7 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         exportarbtn.setForeground(new java.awt.Color(255, 255, 255));
         exportarbtn.setText("EXPORTAR");
         exportarbtn.setBorderPainted(false);
+        exportarbtn.addActionListener(this::exportarbtnActionPerformed);
 
         jButton1.setBackground(new java.awt.Color(36, 77, 112));
         jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -635,6 +716,95 @@ public class FrmDetallePlanillaList extends javax.swing.JFrame {
         // Cierra la ventana actual
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void exportarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportarbtnActionPerformed
+        // TODO add your handling code here:
+        // 1. Verificar que existan datos
+        if (tabladetalle.getRowCount() == 0) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "No hay datos para exportar.",
+                "Tabla vacía",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // 2. Seleccionar dónde guardar
+        JFileChooser selector = new JFileChooser();
+
+        selector.setDialogTitle("Exportar detalle de planilla");
+
+        selector.setFileFilter(
+            new FileNameExtensionFilter(
+                "Archivos CSV (*.csv)", "csv"
+            )
+        );
+
+        selector.setSelectedFile(
+            new File("DetallePlanilla.csv")
+        );
+
+        int resultado = selector.showSaveDialog(this);
+
+        if (resultado != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        // 3. Obtener archivo seleccionado
+        File archivo = selector.getSelectedFile();
+
+        if (!archivo.getName()
+                .toLowerCase(Locale.ROOT)
+                .endsWith(".csv")) {
+
+            archivo = new File(
+                archivo.getAbsolutePath() + ".csv"
+            );
+        }
+
+        // 4. Verificar si existe
+        if (archivo.exists()) {
+
+            int confirmacion = JOptionPane.showConfirmDialog(
+                this,
+                "El archivo ya existe.\n"
+                + "¿Desea reemplazarlo?",
+                "Confirmar sobrescritura",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+            );
+
+            if (confirmacion != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+
+        // 5. Exportar
+        try {
+
+            exportarTablaCSV(tabladetalle, archivo);
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Archivo CSV exportado correctamente.\n\n"
+                + archivo.getAbsolutePath(),
+                "Exportación exitosa",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (IOException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al exportar el archivo:\n"
+                + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_exportarbtnActionPerformed
 
     /**
      * @param args the command line arguments

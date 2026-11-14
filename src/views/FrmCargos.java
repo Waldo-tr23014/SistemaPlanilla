@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package views;
-
+import controllers.CargoController;
+import java.sql.SQLException;
+import controllers.BitacoraController;
 /**
  *
  * @author ricardo
@@ -12,9 +14,7 @@ public class FrmCargos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCargos.class.getName());
 
-    /**
-     * Creates new form FrmCargos
-     */
+    private final CargoController cargoController = new CargoController();
     public FrmCargos() {
         initComponents();
     }
@@ -121,6 +121,7 @@ public class FrmCargos extends javax.swing.JFrame {
         btnGuardar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
         btnModificar.setBackground(new java.awt.Color(36, 77, 112));
         btnModificar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -220,6 +221,19 @@ public class FrmCargos extends javax.swing.JFrame {
         principal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnRegresarActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        String nombreCargo = txtNombreCargo.getText();
+        double salarioMin = Double.parseDouble(txtSalarioMinimo.getText());
+        double salarioMax = Double.parseDouble(txtSalarioMax.getText());
+        String nombreCargoPadre = txtCargoPadre.getText();
+        
+        try {
+            cargoController.agregarCargo(nombreCargo, salarioMin, salarioMax, nombreCargoPadre);
+        } catch (SQLException ex) {
+            System.out.println("Algo malo ha ocurrido");
+        }
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
     /**
      * @param args the command line arguments

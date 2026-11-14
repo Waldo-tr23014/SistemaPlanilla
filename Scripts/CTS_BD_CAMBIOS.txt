@@ -1,0 +1,49 @@
+
+--establce en planilla la posibilidad de una planilla pueda repetirse con su fecha siempre y cuando esta sea anulada.
+CREATE UNIQUE INDEX UX_PLANILLA_PERIODO_NO_ANULADA
+ON dbo.Planilla(fecha_inicio, fecha_fin)
+WHERE estado <> 'Anulada';
+
+-- establce "Descontado" en anticipo
+ALTER TABLE dbo.Anticipo
+DROP CONSTRAINT CK_ANTICIPO_ESTADO;
+GO
+
+ALTER TABLE dbo.Anticipo
+ADD CONSTRAINT CK_ANTICIPO_ESTADO
+CHECK (
+    estado IN (
+        'Pendiente',
+        'Aprobado',
+        'Rechazado',
+        'Entregado',
+        'Descontado'
+    )
+);
+GO
+
+--agregar opcion Descontado
+-- Quitar opcion Entregado
+-- 1. Eliminar el CHECK anterior
+ALTER TABLE dbo.Anticipo
+DROP CONSTRAINT CK_ANTICIPO_ESTADO;
+GO
+
+-- 2. Actualizar registros antiguos, si existen
+UPDATE dbo.Anticipo
+SET estado = 'Aprobado'
+WHERE estado = 'Entregado';
+GO
+
+-- 3. Crear el nuevo CHECK
+ALTER TABLE dbo.Anticipo
+WITH CHECK ADD CONSTRAINT CK_ANTICIPO_ESTADO
+CHECK (
+    estado IN (
+        'Pendiente',
+        'Aprobado',
+        'Rechazado',
+        'Descontado'
+    )
+);
+GO

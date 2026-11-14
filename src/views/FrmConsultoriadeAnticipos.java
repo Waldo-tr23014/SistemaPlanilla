@@ -41,9 +41,9 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         tableConsultoriaAnticipos = new javax.swing.JTable();
         btnGuardarCambioAnticipo = new javax.swing.JButton();
         btnRegresarMenuAnticipo = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         PanelConsultoríaAnticipo.setBackground(new java.awt.Color(23, 43, 69));
 
@@ -99,7 +99,15 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
             new String [] {
                 "ID", "Monto anticipo", "Fecha de solicitud", "Estado"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tableConsultoriaAnticipos);
 
         btnGuardarCambioAnticipo.setBackground(new java.awt.Color(36, 77, 112));
@@ -161,18 +169,12 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        jLabel1.setText("Al guardar los cambios, es decir, aprobar el anticipo se ejecuta el sp");
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(PanelConsultoríaAnticipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(panelDatosAnticipos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -180,9 +182,7 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
                 .addComponent(PanelConsultoríaAnticipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelDatosAnticipos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel1)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -224,7 +224,6 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
     private javax.swing.JButton btnBuscarAnticipo;
     private javax.swing.JButton btnGuardarCambioAnticipo;
     private javax.swing.JButton btnRegresarMenuAnticipo;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDescripciónAnticipo;
     private javax.swing.JLabel lblDui;

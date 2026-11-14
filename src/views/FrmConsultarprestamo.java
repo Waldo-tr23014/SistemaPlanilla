@@ -42,7 +42,6 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaPrestamos = new javax.swing.JTable();
         btnRegresar = new javax.swing.JButton();
-        btnConsultarSaldoPendiente = new javax.swing.JButton();
         btnVercuotas = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
@@ -61,6 +60,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         PanelTitulo.setBackground(new java.awt.Color(23, 43, 69));
 
@@ -101,7 +101,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         lblEstadoPrestamo.setForeground(new java.awt.Color(51, 65, 85));
         lblEstadoPrestamo.setText("Estado del prestamo");
 
-        cbbEstados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbbEstados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Activo", "Pagado", "Pausado" }));
 
         btnBuscarPrestamo.setBackground(new java.awt.Color(36, 77, 112));
         btnBuscarPrestamo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -110,7 +110,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
 
         tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"1231", "1423412", "142341", "14231243", "1234", "1234123", "14234", "14234"},
+                {"1231", "1423412", "14231243", null, "1234", "1234123", "14234", "14234"},
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null},
@@ -118,9 +118,17 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID ", "Monto prestado", "Monto a pagar", "Monto pagado", "Tasa de interés", "Cuotas faltantes", "Cuota minima", "Febra de aprobación"
+                "ID ", "Monto prestado", "Monto pagado", "Saldo pendiente", "Tasa de interés", "Cuotas faltantes", "Cuota minima", "Febra de aprobación"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tablaPrestamos);
 
         btnRegresar.setBackground(new java.awt.Color(36, 77, 112));
@@ -128,11 +136,6 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         btnRegresar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegresar.setText("Regresar a menu");
         btnRegresar.addActionListener(this::btnRegresarActionPerformed);
-
-        btnConsultarSaldoPendiente.setBackground(new java.awt.Color(36, 77, 112));
-        btnConsultarSaldoPendiente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnConsultarSaldoPendiente.setForeground(new java.awt.Color(255, 255, 255));
-        btnConsultarSaldoPendiente.setText("Consultar saldo pendiente");
 
         btnVercuotas.setBackground(new java.awt.Color(36, 77, 112));
         btnVercuotas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -157,9 +160,9 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                             .addGroup(PanelDatosLayout.createSequentialGroup()
                                 .addComponent(btnBuscarPrestamo)
                                 .addGap(18, 18, 18)
-                                .addComponent(btnConsultarSaldoPendiente)
+                                .addComponent(btnRegresar)
                                 .addGap(18, 18, 18)
-                                .addComponent(btnRegresar))
+                                .addComponent(btnVercuotas))
                             .addGroup(PanelDatosLayout.createSequentialGroup()
                                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblNombreEmpleado)
@@ -172,8 +175,6 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblEstadoPrestamo)
                                     .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(18, 18, 18)
-                        .addComponent(btnVercuotas)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -193,7 +194,6 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBuscarPrestamo)
                     .addComponent(btnRegresar)
-                    .addComponent(btnConsultarSaldoPendiente)
                     .addComponent(btnVercuotas))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 187, Short.MAX_VALUE)
@@ -259,7 +259,6 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     private javax.swing.JPanel PanelDatos;
     private javax.swing.JPanel PanelTitulo;
     private javax.swing.JButton btnBuscarPrestamo;
-    private javax.swing.JButton btnConsultarSaldoPendiente;
     private javax.swing.JButton btnRegresar;
     private javax.swing.JButton btnVercuotas;
     private javax.swing.JComboBox<String> cbbEstados;

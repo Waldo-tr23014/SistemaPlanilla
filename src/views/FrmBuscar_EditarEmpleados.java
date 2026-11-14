@@ -12,11 +12,23 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmBuscar_EditarEmpleados.class.getName());
 
-    /**
-     * Creates new form FrmBuscar_editar
-     */
     public FrmBuscar_EditarEmpleados() {
         initComponents();
+        int maxAncho = 10000;
+        int maxAlto = 10000;
+        this.setMaximumSize(new java.awt.Dimension(maxAncho, maxAlto));
+    
+        this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                int anchoActual = getWidth();
+                int altoActual = getHeight();
+            
+                if (anchoActual > maxAncho || altoActual > maxAlto) {
+                    setSize(Math.min(anchoActual, maxAncho), Math.min(altoActual, maxAlto));
+                }
+            }
+        });
     }
 
     /**
@@ -33,18 +45,19 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         lblDescripción = new javax.swing.JLabel();
         panelDatos = new javax.swing.JPanel();
         lblDept = new javax.swing.JLabel();
-        cbbDept = new javax.swing.JComboBox<>();
         lblEstado = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaEmpleados = new javax.swing.JTable();
         btnRegresar = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         lblContrato = new javax.swing.JLabel();
-        cbbContrato = new javax.swing.JComboBox<>();
         btnBuscar = new javax.swing.JButton();
-        cbbEstado = new javax.swing.JComboBox<>();
+        txtDept = new javax.swing.JTextField();
+        txtEstado = new javax.swing.JTextField();
+        txtContrato = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(10000, 10000));
 
         panelTitulo.setBackground(new java.awt.Color(23, 43, 69));
 
@@ -81,23 +94,29 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         lblDept.setForeground(new java.awt.Color(51, 65, 85));
         lblDept.setText("Departamento");
 
-        cbbDept.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         lblEstado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblEstado.setForeground(new java.awt.Color(51, 65, 85));
         lblEstado.setText("Estado");
 
         tablaEmpleados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Nombre", "Dirección", "Municipio", "Fecha de nacimiento", "Dui", "Nit", "Número AFP", "Número ISS", "Cargo", "Salario base", "Teléfono principal", "Teléfono de emergencia"
+                "ID", "Nombre", "Dirección", "Municipio", "Fecha de nacimiento", "Dui", "Nit", "Número AFP", "Número ISS", "Cargo", "Salario base", "Teléfono principal", "Teléfono de emergencia"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, true, true, false, false, false, false, false, false, true, true, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tablaEmpleados);
 
         btnRegresar.setBackground(new java.awt.Color(36, 77, 112));
@@ -115,14 +134,10 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
         lblContrato.setForeground(new java.awt.Color(51, 65, 85));
         lblContrato.setText("Contrato");
 
-        cbbContrato.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         btnBuscar.setBackground(new java.awt.Color(36, 77, 112));
         btnBuscar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setText("Buscar");
-
-        cbbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout panelDatosLayout = new javax.swing.GroupLayout(panelDatos);
         panelDatos.setLayout(panelDatosLayout);
@@ -132,26 +147,26 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelDatosLayout.createSequentialGroup()
-                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblDept, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cbbDept, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(40, 40, 40)
+                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblDept)
+                            .addComponent(txtDept, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 51, Short.MAX_VALUE)
                         .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblEstado)
-                            .addComponent(cbbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, 40)
+                            .addComponent(txtEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
                         .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblContrato)
                             .addGroup(panelDatosLayout.createSequentialGroup()
-                                .addComponent(cbbContrato, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
+                                .addComponent(txtContrato, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(60, 60, 60)
                                 .addComponent(btnBuscar)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnModificar)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnRegresar)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1139, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnRegresar))
+                            .addComponent(lblContrato))
+                        .addGap(0, 308, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addContainerGap())
         );
         panelDatosLayout.setVerticalGroup(
@@ -164,13 +179,13 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                     .addComponent(lblContrato))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cbbDept, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cbbContrato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnModificar)
                     .addComponent(btnRegresar)
                     .addComponent(btnBuscar)
-                    .addComponent(cbbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 95, Short.MAX_VALUE)
+                    .addComponent(txtDept, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtContrato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(38, 38, 38)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(21, 21, 21))
         );
@@ -187,8 +202,7 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(panelTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panelDatos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(panelDatos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -230,9 +244,6 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnRegresar;
-    private javax.swing.JComboBox<String> cbbContrato;
-    private javax.swing.JComboBox<String> cbbDept;
-    private javax.swing.JComboBox<String> cbbEstado;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblContrato;
     private javax.swing.JLabel lblDept;
@@ -242,5 +253,8 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
     private javax.swing.JPanel panelDatos;
     private javax.swing.JPanel panelTitulo;
     private javax.swing.JTable tablaEmpleados;
+    private javax.swing.JTextField txtContrato;
+    private javax.swing.JTextField txtDept;
+    private javax.swing.JTextField txtEstado;
     // End of variables declaration//GEN-END:variables
 }

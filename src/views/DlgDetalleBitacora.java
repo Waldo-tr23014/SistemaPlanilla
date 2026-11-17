@@ -78,20 +78,142 @@ public DlgDetalleBitacora(
     lblFechaValor.setText(valor(registro[5]));
     lblResultadoValor.setText(valor(registro[6]));
 
-    // Descripción y registro afectado
-    String descripcion = valor(registro[7])
-            + " | Objeto: " + valor(registro[3])
-            + " | Registro: " + valor(registro[4]);
+   
+    
+    // Descripción de la operación
+    String descripcion = valor(registro[7]);
 
-    lblDescripcionValor.setText(descripcion);
-    lblDescripcionValor.setToolTipText(descripcion);
+    // Organizar la descripción en varias líneas
+    String descripcionFormateada = descripcion
+            .replace(". Motivo:", ".\nMotivo:")
+            .replace(". Fecha efectiva:", "\nFecha efectiva:")
+            .replace(". Nuevo estado:", "\nNuevo estado:");
 
-    // Datos anteriores y nuevos
-    String anteriores = valor(registro[8]);
-    String nuevos = valor(registro[9]);
+    // Agregar información del registro afectado
+    descripcionFormateada +=
+            "\n\nObjeto afectado: " + valor(registro[3])
+            + "\nRegistro afectado: " + valor(registro[4]);
 
-    mostrarDatos(jPanel1, lblTituloAnterior, anteriores);
-    mostrarDatos(jPanel2, lblTituloNuevo, nuevos);
+    // Mostrar la descripción completa
+    txtDescripcionValor.setText(descripcionFormateada);
+
+    // Configurar el área de texto
+    txtDescripcionValor.setEditable(false);
+    txtDescripcionValor.setLineWrap(true);
+    txtDescripcionValor.setWrapStyleWord(true);
+    txtDescripcionValor.setCaretPosition(0);
+
+    // Mostrar la descripción original al pasar el cursor
+    txtDescripcionValor.setToolTipText(descripcion);
+
+
+
+   
+String anteriores = registro[8];
+String nuevos = registro[9];
+
+boolean hayAnteriores = anteriores != null
+        && !anteriores.isBlank();
+
+boolean hayNuevos = nuevos != null
+        && !nuevos.isBlank();
+
+if (hayAnteriores || hayNuevos) {
+
+    // Mostrar los cuadros solamente si existen datos
+    mostrarDatos(
+            jPanel1,
+            lblTituloAnterior,
+            valor(anteriores)
+    );
+
+    mostrarDatos(
+            jPanel2,
+            lblTituloNuevo,
+            valor(nuevos)
+    );
+    
+    
+    
+    // Reorganizar la sección de cambios
+    pnlCambios.removeAll();
+
+    pnlCambios.setLayout(
+            new java.awt.BorderLayout(0, 12)
+    );
+
+    pnlCambios.setBorder(
+            javax.swing.BorderFactory.createEmptyBorder(
+                    10, 25, 10, 25
+            )
+    );
+
+    // Panel contenedor con dos columnas iguales
+    javax.swing.JPanel panelComparacion =
+            new javax.swing.JPanel(
+                    new java.awt.GridLayout(1, 2, 20, 0)
+            );
+
+    panelComparacion.setOpaque(false);
+
+    panelComparacion.add(jPanel1);
+    panelComparacion.add(jPanel2);
+
+    // Panel para el botón Cerrar
+    javax.swing.JPanel panelBoton =
+            new javax.swing.JPanel(
+                    new java.awt.FlowLayout(
+                            java.awt.FlowLayout.RIGHT, 0, 0
+                    )
+            );
+
+    panelBoton.setOpaque(false);
+    panelBoton.add(btnCerrar);
+
+    // Incorporar los componentes
+    pnlCambios.add(
+            panelComparacion,
+            java.awt.BorderLayout.CENTER
+    );
+
+    pnlCambios.add(
+            panelBoton,
+            java.awt.BorderLayout.SOUTH
+    );
+
+    // Ubicar la sección debajo de la descripción
+    pnlCambios.setBounds(0, 315, 750, 195);
+
+    pnlCambios.revalidate();
+    pnlCambios.repaint();
+
+
+} else {
+
+    // Eliminar visualmente los cuadros vacíos
+    pnlCambios.removeAll();
+
+    // Conservar únicamente el botón Cerrar
+    pnlCambios.setLayout(
+            new java.awt.FlowLayout(
+                    java.awt.FlowLayout.RIGHT, 25, 12
+            )
+    );
+
+    pnlCambios.add(btnCerrar);
+
+    // Reducir el espacio inferior
+    pnlCambios.setBounds(0, 285, 750, 65);
+
+    // Reducir la altura de la ventana
+    setSize(getWidth(), 400);
+
+    pnlCambios.revalidate();
+    pnlCambios.repaint();
+}
+
+setLocationRelativeTo(getParent());
+
 
     lblFechaValor.setToolTipText(valor(registro[5]));
 }
@@ -120,7 +242,8 @@ public DlgDetalleBitacora(
         lblResultadoTitulo = new javax.swing.JLabel();
         lblResultadoValor = new javax.swing.JLabel();
         lblDescripcionTitulo = new javax.swing.JLabel();
-        lblDescripcionValor = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtDescripcionValor = new javax.swing.JTextArea();
         pnlCambios = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         lblTituloAnterior = new javax.swing.JLabel();
@@ -205,9 +328,14 @@ public DlgDetalleBitacora(
         lblDescripcionTitulo.setForeground(new java.awt.Color(51, 65, 85));
         lblDescripcionTitulo.setText("Descripción de la Operación");
 
-        lblDescripcionValor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        lblDescripcionValor.setForeground(new java.awt.Color(100, 116, 139));
-        lblDescripcionValor.setText("Se modificó el salario del empleado seleccionado.");
+        txtDescripcionValor.setEditable(false);
+        txtDescripcionValor.setColumns(20);
+        txtDescripcionValor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtDescripcionValor.setForeground(new java.awt.Color(100, 116, 139));
+        txtDescripcionValor.setLineWrap(true);
+        txtDescripcionValor.setRows(5);
+        txtDescripcionValor.setWrapStyleWord(true);
+        jScrollPane1.setViewportView(txtDescripcionValor);
 
         javax.swing.GroupLayout pnlInformacionLayout = new javax.swing.GroupLayout(pnlInformacion);
         pnlInformacion.setLayout(pnlInformacionLayout);
@@ -229,8 +357,8 @@ public DlgDetalleBitacora(
                             .addComponent(lblResultadoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblAccionTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(lblDescripcionTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblDescripcionValor, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(230, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 693, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
         pnlInformacionLayout.setVerticalGroup(
             pnlInformacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -254,11 +382,11 @@ public DlgDetalleBitacora(
                 .addGap(18, 18, 18)
                 .addComponent(lblDescripcionTitulo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblDescripcionValor)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 108, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        getContentPane().add(pnlInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 75, -1, 160));
+        getContentPane().add(pnlInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 75, -1, 240));
 
         pnlCambios.setBackground(new java.awt.Color(242, 245, 249));
         pnlCambios.setPreferredSize(new java.awt.Dimension(750, 260));
@@ -311,7 +439,7 @@ public DlgDetalleBitacora(
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(122, Short.MAX_VALUE)
+                .addContainerGap(110, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblSalarioNuevo)
                     .addComponent(lblTituloNuevo))
@@ -324,7 +452,7 @@ public DlgDetalleBitacora(
                 .addComponent(lblTituloNuevo)
                 .addGap(29, 29, 29)
                 .addComponent(lblSalarioNuevo)
-                .addContainerGap(80, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         btnCerrar.setBackground(new java.awt.Color(36, 77, 112));
@@ -341,29 +469,28 @@ public DlgDetalleBitacora(
         pnlCambiosLayout.setHorizontalGroup(
             pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCambiosLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCambiosLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(50, Short.MAX_VALUE)
+                .addGroup(pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCambiosLayout.createSequentialGroup()
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnCerrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(34, 34, 34))
         );
         pnlCambiosLayout.setVerticalGroup(
             pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCambiosLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addGroup(pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(30, 30, 30)
+                .addGroup(pnlCambiosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(53, Short.MAX_VALUE))
+                .addGap(20, 20, 20))
         );
 
-        getContentPane().add(pnlCambios, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 225, -1, 280));
+        getContentPane().add(pnlCambios, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 305, -1, 200));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -414,11 +541,11 @@ public DlgDetalleBitacora(
     private javax.swing.JButton btnCerrar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAccionTitulo;
     private javax.swing.JLabel lblAccionValor;
     private javax.swing.JLabel lblDescripcion;
     private javax.swing.JLabel lblDescripcionTitulo;
-    private javax.swing.JLabel lblDescripcionValor;
     private javax.swing.JLabel lblFechaTitulo;
     private javax.swing.JLabel lblFechaValor;
     private javax.swing.JLabel lblResultadoTitulo;
@@ -433,5 +560,6 @@ public DlgDetalleBitacora(
     private javax.swing.JPanel pnlCambios;
     private javax.swing.JPanel pnlEncabezado;
     private javax.swing.JPanel pnlInformacion;
+    private javax.swing.JTextArea txtDescripcionValor;
     // End of variables declaration//GEN-END:variables
 }

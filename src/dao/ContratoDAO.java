@@ -266,5 +266,38 @@ public void modificarContrato(
     }
 }
 
+public void terminarContrato(
+        String idUsuarioActual,
+        String idContrato,
+        String motivo,
+        LocalDate fechaTerminacion) throws SQLException {
+
+    String sql = "{CALL dbo.sp_TerminarContrato(?, ?, ?, ?)}";
+
+    try (Connection conexion = Conexion.conectar();
+         CallableStatement sentencia =
+                 conexion.prepareCall(sql)) {
+
+        // Usuario que realiza la operación
+        sentencia.setString(1, idUsuarioActual);
+
+        // Contrato seleccionado
+        sentencia.setString(2, idContrato);
+
+        // Motivo de terminación
+        sentencia.setString(3, motivo);
+
+        // Fecha efectiva de terminación
+        sentencia.setDate(
+                4,
+                java.sql.Date.valueOf(fechaTerminacion)
+        );
+
+        // Ejecutar procedimiento almacenado
+        sentencia.execute();
+    }
+}
+
+
 
 }

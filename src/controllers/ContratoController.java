@@ -261,5 +261,69 @@ public void modificarContrato(
     );
 }
 
+public void terminarContrato(
+        String idContrato,
+        String motivo,
+        LocalDate fechaTerminacion) throws SQLException {
+
+    // 1. Verificar sesión activa
+    Usuario usuarioActual = SesionUsuario.getUsuarioActual();
+
+    if (usuarioActual == null) {
+        throw new SecurityException(
+                "No existe una sesión activa."
+        );
+    }
+
+    // 2. Verificar permiso
+    if (!SesionUsuario.tienePermiso("MODIFICAR_CONTRATO")) {
+        throw new SecurityException(
+                "No tiene permiso para terminar contratos."
+        );
+    }
+
+    // 3. Validar contrato seleccionado
+    if (idContrato == null
+            || idContrato.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+                "Debe seleccionar un contrato válido."
+        );
+    }
+
+    // 4. Validar motivo de terminación
+    if (motivo == null
+            || (!motivo.equals("Vencimiento")
+            && !motivo.equals("Renuncia")
+            && !motivo.equals("Mutuo acuerdo")
+            && !motivo.equals("Despido"))) {
+
+        throw new IllegalArgumentException(
+                "El motivo de terminación no es válido."
+        );
+    }
+
+    // 5. Validar fecha efectiva
+    if (fechaTerminacion == null) {
+        throw new IllegalArgumentException(
+                "Debe indicar la fecha de terminación."
+        );
+    }
+
+    if (fechaTerminacion.isAfter(LocalDate.now())) {
+        throw new IllegalArgumentException(
+                "La fecha de terminación no puede ser futura."
+        );
+    }
+
+    // 6. Enviar datos al DAO
+    contratoDAO.terminarContrato(
+            usuarioActual.getIdUsuario(),
+            idContrato.trim(),
+            motivo,
+            fechaTerminacion
+    );
+}
+
+
 
 }

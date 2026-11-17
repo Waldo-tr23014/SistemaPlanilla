@@ -35,7 +35,7 @@ private void registrarModificacionEnBitacora(String idContrato) {
                 new BitacoraController();
 
         bitacora.registrarBitacora(
-                "MODIFICAR",
+                "UPDATE",
                 "Contrato",
                 idContrato,
                 "EXITOSO",
@@ -56,6 +56,44 @@ private void registrarModificacionEnBitacora(String idContrato) {
         );
     }
 }
+
+private void registrarTerminacionEnBitacora(
+        String idContrato,
+        String motivo,
+        LocalDate fechaTerminacion) {
+
+    try {
+        BitacoraController bitacora =
+                new BitacoraController();
+
+        String estadoNuevo = motivo.equals("Despido")
+                ? "Despedido" : "Finalizado";
+
+        bitacora.registrarBitacora(
+                "UPDATE",
+                "Contrato",
+                idContrato,
+                "EXITOSO",
+                "Terminación del contrato " + idContrato
+                + ". Motivo: " + motivo
+                + ". Fecha efectiva: " + fechaTerminacion
+                + ". Nuevo estado: " + estadoNuevo,
+                null,
+                null
+        );
+
+    } catch (Exception e) {
+        java.util.logging.Logger.getLogger(
+                FrmModificarContrato.class.getName()
+        ).log(
+                java.util.logging.Level.WARNING,
+                "El contrato se terminó, pero no se pudo "
+                + "registrar la actividad en Bitácora.",
+                e
+        );
+    }
+}
+
 
     
 private void actualizarCampoFechaFin() {
@@ -182,6 +220,7 @@ private void configurarFormulario() {
         pnlAcciones = new javax.swing.JPanel();
         btnGuardarCambios = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
+        btnTerminarContrato = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Modificar Contrato");
@@ -346,14 +385,22 @@ private void configurarFormulario() {
         btnCancelar.setText("CANCELAR");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
+        btnTerminarContrato.setBackground(new java.awt.Color(36, 77, 112));
+        btnTerminarContrato.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnTerminarContrato.setForeground(new java.awt.Color(255, 255, 255));
+        btnTerminarContrato.setText("FINALIZAR CONTRATO");
+        btnTerminarContrato.addActionListener(this::btnTerminarContratoActionPerformed);
+
         javax.swing.GroupLayout pnlAccionesLayout = new javax.swing.GroupLayout(pnlAcciones);
         pnlAcciones.setLayout(pnlAccionesLayout);
         pnlAccionesLayout.setHorizontalGroup(
             pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlAccionesLayout.createSequentialGroup()
-                .addContainerGap(387, Short.MAX_VALUE)
-                .addComponent(btnGuardarCambios)
-                .addGap(53, 53, 53)
+                .addContainerGap(149, Short.MAX_VALUE)
+                .addComponent(btnTerminarContrato, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(58, 58, 58)
+                .addComponent(btnGuardarCambios, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43)
                 .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38))
         );
@@ -362,8 +409,10 @@ private void configurarFormulario() {
             .addGroup(pnlAccionesLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
-                    .addComponent(btnGuardarCambios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnTerminarContrato, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                    .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(btnGuardarCambios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)))
                 .addContainerGap(47, Short.MAX_VALUE))
         );
 
@@ -486,12 +535,167 @@ try {
             JOptionPane.ERROR_MESSAGE
     );
 }
+    
 
     }//GEN-LAST:event_btnGuardarCambiosActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
 dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void btnTerminarContratoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTerminarContratoActionPerformed
+        // TODO add your handling code here:
+        // 1. Validar que exista un contrato seleccionado
+    if (idContratoSeleccionado == null
+            || idContratoSeleccionado.trim().isEmpty()) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No hay un contrato seleccionado.",
+                "Aviso",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    // 2. Solicitar el motivo de terminación
+    String[] motivos = {
+        "Vencimiento",
+        "Renuncia",
+        "Mutuo acuerdo",
+        "Despido"
+    };
+
+    String motivo = (String) JOptionPane.showInputDialog(
+            this,
+            "Seleccione el motivo de terminación:",
+            "Terminar contrato",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            motivos,
+            motivos[0]
+    );
+
+    // El usuario canceló
+    if (motivo == null) {
+        return;
+    }
+
+    // 3. Solicitar la fecha efectiva
+    String fechaTexto = JOptionPane.showInputDialog(
+            this,
+            "Ingrese la fecha efectiva (AAAA-MM-DD):",
+            LocalDate.now().toString()
+    );
+
+    // El usuario canceló
+    if (fechaTexto == null) {
+        return;
+    }
+
+    LocalDate fechaTerminacion;
+
+    // 4. Validar el formato de la fecha
+    try {
+        fechaTerminacion = LocalDate.parse(
+                fechaTexto.trim()
+        );
+
+    } catch (java.time.format.DateTimeParseException ex) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "La fecha debe tener el formato AAAA-MM-DD.",
+                "Fecha inválida",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    // 5. Impedir fechas futuras
+    if (fechaTerminacion.isAfter(LocalDate.now())) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "La fecha de terminación no puede ser futura.",
+                "Fecha inválida",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    // 6. Confirmar la terminación del contrato
+    int respuesta = JOptionPane.showConfirmDialog(
+            this,
+            "Contrato: " + idContratoSeleccionado
+            + "\nMotivo: " + motivo
+            + "\nFecha efectiva: " + fechaTerminacion
+            + "\n\n¿Está seguro de terminar este contrato?",
+            "Confirmar terminación",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+    );
+
+    if (respuesta != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    // 7. Ejecutar la operación
+    try {
+
+        // Crear el controlador
+        ContratoController controller =
+                new ContratoController();
+
+        // Terminar el contrato mediante el controlador
+        controller.terminarContrato(
+                idContratoSeleccionado,
+                motivo,
+                fechaTerminacion
+        );
+
+        // Registrar la terminación en Bitácora
+        registrarTerminacionEnBitacora(
+                idContratoSeleccionado,
+                motivo,
+                fechaTerminacion
+        );
+
+        // Mostrar confirmación
+        JOptionPane.showMessageDialog(
+                this,
+                "El contrato se terminó correctamente."
+                + "\n\nContrato: " + idContratoSeleccionado
+                + "\nMotivo: " + motivo
+                + "\nFecha efectiva: " + fechaTerminacion,
+                "Operación exitosa",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        // Cerrar únicamente este formulario
+        dispose();
+
+    } catch (SQLException ex) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No se pudo terminar el contrato:\n"
+                + ex.getMessage(),
+                "Error de base de datos",
+                JOptionPane.ERROR_MESSAGE
+        );
+
+    } catch (SecurityException | IllegalArgumentException ex) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                ex.getMessage(),
+                "Operación no permitida",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+
+    }//GEN-LAST:event_btnTerminarContratoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -521,6 +725,7 @@ dispose();        // TODO add your handling code here:
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardarCambios;
+    private javax.swing.JButton btnTerminarContrato;
     private javax.swing.JComboBox<String> cmbEmpleado;
     private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JComboBox<String> cmbTipoContrato;

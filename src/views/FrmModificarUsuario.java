@@ -15,7 +15,7 @@ import controllers.BitacoraController;
  */
 public class FrmModificarUsuario extends javax.swing.JFrame {
     private final UsuarioController usuarioController = new UsuarioController();
-    
+    private String nombreUsuarioAnterior;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmModificarUsuario.class.getName());
 
     /**
@@ -25,22 +25,25 @@ public class FrmModificarUsuario extends javax.swing.JFrame {
         initComponents();
     }
     
+
 private void registrarModificacionUsuarioEnBitacora(
-        String idUsuarioModificado) {
+        String idUsuarioModificado,
+        String nombreAnterior,
+        String nombreNuevo) {
 
     try {
         BitacoraController bitacora =
                 new BitacoraController();
 
         bitacora.registrarBitacora(
-                "MODIFICAR",
+                "UPDATE",
                 "Usuario",
                 idUsuarioModificado,
                 "EXITOSO",
-                "Se modificó el usuario "
+                "Se modificó el nombre del usuario "
                         + idUsuarioModificado,
-                null,
-                null
+                "Nombre de usuario: " + nombreAnterior,
+                "Nombre de usuario: " + nombreNuevo
         );
 
     } catch (Exception e) {
@@ -49,13 +52,15 @@ private void registrarModificacionUsuarioEnBitacora(
         ).log(
                 java.util.logging.Level.WARNING,
                 "El usuario se modificó, pero no se pudo "
-                        + "registrar la actividad en Bitácora.",
+                + "registrar la actividad en Bitácora.",
                 e
         );
     }
 }
 
+
     
+
 public FrmModificarUsuario(Usuario usuario) {
     initComponents();
 
@@ -65,11 +70,16 @@ public FrmModificarUsuario(Usuario usuario) {
         );
     }
 
+    // Guardar el nombre original antes de modificarlo
+    nombreUsuarioAnterior = usuario.getNombreUsuario();
+
+    // Mostrar los datos del usuario seleccionado
     txtIdUsuario.setText(usuario.getIdUsuario());
     txtUsuario.setText(usuario.getNombreUsuario());
 
     txtIdUsuario.setEditable(false);
 }
+
 
 
     /**
@@ -227,6 +237,7 @@ public FrmModificarUsuario(Usuario usuario) {
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
+         dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnGuardarCambiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarCambiosActionPerformed
@@ -241,7 +252,11 @@ try {
             idUsuario,
             nombreUsuario
     );
-    registrarModificacionUsuarioEnBitacora(idUsuario);
+    registrarModificacionUsuarioEnBitacora(
+        idUsuario,
+        nombreUsuarioAnterior,
+        nombreUsuario.trim()
+);
 
     JOptionPane.showMessageDialog(
             this,

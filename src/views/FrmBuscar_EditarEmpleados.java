@@ -27,8 +27,33 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
                 }
             }
         });
+        listarEmpleados();
     }
+    
+    public void listarEmpleados(){
+        try {
+            List<Object[]> empleados = empleadoController.listarEmpleados(
+                    txtDept.getText(),
+                    txtEstado.getText(),
+                    txtContrato.getText()
+            );
 
+            DefaultTableModel modelo = (DefaultTableModel) tablaEmpleados.getModel();
+            modelo.setRowCount(0);
+
+            for (Object[] empleado : empleados) {
+                modelo.addRow(empleado);
+            }
+
+            if (empleados.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No se encontraron empleados.");
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -204,34 +229,19 @@ public class FrmBuscar_EditarEmpleados extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
-        FrmAgregarEmpleado regresar = new FrmAgregarEmpleado();
-        regresar.setVisible(true);
+        
+        FrmAgregarEmpleado ventana = new FrmAgregarEmpleado();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
         this.dispose();
-
     }//GEN-LAST:event_btnRegresarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-        try {
-        List<Object[]> empleados = empleadoController.listarEmpleados(
-                txtDept.getText(),
-                txtEstado.getText(),
-                txtContrato.getText()
-        );
-
-        DefaultTableModel modelo = (DefaultTableModel) tablaEmpleados.getModel();
-        modelo.setRowCount(0);
-
-        for (Object[] empleado : empleados) {
-            modelo.addRow(empleado);
-        }
-
-        if (empleados.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "No se encontraron empleados.");
-        }
-
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    }
+        listarEmpleados();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed

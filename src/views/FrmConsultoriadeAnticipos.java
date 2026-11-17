@@ -15,7 +15,11 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
  
     public FrmConsultoriadeAnticipos() {
         initComponents();
-        configurarTabla();
+        txtNombreEmpleado.setText("");
+        txtDuiEmpleado.setText("");
+
+        actualizarTablaAnticipos();
+
     }
     
     private void configurarTabla() {
@@ -38,6 +42,98 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         tableConsultoriaAnticipos.getColumnModel()
             .getColumn(3)
             .setCellEditor(new DefaultCellEditor(estados));
+    }
+    
+    
+    private void actualizarTablaAnticipos() {
+
+        try {
+
+            String nombre =
+                    txtNombreEmpleado.getText().trim();
+
+            String dui = txtDuiEmpleado.getText().trim();
+
+            anticipoController.cargarAnticipos(
+                tableConsultoriaAnticipos,
+                dui,
+                nombre
+            );
+
+        } catch (SecurityException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Datos incorrectos",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al cargar anticipos:\n"
+                    + e.getMessage(),
+                "Error de SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    
+    private void configurarTablaAnticipos() {
+
+        DefaultTableModel modelo =
+                (DefaultTableModel) tableConsultoriaAnticipos.getModel();
+
+        // Obtener nombres de las columnas actuales
+        String[] columnas = new String[modelo.getColumnCount()];
+
+        for (int i = 0; i < columnas.length; i++) {
+            columnas[i] = modelo.getColumnName(i);
+        }
+
+        // Crear modelo con validación de edición
+        DefaultTableModel nuevoModelo = new DefaultTableModel(
+                modelo.getDataVector(),
+                new java.util.Vector<>(java.util.Arrays.asList(columnas))
+        ) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+
+                // Solo permitir editar Estado (columna 4)
+                if (columna != 4) {
+                    return false;
+                }
+
+                Object estado = getValueAt(fila, 4);
+
+                // Solo permitir editar anticipos pendientes
+                return estado != null
+                        && estado.toString().trim()
+                                .equalsIgnoreCase("Pendiente");
+            }
+        };
+
+        tableConsultoriaAnticipos.setModel(nuevoModelo);
+
+        // Opciones permitidas
+        JComboBox<String> comboEstado = new JComboBox<>(
+                new String[]{"Aprobado", "Rechazado"}
+        );
+
+        tableConsultoriaAnticipos.getColumnModel()
+                .getColumn(4)
+                .setCellEditor(new DefaultCellEditor(comboEstado));
     }
     
     private void cargarAnticipos() {
@@ -78,7 +174,7 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         btnBuscarAnticipo = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tableConsultoriaAnticipos = new javax.swing.JTable();
-        btnGuardarCambioAnticipo = new javax.swing.JButton();
+        btnrechazo = new javax.swing.JButton();
         btnRegresarMenuAnticipo = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -131,17 +227,17 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
 
         tableConsultoriaAnticipos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Monto anticipo", "Fecha de solicitud", "Estado"
+                "ID", "id_empleado", "monto", "fecha solicitud", "Estado"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, true
+                false, false, false, false, true
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -150,12 +246,12 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tableConsultoriaAnticipos);
 
-        btnGuardarCambioAnticipo.setBackground(new java.awt.Color(36, 77, 112));
-        btnGuardarCambioAnticipo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnGuardarCambioAnticipo.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardarCambioAnticipo.setText("Guardar cambios");
-        btnGuardarCambioAnticipo.setToolTipText("");
-        btnGuardarCambioAnticipo.addActionListener(this::btnGuardarCambioAnticipoActionPerformed);
+        btnrechazo.setBackground(new java.awt.Color(36, 77, 112));
+        btnrechazo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnrechazo.setForeground(new java.awt.Color(255, 255, 255));
+        btnrechazo.setText("Aplicar Estado");
+        btnrechazo.setToolTipText("");
+        btnrechazo.addActionListener(this::btnrechazoActionPerformed);
 
         btnRegresarMenuAnticipo.setBackground(new java.awt.Color(36, 77, 112));
         btnRegresarMenuAnticipo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -183,7 +279,7 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(panelDatosAnticiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnBuscarAnticipo)
-                            .addComponent(btnGuardarCambioAnticipo)
+                            .addComponent(btnrechazo)
                             .addComponent(btnRegresarMenuAnticipo))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -203,7 +299,7 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
                     .addGroup(panelDatosAnticiposLayout.createSequentialGroup()
                         .addComponent(btnBuscarAnticipo)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnGuardarCambioAnticipo)
+                        .addComponent(btnrechazo)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnRegresarMenuAnticipo))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -230,8 +326,13 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarMenuAnticipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarMenuAnticipoActionPerformed
-        FrmRegistrarAnticipo regresar = new FrmRegistrarAnticipo();
-        regresar.setVisible(true);
+        FrmRegistrarAnticipo ventana = new FrmRegistrarAnticipo();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
         this.dispose();
     }//GEN-LAST:event_btnRegresarMenuAnticipoActionPerformed
 
@@ -239,32 +340,71 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
         cargarAnticipos();
     }//GEN-LAST:event_btnBuscarAnticipoActionPerformed
 
-    private void btnGuardarCambioAnticipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarCambioAnticipoActionPerformed
+    private void btnrechazoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnrechazoActionPerformed
         int filaSeleccionada = tableConsultoriaAnticipos.getSelectedRow();
 
         if (filaSeleccionada == -1) {
-            JOptionPane.showMessageDialog(this, "Selecciona un anticipo de la tabla.");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Selecciona un anticipo de la tabla."
+            );
             return;
         }
 
+        // Guardar cualquier cambio pendiente del JComboBox
         if (tableConsultoriaAnticipos.isEditing()) {
-            tableConsultoriaAnticipos.getCellEditor().stopCellEditing();
+            if (!tableConsultoriaAnticipos.getCellEditor().stopCellEditing()) {
+                return;
+            }
         }
 
-        int filaModelo = tableConsultoriaAnticipos.convertRowIndexToModel(filaSeleccionada);
-        DefaultTableModel modelo = (DefaultTableModel) tableConsultoriaAnticipos.getModel();
+        int filaModelo = tableConsultoriaAnticipos.convertRowIndexToModel(
+                filaSeleccionada
+        );
+
+        DefaultTableModel modelo =
+                (DefaultTableModel) tableConsultoriaAnticipos.getModel();
 
         String idAnticipo = modelo.getValueAt(filaModelo, 0).toString();
-        String estado = modelo.getValueAt(filaModelo, 3).toString();
+
+        // Estado pertenece a la columna 4
+        Object valorEstado = modelo.getValueAt(filaModelo, 4);
+
+        String estado = valorEstado == null
+                ? ""
+                : valorEstado.toString().trim();
+
+        // Validar los únicos estados permitidos
+        if (!estado.equals("Aprobado") && !estado.equals("Rechazado")) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Debes seleccionar Aprobado o Rechazado.",
+                    "Estado inválido",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
 
         try {
             anticipoController.modificarAnticipo(idAnticipo, estado);
-            JOptionPane.showMessageDialog(this, "El estado del anticipo se actualizó correctamente.");
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El estado del anticipo se actualizó correctamente."
+            );
+
             cargarAnticipos();
+            configurarTablaAnticipos();
+
         } catch (SQLException | IllegalArgumentException | SecurityException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
-    }//GEN-LAST:event_btnGuardarCambioAnticipoActionPerformed
+    }//GEN-LAST:event_btnrechazoActionPerformed
 
     public static void main(String args[]) {
 
@@ -274,8 +414,8 @@ public class FrmConsultoriadeAnticipos extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelConsultoríaAnticipo;
     private javax.swing.JButton btnBuscarAnticipo;
-    private javax.swing.JButton btnGuardarCambioAnticipo;
     private javax.swing.JButton btnRegresarMenuAnticipo;
+    private javax.swing.JButton btnrechazo;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDescripciónAnticipo;
     private javax.swing.JLabel lblDui;

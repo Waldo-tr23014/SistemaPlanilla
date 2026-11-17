@@ -21,7 +21,7 @@ public class DepartamentoController {
         }
 
         validarDatos(nombre, descripcion);
-
+        
         departamento.agregarDepartamento(
             nombre.trim(),
             descripcion.trim(),
@@ -36,9 +36,9 @@ public class DepartamentoController {
             throw new SecurityException("No existe una sesión activa.");
         }
 
-        if (!SesionUsuario.tienePermiso("ADMINISTRAR_DEPARTAMENTOS")) {
+        /*if (!SesionUsuario.tienePermiso("ADMINISTRAR_DEPARTAMENTOS")) {
             throw new SecurityException("No tiene permiso para consultar departamentos.");
-        }
+        }*/
 
         return departamento.listarDepartamentos();
     }

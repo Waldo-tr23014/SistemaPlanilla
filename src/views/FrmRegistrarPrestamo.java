@@ -36,6 +36,8 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         jDateChooser2 = new com.toedter.calendar.JDateChooser();
         lblDui = new javax.swing.JLabel();
         txtDui = new javax.swing.JTextField();
+        cuotaslbl = new javax.swing.JLabel();
+        cuotastxt = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -119,6 +121,10 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
         lblDui.setForeground(new java.awt.Color(51, 65, 85));
         lblDui.setText("Dui:");
 
+        cuotaslbl.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        cuotaslbl.setForeground(new java.awt.Color(51, 65, 85));
+        cuotaslbl.setText("Cuotas");
+
         javax.swing.GroupLayout panelDatosLayout = new javax.swing.GroupLayout(panelDatos);
         panelDatos.setLayout(panelDatosLayout);
         panelDatosLayout.setHorizontalGroup(
@@ -145,26 +151,43 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                                 .addGap(43, 43, 43)
                                 .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
-                .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblFechaDesembolso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblFechadesolicitud)
-                    .addComponent(dcFechaSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jDateChooser2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(36, 36, 36)
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnConsultarPrestamos)
-                    .addComponent(btnRegresaramenu)
-                    .addComponent(btnAprobar))
+                    .addComponent(cuotaslbl)
+                    .addGroup(panelDatosLayout.createSequentialGroup()
+                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblFechaDesembolso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(dcFechaSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jDateChooser2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(lblFechadesolicitud))
+                        .addGap(36, 36, 36)
+                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnConsultarPrestamos)
+                            .addComponent(btnRegresaramenu)
+                            .addComponent(btnAprobar)))
+                    .addGroup(panelDatosLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(cuotastxt, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelDatosLayout.setVerticalGroup(
             panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelDatosLayout.createSequentialGroup()
-                .addGap(18, 18, 18)
+                .addContainerGap()
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelDatosLayout.createSequentialGroup()
+                        .addComponent(btnAprobar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRegresaramenu)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnConsultarPrestamos)
+                        .addGap(27, 27, 27))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelDatosLayout.createSequentialGroup()
                         .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(dcFechaSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(panelDatosLayout.createSequentialGroup()
+                                .addComponent(lblFechadesolicitud)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(dcFechaSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(panelDatosLayout.createSequentialGroup()
                                 .addComponent(lblNombreEmpleado)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -177,22 +200,16 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                         .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jDateChooser2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtDui, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblMontoPrestamo)
-                            .addComponent(lblTasaInteres))
-                        .addGap(6, 6, 6))
-                    .addGroup(panelDatosLayout.createSequentialGroup()
-                        .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnAprobar)
-                            .addComponent(lblFechadesolicitud))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnRegresaramenu)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnConsultarPrestamos)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblMontoPrestamo)
+                    .addComponent(lblTasaInteres)
+                    .addComponent(cuotaslbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cuotastxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -236,11 +253,38 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
 
     private void btnAprobarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAprobarActionPerformed
         try {
-            BigDecimal monto = new BigDecimal(txtMonto.getText().trim());
-            BigDecimal tasa = new BigDecimal(txtInteres.getText().trim());
+            BigDecimal monto = new BigDecimal(
+                    txtMonto.getText().trim()
+            );
 
-            if (dcFechaSolicitud.getDate() == null || jDateChooser2.getDate() == null) {
-                throw new IllegalArgumentException("Debes seleccionar las fechas.");
+            BigDecimal tasa = new BigDecimal(
+                    txtInteres.getText().trim()
+            );
+
+            // Obtener cantidad de cuotas
+            int numeroCuotas;
+
+            try {
+                numeroCuotas = Integer.parseInt(
+                        cuotastxt.getText().trim()
+                );
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "La cantidad de cuotas debe ser un número entero válido."
+                );
+            }
+
+            if (numeroCuotas <= 0) {
+                throw new IllegalArgumentException(
+                        "La cantidad de cuotas debe ser mayor que cero."
+                );
+            }
+
+            if (dcFechaSolicitud.getDate() == null
+                    || jDateChooser2.getDate() == null) {
+                throw new IllegalArgumentException(
+                        "Debes seleccionar las fechas."
+                );
             }
 
             java.sql.Date fechaSolicitud = new java.sql.Date(
@@ -251,28 +295,50 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
                     jDateChooser2.getDate().getTime()
             );
 
+            // Registrar préstamo y generar sus cuotas
             prestamoController.registrarPrestamo(
                     txtNombreEmpleado.getText(),
                     txtDui.getText(),
                     monto,
                     tasa,
+                    numeroCuotas,
                     fechaSolicitud,
                     fechaDesembolso
             );
 
-            JOptionPane.showMessageDialog(this, "Préstamo registrado correctamente.");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Préstamo aprobado y sus "
+                            + numeroCuotas
+                            + " cuotas registradas correctamente.",
+                    "Registro exitoso",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
+            // Limpiar campos
             txtNombreEmpleado.setText("");
             txtDui.setText("");
             txtMonto.setText("");
             txtInteres.setText("");
+            cuotastxt.setText("");
             dcFechaSolicitud.setDate(null);
             jDateChooser2.setDate(null);
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "El monto y la tasa deben ser valores numéricos.");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El monto y la tasa deben ser valores numéricos.",
+                    "Datos inválidos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
         } catch (SQLException | IllegalArgumentException | SecurityException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }//GEN-LAST:event_btnAprobarActionPerformed
 
@@ -286,6 +352,8 @@ public class FrmRegistrarPrestamo extends javax.swing.JFrame {
     private javax.swing.JButton btnAprobar;
     private javax.swing.JButton btnConsultarPrestamos;
     private javax.swing.JButton btnRegresaramenu;
+    private javax.swing.JLabel cuotaslbl;
+    private javax.swing.JTextField cuotastxt;
     private com.toedter.calendar.JDateChooser dcFechaSolicitud;
     private com.toedter.calendar.JDateChooser jDateChooser2;
     private javax.swing.JPanel jPanel1;

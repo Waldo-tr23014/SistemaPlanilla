@@ -14,48 +14,62 @@ import java.util.List;
 
 public class EmpleadoADO {
 
+    
+
     public void registrarEmpleado(
             String nombre,
             String direccion,
             String municipio,
             Date fechaNacimiento,
             String dui,
-            String tipoJornada,
-            String tipoContrato,
-            String departamento,
-            String cargo,
+            String nit,
+            String numeroIsss,
+            String numeroAfp,
+            String idDepartamento,
+            String idCargo,
             BigDecimal salarioBase,
             String telefono1,
             String telefono2,
-            String usuario) throws SQLException {
+            String usuario
+    ) throws SQLException {
 
-        String sql = "{CALL dbo.sp_registrar_empleado(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)}";
+        String sql = "{CALL dbo.sp_registrar_empleado("
+                + "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)}";
 
         try (Connection conexion = Conexion.conectar();
-             CallableStatement sentencia = conexion.prepareCall(sql)) {
+             CallableStatement sentencia =
+                     conexion.prepareCall(sql)) {
 
             sentencia.setString(1, nombre);
             sentencia.setString(2, direccion);
             sentencia.setString(3, municipio);
             sentencia.setDate(4, fechaNacimiento);
             sentencia.setString(5, dui);
-            sentencia.setString(6, tipoJornada);
-            sentencia.setString(7, tipoContrato);
-            sentencia.setString(8, departamento);
-            sentencia.setString(9, cargo);
-            sentencia.setBigDecimal(10, salarioBase);
-            sentencia.setString(11, telefono1);
 
-            if (telefono2 == null || telefono2.trim().isEmpty()) {
-                sentencia.setNull(12, Types.VARCHAR);
+            // Nuevos datos obligatorios
+            sentencia.setString(6, nit);
+            sentencia.setString(7, numeroIsss);
+            sentencia.setString(8, numeroAfp);
+
+            // IDs de los JComboBox
+            sentencia.setString(9, idDepartamento);
+            sentencia.setString(10, idCargo);
+
+            sentencia.setBigDecimal(11, salarioBase);
+            sentencia.setString(12, telefono1);
+
+            if (telefono2 == null || telefono2.isBlank()) {
+                sentencia.setNull(13, Types.VARCHAR);
             } else {
-                sentencia.setString(12, telefono2);
+                sentencia.setString(13, telefono2.trim());
             }
 
-            sentencia.setString(13, usuario);
+            sentencia.setString(14, usuario);
+
             sentencia.execute();
         }
     }
+
 
     public List<Object[]> listarEmpleados(
             String idDepartamento,
@@ -89,17 +103,17 @@ public class EmpleadoADO {
             try (ResultSet resultado = sentencia.executeQuery()) {
                 while (resultado.next()) {
                     Object[] empleado = {
-                        resultado.getString("ID"),
-                        resultado.getString("Nombre"),
-                        resultado.getString("Dirección"),
-                        resultado.getString("Municipio"),
-                        resultado.getDate("Fecha de nacimiento"),
-                        resultado.getString("Dui"),
-                        resultado.getString("Nit"),
-                        resultado.getString("Número AFP"),
-                        resultado.getString("Número ISS"),
-                        resultado.getString("Cargo"),
-                        resultado.getBigDecimal("Salario base"),
+                        resultado.getString("id empleado"),
+                        resultado.getString("nombre"),
+                        resultado.getString("dirección"),
+                        resultado.getString("municipio"),
+                        resultado.getDate("fecha de nacimiento"),
+                        resultado.getString("dui"),
+                        resultado.getString("nit"),
+                        resultado.getString("número afp"),
+                        resultado.getString("número isss"),
+                        resultado.getString("cargo"),
+                        resultado.getBigDecimal("salario base"),
                         resultado.getString("Teléfono principal"),
                         resultado.getString("Teléfono de emergencia")
                     };

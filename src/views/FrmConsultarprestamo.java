@@ -3,6 +3,7 @@ import controllers.PrestamoController;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 public class FrmConsultarprestamo extends javax.swing.JFrame {
@@ -12,8 +13,86 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     public FrmConsultarprestamo() {
         initComponents();
         tablaPrestamos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        actualizarTablaPrestamos();
     }
+    
+    //listar
+    public void cargarPrestamos(
+            JTable tabla,
+            String dui,
+            String nombre,
+            String estado
+    ) throws SQLException {
+        PrestamoController prestacont = new PrestamoController();
+        // 1. Consultar préstamos
+        List<Object[]> lista = prestacont.listarPrestamos(dui, nombre, estado);
 
+        // 2. Obtener el modelo existente
+        DefaultTableModel modelo =
+            (DefaultTableModel) tabla.getModel();
+
+        // 3. Validar las columnas
+        if (modelo.getColumnCount() != 9) {
+            throw new IllegalStateException(
+                "La tabla de préstamos debe tener 9 columnas."
+            );
+        }
+
+        // 4. Limpiar registros anteriores
+        modelo.setRowCount(0);
+
+        // 5. Agregar los préstamos
+        for (Object[] prestamo : lista) {
+            modelo.addRow(prestamo);
+        }
+    }
+    
+    
+    private void actualizarTablaPrestamos() {
+
+        try {
+
+            String nombre =
+                txtNombreEmpleado.getText().trim();
+
+            String dui =
+                duitxt.getText().trim();
+
+            Object seleccion =
+                cbbEstados.getSelectedItem();
+
+            String estado = seleccion == null
+                    ? "Todos"
+                    : seleccion.toString();
+
+            prestamoController.cargarPrestamos(
+                tablaPrestamos,
+                dui,
+                nombre,
+                estado
+            );
+
+        } catch (SecurityException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage(),
+                "Acceso denegado",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error al consultar los préstamos:\n"
+                    + e.getMessage(),
+                "Error SQL Server",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -34,7 +113,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         btnRegresar = new javax.swing.JButton();
         btnVercuotas = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        duitxt = new javax.swing.JTextField();
 
         jLabel3.setText("jLabel3");
 
@@ -91,7 +170,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
         lblEstadoPrestamo.setForeground(new java.awt.Color(51, 65, 85));
         lblEstadoPrestamo.setText("Estado del prestamo");
 
-        cbbEstados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Activo", "Pagado", "Pausado" }));
+        cbbEstados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Pendiente", "Aprobado", "Rechazado", "Pagado" }));
 
         btnBuscarPrestamo.setBackground(new java.awt.Color(36, 77, 112));
         btnBuscarPrestamo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -101,20 +180,27 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
 
         tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"1231", "1423412", "14231243", null, "1234", "1234123", "14234", "14234"},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID ", "Monto prestado", "Monto pagado", "Saldo pendiente", "Tasa de interés", "Cuotas faltantes", "Cuota minima", "Febra de aprobación"
+                "ID Prestamo", "ID empleado", "Monto Prestado", "Numero de Cuotas", "Fecha Solicitud", "Estado", "Fecha aprobación", "Fecha desembolso", "Tasa de Interes"
             }
         ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
@@ -160,7 +246,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                                     .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(29, 29, 29)
                                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(duitxt, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel2))
                                 .addGap(18, 18, 18)
                                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -180,7 +266,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNombreEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cbbEstados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(duitxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(PanelDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBuscarPrestamo)
@@ -210,8 +296,13 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
-        FrmRegistrarPrestamo regresar = new FrmRegistrarPrestamo();
-        regresar.setVisible(true);
+        FrmRegistrarPrestamo ventana = new FrmRegistrarPrestamo();
+        ventana.setLocationRelativeTo(null);
+        ventana.setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+        ventana.setVisible(true);
+        // Cierra la ventana actual
         this.dispose();
     }//GEN-LAST:event_btnRegresarActionPerformed
 
@@ -234,7 +325,7 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     private void btnBuscarPrestamoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarPrestamoActionPerformed
         try {
             String nombre = txtNombreEmpleado.getText().trim();
-            String dui = jTextField1.getText().trim();
+            String dui = duitxt.getText().trim();
             String estado = cbbEstados.getSelectedItem().toString();
 
             List<Object[]> prestamos = prestamoController.listarPrestamos(
@@ -271,11 +362,11 @@ public class FrmConsultarprestamo extends javax.swing.JFrame {
     private javax.swing.JButton btnRegresar;
     private javax.swing.JButton btnVercuotas;
     private javax.swing.JComboBox<String> cbbEstados;
+    private javax.swing.JTextField duitxt;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblDescripción;
     private javax.swing.JLabel lblEstadoPrestamo;
     private javax.swing.JLabel lblNombreEmpleado;

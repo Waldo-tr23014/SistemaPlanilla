@@ -51,11 +51,11 @@ public class CargoDAO {
             while (resultado.next()) {
                 Object[] cargo = new Object[5];
 
-                cargo[0] = resultado.getString("ID Cargo");
-                cargo[1] = resultado.getString("Nombre Cargo");
-                cargo[2] = resultado.getBigDecimal("Salario Mínimo");
-                cargo[3] = resultado.getBigDecimal("Salario Máximo");
-                cargo[4] = resultado.getString("Cargo Padre");
+                cargo[0] = resultado.getString("id cargo");
+                cargo[1] = resultado.getString("nombre cargo");
+                cargo[2] = resultado.getBigDecimal("salario mínimo");
+                cargo[3] = resultado.getBigDecimal("salario máximo");
+                cargo[4] = resultado.getString("cargo padre");
 
                 cargos.add(cargo);
             }

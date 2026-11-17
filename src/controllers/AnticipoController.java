@@ -5,6 +5,8 @@ import dao.AnticipoDAO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 import models.Sesion;
 import models.Usuario;
 
@@ -12,17 +14,72 @@ public class AnticipoController {
 
     private final AnticipoDAO anticipoDAO = new AnticipoDAO();
 
-    public List<Object[]> consultarAnticipos(String dui, String nombre) throws SQLException {
-        Usuario usuarioActual = validarSesion();
+
+    public List<Object[]> consultarAnticipos(
+            String dui,
+            String nombre
+    ) throws SQLException {
+
+        validarSesion();
 
         if (!SesionUsuario.tienePermiso("CONSULTAR_ANTICIPOS")) {
-            throw new SecurityException("No tienes permisos para consultar anticipos.");
+            throw new SecurityException(
+                "No tienes permisos para consultar anticipos."
+            );
         }
 
-        validarTexto(dui, "El DUI", 20);
-        validarTexto(nombre, "El nombre del empleado", 100);
+        String filtroDui =
+                dui == null ? "" : dui.trim();
 
-        return anticipoDAO.listarAnticipos(dui.trim(), nombre.trim());
+        String filtroNombre =
+                nombre == null ? "" : nombre.trim();
+
+        // Validar longitudes
+        if (filtroDui.length() > 20) {
+            throw new IllegalArgumentException(
+                "El DUI no puede superar 20 caracteres."
+            );
+        }
+
+        if (filtroNombre.length() > 100) {
+            throw new IllegalArgumentException(
+                "El nombre no puede superar 100 caracteres."
+            );
+        }
+
+        return anticipoDAO.listarAnticipos(
+            filtroDui,
+            filtroNombre
+        );
+    }
+    
+    
+    public void cargarAnticipos(
+            JTable tabla,
+            String dui,
+            String nombre
+    ) throws SQLException {
+
+        // 1. Obtener datos desde el DAO
+        List<Object[]> lista =
+                consultarAnticipos(dui, nombre);
+
+        // 2. Obtener modelo del JTable
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+
+        if (modelo.getColumnCount() != 5) {
+            throw new IllegalStateException(
+                "La tabla de anticipos debe tener 5 columnas."
+            );
+        }
+
+        // 3. Limpiar filas anteriores
+        modelo.setRowCount(0);
+
+        // 4. Llenar tabla
+        for (Object[] anticipo : lista) {
+            modelo.addRow(anticipo);
+        }
     }
 
     public void modificarAnticipo(String idAnticipo, String estado) throws SQLException {

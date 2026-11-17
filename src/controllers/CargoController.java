@@ -41,9 +41,9 @@ public class CargoController {
             throw new SecurityException("No existe una sesión activa.");
         }
 
-        if (!SesionUsuario.tienePermiso("ADMINISTRAR_CARGOS")) {
+        /*if (!SesionUsuario.tienePermiso("ADMINISTRAR_CARGOS")) {
             throw new SecurityException("No tiene permiso para consultar cargos.");
-        }
+        }*/
 
         return cargo.listarCargos();
     }

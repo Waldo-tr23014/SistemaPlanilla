@@ -34,9 +34,9 @@ public class DepartamentoDao {
 
             while (resultado.next()) {
                 departamentos.add(new Object[]{
-                    resultado.getString("id_departamento"),
-                    resultado.getString("nombre_departamento"),
-                    resultado.getString("descripcion")
+                    resultado.getString("id departamento"),
+                    resultado.getString("nombre departamento"),
+                    resultado.getString("descripción")
                 });
             }
         }

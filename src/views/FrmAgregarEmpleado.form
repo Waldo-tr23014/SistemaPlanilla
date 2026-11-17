@@ -115,27 +115,27 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="lblNombreEmpleado" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblDireccion" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblMunicipio" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblFechaNacimiento" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtDireccion" alignment="0" pref="250" max="32767" attributes="0"/>
-                              <Component id="txtNombreEmpleado" alignment="0" max="32767" attributes="0"/>
-                              <Component id="txtMunicipio" alignment="0" max="32767" attributes="0"/>
-                          </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="cbbTipocontrato" pref="150" max="32767" attributes="0"/>
-                              <Component id="lblDui" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
-                              <Component id="cbbJornada" max="32767" attributes="0"/>
-                              <Component id="lblTipocontrato" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtDui" alignment="0" max="32767" attributes="0"/>
-                          </Group>
+                      <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="lblNombreEmpleado" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblDireccion" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblMunicipio" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblFechaNacimiento" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtDireccion" alignment="0" pref="250" max="32767" attributes="0"/>
+                          <Component id="txtNombreEmpleado" alignment="0" max="32767" attributes="0"/>
+                          <Component id="txtMunicipio" alignment="0" max="32767" attributes="0"/>
                       </Group>
-                      <Component id="dcFechaNacimiento" min="-2" pref="150" max="-2" attributes="0"/>
+                      <Component id="dcFechaNacimiento" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Component id="lblDui" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtDui" alignment="0" pref="150" max="32767" attributes="0"/>
+                      <Component id="nitlbl" min="-2" max="-2" attributes="0"/>
+                      <Component id="afplbl" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Component id="nittxt" alignment="0" max="32767" attributes="0"/>
+                      <Component id="afptxt" alignment="0" max="32767" attributes="0"/>
+                      <Component id="issslbl" min="-2" max="-2" attributes="0"/>
+                      <Component id="issstxt" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
@@ -144,16 +144,18 @@
                           <EmptySpace min="-2" pref="181" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="txtSalarioBase" alignment="0" pref="147" max="32767" attributes="0"/>
-                              <Component id="txtTel1" alignment="0" max="32767" attributes="0"/>
-                              <Component id="lblTeléfonoPrincipal" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtTel2" pref="147" max="32767" attributes="0"/>
-                              <Component id="lblSalarioBase" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblCargo" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblDept" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtDept" alignment="0" max="32767" attributes="0"/>
-                              <Component id="txtCargo" max="32767" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="txtSalarioBase" alignment="0" pref="147" max="32767" attributes="0"/>
+                                  <Component id="txtTel1" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lblTeléfonoPrincipal" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtTel2" pref="147" max="32767" attributes="0"/>
+                                  <Component id="lblSalarioBase" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblCargo" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblDept" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <Component id="departcmb" min="-2" pref="150" max="-2" attributes="0"/>
+                              <Component id="cargocmb" min="-2" pref="150" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
@@ -185,72 +187,82 @@
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="btnGuardar" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtDept" alignment="3" min="-2" max="-2" attributes="0"/>
-                      </Group>
+                      <Component id="btnGuardar" min="-2" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="txtNombreEmpleado" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="txtDui" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="departcmb" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="lblDireccion" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblCargo" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="btnSaltarventanaBuscarEmpleado" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Group type="102" attributes="0">
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="lblDireccion" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblCargo" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="btnSaltarventanaBuscarEmpleado" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
                       </Group>
-                      <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Group type="102" alignment="0" attributes="0">
+                          <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                          <Component id="nitlbl" min="-2" max="-2" attributes="0"/>
+                      </Group>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                  <Component id="cbbJornada" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtCargo" alignment="3" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <Component id="btnRegresarMenuPrincipal" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="btnRegresarMenuPrincipal" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="cargocmb" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="lblSalarioBase" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="afplbl" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="lblSalarioBase" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtMunicipio" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtSalarioBase" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  </Group>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="txtMunicipio" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="afptxt" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <Group type="102" attributes="0">
-                                  <Component id="lblTipocontrato" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="cbbTipocontrato" min="-2" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="txtSalarioBase" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="102" attributes="0">
-                          <Component id="txtDireccion" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="txtDireccion" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="nittxt" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="lblMunicipio" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="lblFechaNacimiento" min="-2" max="-2" attributes="0"/>
-                      <Component id="lblTeléfonoPrincipal" alignment="0" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="dcFechaNacimiento" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="lblFechaNacimiento" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblTeléfonoPrincipal" alignment="0" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Group type="102" attributes="0">
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="dcFechaNacimiento" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <Group type="102" alignment="1" attributes="0">
+                                  <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="txtTel1" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="lblTeléfonoEmergencia" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
                       </Group>
-                      <Group type="102" alignment="1" attributes="0">
-                          <EmptySpace max="32767" attributes="0"/>
-                          <Component id="txtTel1" min="-2" max="-2" attributes="0"/>
+                      <Group type="102" attributes="0">
+                          <Component id="issslbl" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="lblTeléfonoEmergencia" min="-2" max="-2" attributes="0"/>
+                          <Component id="issstxt" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
@@ -419,26 +431,7 @@
             <Property name="text" type="java.lang.String" value="Tel&#xe9;fono de emergencia:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblTipocontrato">
-          <Properties>
-            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Arial" size="12" style="1"/>
-            </Property>
-            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="55" green="41" red="33" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="Tipo de contrato:"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JComboBox" name="cbbTipocontrato">
-          <Properties>
-            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="2">
-                <StringItem index="0" value="Permanente "/>
-                <StringItem index="1" value="Temporal"/>
-              </StringArray>
-            </Property>
-          </Properties>
+        <Component class="javax.swing.JComboBox" name="cargocmb">
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
@@ -460,21 +453,7 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSaltarventanaBuscarEmpleadoActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JLabel" name="jLabel2">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Tipo jornada"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JComboBox" name="cbbJornada">
-          <Properties>
-            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="3">
-                <StringItem index="0" value="Turno ma&#xf1;ana"/>
-                <StringItem index="1" value="Turno noche"/>
-                <StringItem index="2" value=" "/>
-              </StringArray>
-            </Property>
-          </Properties>
+        <Component class="javax.swing.JComboBox" name="departcmb">
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
@@ -489,9 +468,44 @@
         </Component>
         <Component class="javax.swing.JTextField" name="txtTel2">
         </Component>
-        <Component class="javax.swing.JTextField" name="txtDept">
+        <Component class="javax.swing.JLabel" name="nitlbl">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Arial" size="12" style="1"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="55" green="41" red="33" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="NIT:"/>
+          </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="txtCargo">
+        <Component class="javax.swing.JLabel" name="afplbl">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Arial" size="12" style="1"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="55" green="41" red="33" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="AFP:"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="nittxt">
+        </Component>
+        <Component class="javax.swing.JTextField" name="afptxt">
+        </Component>
+        <Component class="javax.swing.JLabel" name="issslbl">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Arial" size="12" style="1"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="55" green="41" red="33" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="ISSS:"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="issstxt">
         </Component>
       </SubComponents>
     </Container>
